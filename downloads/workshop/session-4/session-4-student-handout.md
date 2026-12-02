@@ -35,6 +35,8 @@ Open `LandingTrace`. It prints a line every time another piece lands.
 3. Change it to `pieces.remove(3);`. Which line disappears now? Which one is "the third
    piece"? ______________________________
 4. Delete `drawConfetti(p);`. What changes in the window? What changes in the console?
+
+Keep your changes for now. You will undo them in part 4.
    ______________________________
 
 ## 3. Ask the collection a question (10 minutes)
@@ -59,7 +61,10 @@ javac *.java
 java ConfettiModel
 ```
 
-Does it match the `LandingTrace` console? ______
+Now put `LandingTrace` back the way it started: remove the `pieces.remove(...)` line and
+restore `drawConfetti(p);`. Run it again, so the console shows all five pieces landing.
+
+Does `java ConfettiModel` match that console? ______
 
 **Before you run the tests**, write PASS or FAIL next to each test name in
 `ConfettiModelTest.java`. Then run `java ConfettiModelTest`.
