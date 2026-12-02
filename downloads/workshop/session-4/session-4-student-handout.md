@@ -1,57 +1,68 @@
-# Make learning transferable: a model you can test
+# Make learning transferable: confetti in a list, a model you can test
 
-**Time:** one 50-minute class. **You need:** Processing, Java, the sketch `ActiveBalls`, and
-the files in `plain-java/`.
+**Time:** one 50-minute class. **You need:** Processing or Pickcode, Java, the sketches
+`ConfettiArray` and `LandingTrace`, and the files in `plain-java/`.
 
 A sketch has two jobs: deciding what happens (the **model**) and drawing it (the **view**).
-When the two are mixed together, the behavior only runs inside Processing. When they are
-separate, the same model runs anywhere, and you can **test** it: check its answers against
+In these sketches, `Confetti.java` is the model. It knows each piece's size, place, and
+speed, and the rule for falling, and it never draws. Because it is separate, the same file
+runs in a sketch and in plain Java, where you can **test** it: check its answers against
 answers you worked out first.
 
 ## 1. Run and predict (10 minutes)
 
-Open `ActiveBalls`. **Before you press Run**, answer:
+Open `ConfettiArray`. Read `Confetti.java` and the sketch. **Before you press Run**, answer:
 
-1. Each ball stops on its third bounce. Which ball do you think stops first? Why?
-
-> ______________________________________________
-
-Now run it. Were you right? What did you miss?
+1. What will you see?
 
 > ______________________________________________
 
-## 2. Separate the model from the view (15 minutes)
+2. What happens if you delete the `for` loop in `setup()`?
 
-Make each change, then run the sketch. **The picture must not change.** If it does, undo
-your last change.
+> ______________________________________________
 
-1. Move `show()` out of the `Ball` class. Make it a function in the sketch called
-   `drawBall(Ball b)`.
-2. Change `move()` to `move(int w, int h)`, and use `w` and `h` instead of `width` and
-   `height`.
-3. Add a method `boolean isActive()` to `Ball` that returns `true` while `bounces` is less
-   than 3. Use it everywhere the sketch checks `bounces < 3`.
+Now run it, then try the change. Were you right? What did you miss?
+
+> ______________________________________________
+
+## 2. Delete just the third piece (10 minutes)
+
+Open `LandingTrace`. It prints a line every time another piece lands.
+
+1. Which piece lands first? Why? ______________________________
+2. Add `pieces.remove(2);` as the last line of `setup()`. Which console line disappears?
+   ______________________________
+3. Change it to `pieces.remove(3);`. Which line disappears now? Which one is "the third
+   piece"? ______________________________
+4. Delete `drawConfetti(p);`. What changes in the window? What changes in the console?
+   ______________________________
 
 ## 3. Ask the collection a question (10 minutes)
 
-Write a function in the sketch:
+In `ConfettiArray`, change the array to an `ArrayList<Confetti>`. Then write a function in
+the sketch:
 
 ```java
-/** Returns how many balls are still active. */
-int countActive()
+/** Returns how many pieces have landed. */
+int countLanded()
 ```
 
-Show its result in the corner of the window with `text()`. Watch it count down from 4 to 0.
+Show its result in the corner of the window with `text()`. Watch it count up to 60.
 
-## 4. Test the model in plain Java (10 minutes)
+## 4. Test the model in plain Java (15 minutes)
 
-Put `Ball.java`, `BallModel.java`, and `BallModelTest.java` in one folder. **Before you run
-the tests**, write PASS or FAIL next to each test name in `BallModelTest.java`. Then run:
+Put `Confetti.java`, `ConfettiModel.java`, and `ConfettiModelTest.java` in one folder.
+`Confetti.java` is the same file the sketches use. Run the model first:
 
 ```
 javac *.java
-java BallModelTest
+java ConfettiModel
 ```
+
+Does it match the `LandingTrace` console? ______
+
+**Before you run the tests**, write PASS or FAIL next to each test name in
+`ConfettiModelTest.java`. Then run `java ConfettiModelTest`.
 
 How many of your predictions were right? ______ out of 10
 
@@ -59,13 +70,14 @@ How many of your predictions were right? ______ out of 10
 
 Answer in full sentences.
 
-1. When you deleted the drawing, the model kept running. What is the difference between a
+1. When you deleted the drawing, the console didn't change. What is the difference between a
    model and a view?
-2. Why is it better to write `isActive()` once than to write `bounces < 3` in three places?
+2. Why does `fall()` take the floor as a parameter instead of reading `height`?
 3. Name one test case you would add, and say what it would catch.
 
 ## What to hand in
 
-- Your sketch, with the picture unchanged and "N active" in the corner.
+- Your sketch, with the confetti falling as before and "N landed" in the corner.
+- Your answers from parts 1 and 2.
 - Your PASS/FAIL predictions, with the wrong ones circled.
 - Your three answers from part 5.

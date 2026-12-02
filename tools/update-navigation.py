@@ -10,11 +10,11 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = {"library.html", "labs.html", "demos.html", "examples.html", "translate.html", "port.html", "traps.html", "loop-lab.html", "setup.html"}
-WORKSHOP = {"index.html", "camp.html", "processing.html", "readiness.html", "about.html", "guide-1.html", "guide-2.html", "recap-1.html", "recap-2.html", *[f"session-{n}.html" for n in range(1, 6)]}
+WORKSHOP = {"index.html", "camp.html", "processing.html", "readiness.html", "about.html", "guide-1.html", "guide-2.html", "recap-1.html", "recap-2.html", "recap-3.html", *[f"session-{n}.html" for n in range(1, 6)]}
 
 
 def page_paths():
-    return sorted(p for p in ROOT.glob("*.html") if p.name not in {"slides-1.html", "slides-2.html", "slides-3.html"}) + sorted(p for n in range(1, 5) for p in (ROOT / f"unit{n}").glob("lesson-*.html"))
+    return sorted(p for p in ROOT.glob("*.html") if p.name not in {"slides-1.html", "slides-2.html", "slides-3.html", "slides-4.html"}) + sorted(p for n in range(1, 5) for p in (ROOT / f"unit{n}").glob("lesson-*.html"))
 
 
 def header(path):

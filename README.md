@@ -25,8 +25,8 @@ tissue is the Java/Processing comparison, translation layer, port exercise, and 
 | `index.html` | **Workshop home.** Interactive state model, five-session schedule, the four learning moves, and a short preparation checklist. |
 | `processing.html` | **Workshop.** Your first sketch: install Processing, Java mode, Run, first-run problems, and three ways to run plain Java. |
 | `session-1.html` | **Workshop.** Session 1, Make state visible (Sun Nov 8): the template for every session. Four-part run of show, predictions with answers, supported and extension missions, Java transfer, colleague exchange, exit evidence, an On your own route, and facilitator notes. Files in `downloads/workshop/session-1/`, including an editable student handout and teacher guide. |
-| `slides-1.html`, `guide-1.html` | **Workshop.** Session 1 slides with a synced presenter view (press `p`), and the facilitator guide. Keep join links out of both, since the site is public. |
-| `session-2.html`–`session-5.html` | **Workshop.** Make decisions visible (Nov 15), Make objects visible (Nov 22), Make learning transferable (Dec 6), and the Showcase (Dec 13), all on the Session 1 template. Files in `downloads/workshop/session-2/`–`session-5/`, each with a student handout and teacher guide. |
+| `slides-1.html`–`slides-4.html`, `guide-1.html`, `guide-2.html` | **Workshop.** Session slides with a synced presenter view (press `p`), and facilitator guides for Sessions 1 and 2. Keep join links out of both, since the site is public. |
+| `session-2.html`–`session-5.html` | **Workshop.** Make decisions visible (Nov 15), Make objects visible (Nov 22), Make learning transferable (Dec 6), and the Showcase (Dec 13), all on the Session 1 template. Session 4 picks up from the Session 3 confetti homework; its Part 3, temperatures from a text file, is Joshua Hans's and is still to be added. Files in `downloads/workshop/session-2/`–`session-5/`, each with a student handout and teacher guide. |
 | `downloads/workshop/visible-java-2026.ics` | Calendar file for the five meetings (15:00–17:00 UTC). |
 | `course.html` | Course entry for students: direct unit routes, first lesson, pacing calendar, and the Processing-to-Java connection. |
 | `library.html` | Task-based directory for comparing, translating, porting, predicting output, the loop lab, and editor setup. |
@@ -107,13 +107,14 @@ for f in downloads/workshop/session-1/plain-java/*.java; do "$JDK/java" "$f"; do
 
 Sessions 1–3: each `.java` file runs as a single file with no compile step. Session 3 keeps
 `BallWorld/`, `ArrayTrace/`, and `GridScan/` in separate folders because each declares its own `Ball` class.
-Session 4 is a multi-file project: compile the folder, then run the demo and the checks:
+Session 4 is a multi-file project. Every sketch folder and `plain-java/` hold the same
+`Confetti.java`; keep the copies identical. Compile the folder, then run the model and the checks:
 
 ```bash
 cd downloads/workshop/session-4/plain-java
 "$JDK/javac" -d /tmp/vj4 *.java
-"$JDK/java" -cp /tmp/vj4 BallModel
-"$JDK/java" -cp /tmp/vj4 BallModelTest   # ten checks, all PASS
+"$JDK/java" -cp /tmp/vj4 ConfettiModel       # must match the LandingTrace console
+"$JDK/java" -cp /tmp/vj4 ConfettiModelTest   # ten checks, all PASS
 ```
 
 Compile the sketches from the Processing editor, or with Processing's command-line tool
