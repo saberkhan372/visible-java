@@ -97,7 +97,9 @@ predictions and explanations can't.
 - **Removing inside `for (Confetti p : pieces)`.** Java stops with a
   `ConcurrentModificationException`. To remove, loop backward with an index.
 - **"All the tests pass, so it's right."** The tests only check the cases someone thought
-  of. A forward-looping `removeLanded()` passes every test except the side-by-side one.
+  of. A forward-looping `removeLanded()` passes eight of the ten checks. It fails only the
+  two side-by-side checks: "after 159 frames, removeLanded" (expected 3, got 2) and "after
+  159 frames, size after" (expected 2, got 3).
 
 ## Implementation plan
 
