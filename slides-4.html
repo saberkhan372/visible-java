@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 4 slides — Visible Java</title>
+<meta name="description" content="Slides for Visible Java Session 4, Make learning transferable, with a presenter view and the confetti sketches running in the slides.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Fredoka:wght@500;600&family=Source+Code+Pro:wght@400;600&display=swap">
+<link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#16211f;--paper:#fff6e5;--stage:#141a19;--cream:#f6f1e4;--soft:#b8c2be;--sun:#ffc93c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden}
+#scaler{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+.slide[hidden]{display:none!important}
+.slide h1,.slide h2,.slide h3,.slide p,.slide ul,.slide ol{margin:0}
+.slide table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink)}
+.slide th,.slide td{padding:14px 24px;text-align:left;border:1.5px solid #ecdfc4}
+.slide th{background:#fbeed3;font-family:Fredoka,Verdana,sans-serif;font-weight:600}
+#bar{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--paper);border-top:2px solid var(--ink);font-size:16px;flex-wrap:wrap}
+#bar a{color:#0a5a7e;font-weight:700}
+#bar button{font:600 15px Fredoka,Verdana,sans-serif;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #0a5a7e;outline-offset:2px}
+#count{min-width:64px}
+.spacer{flex:1}
+body.fs #bar{display:none}
+body.presenter{overflow:auto}
+body.presenter #stage{display:none}
+#pv{display:none}
+body.presenter #pv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding:24px;flex:1;min-height:0}
+.pv-frame{position:relative;background:#fff;aspect-ratio:16/9;overflow:hidden;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+.pv-frame .inner{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#pv h2{margin:0 0 8px;font:600 18px Fredoka,Verdana,sans-serif;color:#4a5552}
+#notes{font-size:24px;line-height:1.45;white-space:pre-wrap;margin:0 0 20px}
+#timer{font:600 40px "Source Code Pro",monospace;color:#7f5600}
+
+.slide[style*="#fff6e5"]{background-image:radial-gradient(#ead9b6 2.5px,transparent 2.5px)!important;background-size:32px 32px!important}
+.corner-logo{position:absolute;right:48px;bottom:40px;width:64px;height:64px}
+.hero-logo{position:absolute;right:128px;top:200px;width:360px;height:360px;transform:rotate(3deg)}
+.demo{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.demo canvas{display:block;background:#fff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;touch-action:none}
+.demo .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.demo button{font:600 26px Fredoka,Verdana,sans-serif;color:#16211f;background:#fff;border:2px solid #16211f;border-radius:999px;box-shadow:4px 4px 0 #16211f;padding:8px 24px;cursor:pointer}
+.demo button.go{background:#ffc93c}
+.demo button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #16211f}
+.demo button:focus-visible{outline:4px solid #0a5a7e;outline-offset:3px}
+.demo .read{max-width:600px;font:600 26px "Source Code Pro","Courier New",monospace;color:#16211f}
+@media (max-width:760px){body.presenter #pv{grid-template-columns:1fr}}
+[data-loop-trace] .ls-pane{margin:0;background:#fff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;overflow:hidden}
+[data-loop-trace] .ls-pane figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 18px;background:#5fcfaf;border-bottom:2px solid #16211f;font:600 26px Fredoka,Verdana,sans-serif}
+[data-loop-trace] .ls-pane figcaption span{font:400 20px 'Atkinson Hyperlegible Next',Verdana,sans-serif}
+[data-loop-trace] pre{margin:0;padding:12px 0;font:400 21px/1.45 'Source Code Pro','Courier New',monospace;color:#16211f}
+[data-loop-trace] .lab-line{display:block;padding:0 14px;white-space:pre-wrap}
+[data-loop-trace] .lab-line::before{content:"\00a0\00a0"}
+[data-loop-trace] .lab-line.is-ran{background:#ffefbf}
+[data-loop-trace] .lab-line.is-ran::before{content:"\25B6\00a0"}
+[data-loop-trace] .lab-line.is-skipped{opacity:.38}
+[data-loop-trace] button:disabled{opacity:.4;cursor:default}
+[data-loop-trace] button:focus-visible{outline:4px solid #0a5a7e;outline-offset:3px}
+.ltrace-timeline{position:relative;display:flex;height:30px;border:2px solid #16211f;border-radius:8px;overflow:hidden}
+.ltrace-timeline span{flex:1}
+.ltrace-timeline .g{background:rgb(60 200 80)}
+.ltrace-timeline .y{background:rgb(250 210 40)}
+.ltrace-timeline .r{background:rgb(230 40 40)}
+.ltrace-timeline i{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:#16211f}
+.ltrace-timeline i.is-range{margin-left:0;background:rgba(22,33,31,.3);box-shadow:inset 0 0 0 3px #16211f}
+</style>
+</head>
+<body>
+<div id="stage"><div id="scaler">
+<section id="cover" class="slide" data-title="Make learning transferable" data-notes="Welcome people as they arrive. Remind everyone that the session is recorded before you start." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:12px 32px;box-shadow:4px 4px 0 #16211f;align-self:start;transform:rotate(-3deg)">Session 4</p>
+<h1 style="font-family:Fredoka, Verdana, sans-serif;font-size:136px;font-weight:600;line-height:1.05">Make learning transferable</h1>
+<p style="font-size:44px;line-height:1.3;color:#4a5552">Sunday, December 6 · 7–9 a.m. PT / 10 a.m.–noon ET</p>
+<p style="font-size:32px;color:#4a5552">Visible Java · A CC Fest learning studio</p>
+
+<img class="hero-logo" src="assets/visible-java-icon.svg" alt="Visible Java logo">
+</section>
+<section id="today" class="slide" data-title="Our two hours" data-notes="The times can flex. Hand off to Joshua Hans by 8:00. The 8:30 slot is Chris Coleman. If he can&#x27;t join, the last half hour goes to sharing confetti and temperature work." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Our two hours</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:32px;flex:1"><div style="background:#d6f3e8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">7:00 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Check in</h3><p style="font-size:32px">Your confetti, and one question about it.</p></div><div style="background:#ffefbf;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">7:30 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Confetti in a list</h3><p style="font-size:32px">Delete just the third piece, then take the picture away.</p></div><div style="background:#ece2f8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">8:00 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Temperatures</h3><p style="font-size:32px">A text file into an array, with Joshua Hans.</p></div><div style="background:#d9eef9;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">8:30 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Chris Coleman</h3><p style="font-size:32px">Art and open source, then close.</p></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="welcome" class="slide" data-title="Welcome back" data-notes="Five minutes. Only new people introduce themselves. Then call on people who have confetti to share: finished, half finished, or something tried in class. Two weeks have passed, so say plainly that partial work counts." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Welcome back</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1"><div style="background:#ffffff;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">New today?</h3><p style="font-size:36px;line-height:1.4">Tell us your name and what you teach.</p><p style="font-size:36px;line-height:1.4"><b>The Session 3 recap and recording are on the site.</b></p></div><div style="background:#d6f3e8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">Last time</h3><p style="font-size:36px;line-height:1.4">A <b>Light</b> class, private fields, getters and setters.</p><p style="font-size:36px;line-height:1.4">Confetti with Joshua Hans, and Joshua Davis on a thousand of something.</p></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="fall" class="slide" data-title="Where is the bottom?" data-notes="Collect answers in the chat before going on. Three common answers: a number written in, such as 600; reading height, which works in a Processing tab because the tab is part of the sketch; or being told, fall(height). In a file of its own, such as Confetti.java in Pickcode, height isn&#x27;t there, so only the third works. Today builds on the third." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Check in</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:72px;font-weight:600">How does your <b>fall()</b> know where the bottom of the window is?</h2><p style="font-size:44px;line-height:1.35">Show us your confetti, finished or not.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="big-idea" class="slide" data-title="The model doesn&#x27;t need the picture." data-notes="This is the one idea for today. The confetti and the temperatures both come back to it." style="background:#5fcfaf;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<h1 style="font-family:Fredoka, Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.08">The model doesn't need the picture.</h1><p style="font-size:44px;line-height:1.35">The <b>model</b> is the state and the rules: <b>Confetti.java</b>. The <b>view</b> is the drawing, in the sketch.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="array" class="slide" data-title="Sixty pieces, one array" data-notes="Open ConfettiArray, or run it here. Before Run, ask: what will you see? White squares in four speeds and thirteen sizes drift in from above and stop at the bottom, building a strip. The slowest take up to about 20 seconds. One array replaces Joshua Hans&#x27;s parallel arrays from Session 3, because each piece carries its own fields." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start">
+<div style="background:#ffffff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:36px"><p style="font-family:'Source Code Pro', 'Courier New', monospace;font-size:26px;line-height:1.45;white-space:nowrap"><span style="color:#b04e0f">Confetti</span>[] pieces = <span style="color:#1f7a63">new</span> <span style="color:#b04e0f">Confetti</span>[<span style="color:#7d4793">60</span>];<br><br><span style="color:#1f7a63">void</span> <span style="color:#006699">setup</span>() {<br>&#160;&#160;<span style="color:#006699">size</span>(<span style="color:#7d4793">800</span>, <span style="color:#7d4793">600</span>);<br>&#160;&#160;<span style="color:#1f7a63">for</span> (<span style="color:#b04e0f">int</span> i = <span style="color:#7d4793">0</span>; i &lt; pieces.length; i++) {<br>&#160;&#160;&#160;&#160;pieces[i] = <span style="color:#1f7a63">new</span> <span style="color:#b04e0f">Confetti</span>();<br>&#160;&#160;}<br>}<br><br><span style="color:#1f7a63">void</span> <span style="color:#006699">draw</span>() {<br>&#160;&#160;<span style="color:#006699">background</span>(<span style="color:#7d4793">20</span>, <span style="color:#7d4793">24</span>, <span style="color:#7d4793">60</span>);<br>&#160;&#160;<span style="color:#1f7a63">for</span> (<span style="color:#b04e0f">Confetti</span> p : pieces) {<br>&#160;&#160;&#160;&#160;p.<span style="color:#006699">fall</span>(height);<br>&#160;&#160;&#160;&#160;<span style="color:#006699">drawConfetti</span>(p);<br>&#160;&#160;}<br>}</p></div><div style="display:flex;flex-direction:column;gap:28px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Predict</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:60px;font-weight:600">Sixty pieces, one array</h2><div class="demo" data-demo="array" data-w="640" data-h="480"></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="break-array" class="slide" data-title="Delete the loop that fills it" data-notes="Collect answers, then run it in Processing and read the error out loud. NullPointerException at p.fall(height). new Confetti[60] makes sixty empty slots, not sixty pieces. Every slot holds null until a Confetti is put in it. One of the most common array mistakes on the AP exam." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Predict</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:72px;font-weight:600">Delete the <b>for</b> loop in <b>setup()</b>. What happens?</h2><div style="align-self:start"><div style="background:#ffffff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:36px"><p style="font-family:'Source Code Pro', 'Courier New', monospace;font-size:40px;line-height:1.45;white-space:nowrap"><span style="color:#b04e0f">Confetti</span>[] pieces = <span style="color:#1f7a63">new</span> <span style="color:#b04e0f">Confetti</span>[<span style="color:#7d4793">60</span>];<br><br><span style="color:#1f7a63">void</span> <span style="color:#006699">setup</span>() {<br>&#160;&#160;<span style="color:#006699">size</span>(<span style="color:#7d4793">800</span>, <span style="color:#7d4793">600</span>);<br>}</p></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="questions" class="slide" data-title="Before we run LandingTrace" data-notes="Give a minute to write answers. Expect someone to say remove(3) for the third piece; let it happen. Answers are on the next slide, where the sketch runs: index 3 lands first because it starts at y 480. Five lines, frames 108 to 197. Deleting the drawing leaves the console identical. remove(2) loses frame 174; remove(3) loses frame 108." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start">
+<div style="background:#ffffff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:36px"><p style="font-family:'Source Code Pro', 'Courier New', monospace;font-size:26px;line-height:1.45;white-space:nowrap"><span style="color:#6b7774">//                       size  x    y    speed</span><br>pieces.<span style="color:#006699">add</span>(<span style="color:#1f7a63">new</span> <span style="color:#b04e0f">Confetti</span>(<span style="color:#7d4793">10</span>, <span style="color:#7d4793">120</span>,    <span style="color:#7d4793">0</span>, <span style="color:#7d4793">3</span>));<br>pieces.<span style="color:#006699">add</span>(<span style="color:#1f7a63">new</span> <span style="color:#b04e0f">Confetti</span>(<span style="color:#7d4793">14</span>, <span style="color:#7d4793">260</span>,  <span style="color:#7d4793">300</span>, <span style="color:#7d4793">2</span>));<br>pieces.<span style="color:#006699">add</span>(<span style="color:#1f7a63">new</span> <span style="color:#b04e0f">Confetti</span>( <span style="color:#7d4793">6</span>, <span style="color:#7d4793">400</span>, -<span style="color:#7d4793">100</span>, <span style="color:#7d4793">4</span>));<br>pieces.<span style="color:#006699">add</span>(<span style="color:#1f7a63">new</span> <span style="color:#b04e0f">Confetti</span>(<span style="color:#7d4793">12</span>, <span style="color:#7d4793">540</span>,  <span style="color:#7d4793">480</span>, <span style="color:#7d4793">1</span>));<br>pieces.<span style="color:#006699">add</span>(<span style="color:#1f7a63">new</span> <span style="color:#b04e0f">Confetti</span>( <span style="color:#7d4793">8</span>, <span style="color:#7d4793">680</span>, -<span style="color:#7d4793">200</span>, <span style="color:#7d4793">5</span>));</p></div><div style="display:flex;flex-direction:column;gap:28px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Predict</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:60px;font-weight:600">Five pieces in an <b>ArrayList</b></h2><ol start="3" style="font-size:34px;line-height:1.4;padding-left:56px"><li style="margin-bottom:18px">Which piece lands first?</li><li style="margin-bottom:18px">How many lines will the console print?</li><li style="margin-bottom:18px">Delete <b>drawConfetti(p)</b>. What changes?</li><li style="margin-bottom:18px">Session 3's question: add <b>pieces.remove(2);</b> Which line disappears?</li><li style="margin-bottom:18px">Now <b>remove(3)</b>?</li></ol></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="trace" class="slide" data-title="Delete just the third piece" data-notes="Run it here. Toggle Drawing to show question 5: the window goes dark and the console prints the same lines. That is the model on its own. Then cycle Remove: remove(2) takes out the third piece added, the frame 174 line, and the last line becomes 4 landed. remove(3) takes out the fourth, the slow one that lands first at frame 108. One call, and no other list has to stay lined up." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:28px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Run</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:60px;font-weight:600">Delete just the third piece</h2><div class="demo" data-demo="trace" data-w="640" data-h="480"></div></div><div style="display:flex;flex-direction:column;gap:20px;padding-top:120px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600">Console</p><pre class="console" data-console style="margin:0;min-height:300px;background:#141a19;color:#f6f1e4;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:28px 32px;font:400 34px/1.5 'Source Code Pro', monospace"></pre></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="hides" class="slide" data-title="What Processing hides" data-notes="Back to the check-in question. A Processing tab can reach for width, height, and square(), which is convenient and is why that class can&#x27;t run anywhere else. Confetti.java is told the floor instead, and never draws. The sketch&#x27;s drawConfetti() is the view." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:72px;font-weight:600">What Processing hides</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px"><div style="display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:34px;font-weight:600">A Processing tab: mixed</p><div style="background:#ffffff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:36px"><p style="font-family:'Source Code Pro', 'Courier New', monospace;font-size:25px;line-height:1.45;white-space:nowrap"><span style="color:#1f7a63">class</span> <span style="color:#b04e0f">Confetti</span> {<br>&#160;&#160;<span style="color:#6b7774">// fields and constructors</span><br><br>&#160;&#160;<span style="color:#1f7a63">void</span> <span style="color:#006699">fall</span>() {<br>&#160;&#160;&#160;&#160;y = y + speed;<br>&#160;&#160;&#160;&#160;<span style="color:#1f7a63">if</span> (y + size &gt;= height) {<br>&#160;&#160;&#160;&#160;&#160;&#160;y = height - size;<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;}<br><br>&#160;&#160;<span style="color:#1f7a63">void</span> show() {<br>&#160;&#160;&#160;&#160;<span style="color:#006699">fill</span>(<span style="color:#7d4793">255</span>);<br>&#160;&#160;&#160;&#160;<span style="color:#006699">square</span>(x, y, size);<br>&#160;&#160;}<br>}</p></div></div><div style="display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:34px;font-weight:600">Confetti.java: model only</p><div style="background:#ffffff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:36px"><p style="font-family:'Source Code Pro', 'Courier New', monospace;font-size:25px;line-height:1.45;white-space:nowrap"><span style="color:#1f7a63">public</span> <span style="color:#1f7a63">class</span> <span style="color:#b04e0f">Confetti</span> {<br>&#160;&#160;<span style="color:#6b7774">// private fields and constructors</span><br><br>&#160;&#160;<span style="color:#1f7a63">public</span> <span style="color:#1f7a63">void</span> <span style="color:#006699">fall</span>(<span style="color:#b04e0f">int</span> floor) {<br>&#160;&#160;&#160;&#160;<span style="color:#1f7a63">if</span> (!landed) {<br>&#160;&#160;&#160;&#160;&#160;&#160;y = y + speed;<br>&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#1f7a63">if</span> (y + size &gt;= floor) {<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;y = floor - size;<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;landed = <span style="color:#1f7a63">true</span>;<br>&#160;&#160;&#160;&#160;&#160;&#160;}<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;}<br><br>&#160;&#160;<span style="color:#6b7774">// getters and hasLanded()</span><br>}</p></div></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="transfer" class="slide" data-title="Write countLanded()" data-notes="About five minutes. Write it before opening ConfettiModel.java. Start at 0, visit every piece, call hasLanded(), return the count. Then run java ConfettiModel: the same five lines as LandingTrace. The same Confetti.java runs with no window at all." style="background:#d9eef9;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffffff;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Java transfer</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:72px;font-weight:600">Same <b>Confetti.java</b>. No window at all.</h2><div style="align-self:start"><div style="background:#ffffff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:36px"><p style="font-family:'Source Code Pro', 'Courier New', monospace;font-size:40px;line-height:1.45;white-space:nowrap">/** Returns how many pieces have landed. */<br><span style="color:#1f7a63">public</span> <span style="color:#b04e0f">int</span> <span style="color:#006699">countLanded</span>()</p></div></div><p style="font-size:38px;line-height:1.35">Then <b>java ConfettiModel</b> must match the <b>LandingTrace</b> console, line for line.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="tests" class="slide" data-title="Which tests fail?" data-notes="All ten tests pass as written. With &gt; instead of &gt;=, two fail: touching the floor, landed, and after 108 frames, countLanded. A piece exactly touching the floor lands a frame late, so the first two console lines move to 109 and 144. The forward-loop question and its answer are on the Session 4 page." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Predict</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:64px;font-weight:600">A colleague changes one character. Which tests fail?</h2><div style="align-self:start"><div style="background:#ffffff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:36px"><p style="font-family:'Source Code Pro', 'Courier New', monospace;font-size:44px;line-height:1.45;white-space:nowrap"><span style="color:#1f7a63">if</span> (y + size &gt; floor) {</p></div></div><p style="font-size:36px;line-height:1.35">Ten checks: touching the floor, one pixel above, empty, none, one, all, and two landed pieces side by side.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="handoff" class="slide" data-title="Temperatures from a text file" data-notes="Hand off to Joshua Hans by 8:00. His slides for Part 3 go here. Plan from the December 1 planning call: read a text file of temperatures into an array, loop over it to draw, then make each day an object with a month, a day of the month, and a temperature. Start on paper or a whiteboard. Everyone has a local temperature to add." style="background:#ece2f8;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffffff;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Part 3 · Joshua Hans</p><h1 style="font-family:Fredoka, Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.08">Temperatures from a text file</h1><p style="font-size:44px;line-height:1.35">Read them into an array. Draw them. Make each day an object.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="guest" class="slide" data-title="Meet Chris Coleman" data-notes="About twenty-five minutes, then five to close. Offer the chat as well as open mic. Background: Chris Coleman is the director of ACCAD at Ohio State. Before that he spent seventeen years at the University of Denver, where he founded and directed the Clinic for Open Source Arts, which supports the people and communities who build open-source tools for artists and hosted a Processing Community Day. He co-created Maxuino. Connect back to Joshua Davis: students working in Processing are part of a community, and Processing&#x27;s aim is for the people who use it to help make it." style="background:#d9eef9;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-size:44px;line-height:1.35">Our guest today</p><h1 style="font-family:Fredoka, Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.08">Meet Chris Coleman</h1><p style="font-size:40px;line-height:1.35">Artist, director of <b>ACCAD</b> at Ohio State, and founder of the <b>Clinic for Open Source Arts</b>. He helps more people take part in making the tools we use.</p><p style="font-size:40px;line-height:1.35">Bring your questions, out loud or in the chat.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="close" class="slide" data-title="Before Session 5" data-notes="Keep the close short. Exit evidence: one sentence in the chat about question 5. Sharing in Classroom is optional." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Before Session 5</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1"><div style="background:#ffefbf;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">Exit evidence</h3><p style="font-size:36px;line-height:1.4">The window went dark, and the console didn't change.</p><p style="font-size:36px;line-height:1.4"><b>In one sentence: what does that tell you about the model?</b></p></div><div style="background:#d9eef9;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">What's next</h3><p style="font-size:36px;line-height:1.4"><b>Showcase: Sunday, December 13</b></p><p style="font-size:36px;line-height:1.4">Sign up in Google Classroom by December 9 to share something you made or adapted.</p></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+</div></div>
+<div id="pv">
+  <div><h2>Now</h2><div class="pv-frame" id="now"></div><h2 style="margin-top:16px">Speaker notes</h2><p id="notes"></p></div>
+  <div><h2>Elapsed</h2><p id="timer">0:00</p><button id="reset" type="button">Reset timer</button><h2 style="margin-top:20px">Next</h2><div class="pv-frame" id="next"></div></div>
+</div>
+<div id="bar">
+  <button id="prev" type="button">Back</button><span id="count" aria-live="polite"></span><button id="fwd" type="button">Next</button>
+  <button id="openpv" type="button">Open presenter view</button><button id="full" type="button">Full screen</button>
+  <span class="spacer"></span><a href="session-4.html#predict">Facilitator notes</a><a href="session-4.html">Session 4</a>
+</div>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var params = new URLSearchParams(location.search);
+  var presenter = params.get('presenter') === '1';
+  var channel = 'BroadcastChannel' in window ? new BroadcastChannel('visible-java-session-4') : null;
+  var index = 0, started = Date.now();
+  var scaler = document.getElementById('scaler'), stage = document.getElementById('stage');
+
+  function fit() {
+    var scale = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080);
+    scaler.style.transform = 'translate(' + (stage.clientWidth - 1920 * scale) / 2 + 'px,' + (stage.clientHeight - 1080 * scale) / 2 + 'px) scale(' + scale + ')';
+  }
+  function copy(id, slide) {
+    var box = document.getElementById(id);
+    box.innerHTML = '';
+    if (!slide) { return; }
+    var inner = document.createElement('div'), clone = slide.cloneNode(true);
+    inner.className = 'inner'; clone.removeAttribute('id'); clone.hidden = false;
+    inner.appendChild(clone); box.appendChild(inner);
+    clone.querySelectorAll('.demo').forEach(function (d) { d.innerHTML = ''; make(d, true); });
+    inner.style.transform = 'scale(' + box.clientWidth / 1920 + ')';
+  }
+  function show(n, fromChannel) {
+    index = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, i) { s.hidden = i !== index; });
+    document.getElementById('count').textContent = (index + 1) + ' / ' + slides.length;
+    document.title = slides[index].dataset.title + ' — Visible Java';
+    if (presenter) {
+      document.getElementById('notes').textContent = slides[index].dataset.notes;
+      copy('now', slides[index]); copy('next', slides[index + 1]);
+    } else {
+      history.replaceState(null, '', '#' + (index + 1));
+    }
+    if (channel && !fromChannel) { channel.postMessage({ index: index }); }
+  }
+  if (channel) { channel.onmessage = function (e) {
+    if (typeof e.data.index === 'number') { show(e.data.index, true); }
+  }; }
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) > -1) { e.preventDefault(); show(index + 1); }
+    if (['ArrowLeft', 'PageUp'].indexOf(e.key) > -1) { e.preventDefault(); show(index - 1); }
+    if (e.key === 'Home') { show(0); }
+    if (e.key === 'End') { show(slides.length - 1); }
+    if (e.key === 'f') { toggleFull(); }
+    if (e.key === 'p') { openPresenter(); }
+  });
+  function toggleFull() {
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+  }
+  function openPresenter() { window.open('slides-4.html?presenter=1#' + (index + 1), 'visible-java-presenter', 'width=1100,height=760'); }
+  document.addEventListener('fullscreenchange', function () { document.body.classList.toggle('fs', !!document.fullscreenElement); fit(); });
+  document.getElementById('prev').onclick = function () { show(index - 1); };
+  document.getElementById('fwd').onclick = function () { show(index + 1); };
+  document.getElementById('full').onclick = toggleFull;
+  document.getElementById('openpv').onclick = openPresenter;
+  document.getElementById('reset').onclick = function () { started = Date.now(); };
+  stage.addEventListener('click', function (e) { if (!presenter && !e.target.closest('.demo')) { show(index + 1); } });
+  window.addEventListener('resize', function () { fit(); if (presenter) { show(index, true); } });
+  if (presenter) {
+    document.body.classList.add('presenter');
+    document.getElementById('openpv').hidden = true; document.getElementById('full').hidden = true;
+    setInterval(function () {
+      var t = Math.floor((Date.now() - started) / 1000);
+      document.getElementById('timer').textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    }, 1000);
+  }
+
+  // Confetti.java from the Session 4 download, ported to JavaScript with the same int arithmetic.
+  // One step() is one draw() of the Processing sketch: array = ConfettiArray, trace = LandingTrace.
+  function Confetti(size, x, y, speed) {
+    this.size = size; this.x = x; this.y = y; this.speed = speed; this.landed = false;
+  }
+  Confetti.random = function () {   // the constructor with no parameters
+    return new Confetti(Math.floor(Math.random() * 13 + 3), Math.floor(Math.random() * 800),
+                        Math.ceil(Math.random() * -600), Math.floor(Math.random() * 4 + 1));
+  };
+  Confetti.prototype.fall = function (floor) {
+    if (!this.landed) {
+      this.y = this.y + this.speed;
+      if (this.y + this.size >= floor) { this.y = floor - this.size; this.landed = true; }
+    }
+  };
+  var STARTING = [[10, 120, 0, 3], [14, 260, 300, 2], [6, 400, -100, 4], [12, 540, 480, 1], [8, 680, -200, 5]];
+  var REMOVE = [null, 2, 3];   // the Remove button cycles: nothing, remove(2), remove(3)
+
+  function model(kind, removeAt) {
+    var m = { kind: kind, frame: 0, pieces: [], lines: [], lastLanded: 0 };
+    if (kind === 'array') {
+      for (var i = 0; i < 60; i++) { m.pieces.push(Confetti.random()); }
+    } else {
+      STARTING.forEach(function (s) { m.pieces.push(new Confetti(s[0], s[1], s[2], s[3])); });
+      if (removeAt !== null && removeAt !== undefined) { m.pieces.splice(removeAt, 1); }
+    }
+    m.step = function () {
+      m.frame++;
+      var landed = 0;
+      m.pieces.forEach(function (p) { p.fall(600); if (p.landed) { landed++; } });
+      if (kind === 'trace' && landed !== m.lastLanded) {
+        m.lines.push('frame ' + m.frame + ': ' + landed + ' landed');
+        m.lastLanded = landed;
+      }
+    };
+    return m;
+  }
+
+  function paint(g, m, drawing) {
+    g.fillStyle = 'rgb(20,24,60)'; g.fillRect(0, 0, 800, 600);
+    if (!drawing) { return; }
+    m.pieces.forEach(function (p) {
+      g.fillStyle = m.kind === 'trace' && p.landed ? 'rgb(255,200,60)' : '#fff';
+      g.fillRect(p.x, p.y, p.size, p.size);
+    });
+  }
+
+  function make(el, preview) {
+    var w = +el.dataset.w, h = +el.dataset.h, kind = el.dataset.demo;
+    var c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2; c.style.width = w + 'px'; c.style.height = h + 'px';
+    var g = c.getContext('2d'); g.scale(2 * w / 800, 2 * h / 600);
+    var row = document.createElement('div'); row.className = 'row';
+    var read = document.createElement('span'); read.className = 'read';
+    el.appendChild(c); el.appendChild(row);
+    var removeIndex = 0, drawing = true;
+    var m = model(kind, REMOVE[removeIndex]), running = false, last = 0, acc = 0;
+    var consoleBox = el.closest('.slide') && el.closest('.slide').querySelector('[data-console]');
+    function readout() {
+      if (kind === 'array') { return 'frame ' + m.frame; }
+      var r = REMOVE[removeIndex];
+      return 'frame ' + m.frame + (r === null ? '' : ' · pieces.remove(' + r + ')');
+    }
+    function draw() {
+      paint(g, m, drawing);
+      read.textContent = readout();
+      if (consoleBox) { consoleBox.textContent = m.lines.join('\n'); }
+    }
+    if (preview === true) { row.appendChild(read); draw(); return; }
+    function button(label, go, fn) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (go) { b.className = 'go'; }
+      b.addEventListener('click', function (e) { e.stopPropagation(); fn(b); draw(); b.blur(); });
+      row.appendChild(b); return b;
+    }
+    function reset() { m = model(kind, REMOVE[removeIndex]); running = false; run.textContent = 'Run'; }
+    var run = button('Run', true, function (b) { running = !running; last = performance.now(); acc = 0; b.textContent = running ? 'Pause' : 'Run'; });
+    button('Reset', false, reset);
+    if (kind === 'trace') {
+      button('Drawing: on', false, function (b) { drawing = !drawing; b.textContent = drawing ? 'Drawing: on' : 'Drawing: off'; });
+      button('Remove: none', false, function (b) {
+        removeIndex = (removeIndex + 1) % REMOVE.length;
+        b.textContent = REMOVE[removeIndex] === null ? 'Remove: none' : 'remove(' + REMOVE[removeIndex] + ')';
+        reset();
+      });
+    }
+    row.appendChild(read);
+    c.addEventListener('click', function (e) { e.stopPropagation(); });
+    // A fixed 60 steps a second, like Processing's frame rate, whatever the screen's refresh rate.
+    el.tick = function () {
+      if (!running) { return; }
+      var now = performance.now();
+      acc += Math.min(now - last, 100); last = now;
+      var stepped = false;
+      while (acc >= 1000 / 60) { m.step(); acc -= 1000 / 60; stepped = true; }
+      if (stepped) { draw(); }
+    };
+    draw(); el.draw = draw;
+  }
+  var demos = Array.prototype.slice.call(document.querySelectorAll('#stage .demo'));
+  demos.forEach(function (d) { make(d); });
+  document.fonts && document.fonts.ready.then(function () { demos.forEach(function (d) { d.draw(); }); });
+  (function loop() { demos.forEach(function (d) { if (d.tick) { d.tick(); } }); requestAnimationFrame(loop); })();
+
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
+})();
+</script>
+</body>
+</html>

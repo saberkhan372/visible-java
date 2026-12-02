@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Session 4: Make learning transferable — Visible Java</title>
-<meta name="description" content="Visible Java Session 4, Sunday December 6: separate a sketch's behavior from its drawing, run and test that model in plain Java, and write a query over a prepared collection. Works live or on your own.">
+<meta name="description" content="Visible Java Session 4, Sunday December 6: put confetti objects in a list, remove just the third piece, separate the model from the drawing, and test it in plain Java. Then temperatures from a text file, and guest Chris Coleman. Works live or on your own.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@500;600;700&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="assets/site.css?v=20261020e"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
 </head>
@@ -34,7 +34,7 @@
 </nav>
 
 <main id="main-content" tabindex="-1">
-<nav class="session-jumps wrap" aria-label="On this page"><span class="eyebrow">In this session</span><a href="#predict">Predict</a><a href="#demo">Demo</a><a href="#transfer">Java transfer</a><a href="#build">Build</a><a href="#exchange">Exchange</a><a href="#exit">Exit evidence</a><a href="#studio">Go further</a><a href="#on-your-own">On your own</a></nav>
+<nav class="session-jumps wrap" aria-label="On this page"><span class="eyebrow">In this session</span><a href="#checkin">Check in</a><a href="#predict">Predict</a><a href="#demo">Demo</a><a href="#transfer">Java transfer</a><a href="#temperatures">Temperatures</a><a href="#guest">Guest</a><a href="#exit">Exit evidence</a><a href="#studio">Go further</a><a href="#on-your-own">On your own</a></nav>
 
 <section>
   <div class="wrap stack-lg">
@@ -42,21 +42,24 @@
       <span class="eyebrow"><a href="index.html#sessions">Session 04</a> &middot; Sunday, December 6 &middot; 7&ndash;9 a.m. PT / 10 a.m.&ndash;noon ET</span>
       <h1>Make learning transferable</h1>
       <p class="lede">
-        Session 3&rsquo;s balls carried their own drawing around. Today you pull the behavior
-        apart from the picture, so the same model runs in a sketch and in plain Java, where you
-        can test it. Then you ask the collection a question, <code>countActive()</code>, the
-        way an exam question would.
+        Session 3 ended on a question: what if you want to delete just the third piece of
+        confetti? Today the confetti goes into a list, and that question gets a one-line answer.
+        Then the picture comes away. The same <code>Confetti.java</code> runs in a sketch and in
+        plain Java, where you can test it. Joshua Hans brings a new kind of data, temperatures
+        read from a text file, and Chris Coleman shows where all of this connects to the wider
+        open-source world.
       </p>
     </div>
     <dl class="camp-logistics">
-      <div><dt>Java ideas</dt><dd>Separating a model (state and rules) from its view (drawing), methods with parameters and return values, <code>boolean</code> methods, <code>ArrayList</code> (a list that can grow and shrink), traversing a collection to count, removing while traversing, and tests.</dd></div>
-      <div><dt>AP link</dt><dd>AP CS A Units 3 and 4: writing methods, traversing an <code>ArrayList</code>, and the standard count algorithm. Free-response Question 3 asks for exactly this kind of method. Written reasoning means explaining why code is correct. <strong>Outside AP:</strong> a unit on testing, a simulation in a science class, or any project where the logic should outlive the graphics.</dd></div>
-      <div><dt>Files</dt><dd><a href="downloads/workshop/session-4-files.zip">session-4-files.zip</a>: starter, prediction, checkpoint, and completed sketches; three Java files that compile together; an editable student lesson; and a teacher guide with evidence, assessment criteria, and an implementation plan.</dd></div>
+      <div><dt>Java ideas</dt><dd>Arrays of objects and <code>null</code>, <code>ArrayList</code> (a list that can grow and shrink) with <code>add</code>, <code>get</code>, <code>remove</code>, and <code>size</code>, traversing a collection to count, removing while traversing, separating a model (state and rules) from its view (drawing), and tests. In Part 3: reading a text file into an array, and an object for each line.</dd></div>
+      <div><dt>AP link</dt><dd>AP CS A Unit 4: arrays, <code>ArrayList</code>, the standard traversals, and text files. Unit 3 again for the class. Free-response Question 3 asks for exactly the kind of method written here. <strong>Outside AP:</strong> any project with many things on screen, a data unit in a math or science class, or any project where the logic should outlive the graphics.</dd></div>
+      <div><dt>Files</dt><dd><a href="downloads/workshop/session-4-files.zip">session-4-files.zip</a>: three sketches that share one <code>Confetti.java</code>; three Java files that compile together; an editable student lesson; and a teacher guide with evidence, assessment criteria, and an implementation plan. Part 3&rsquo;s files will be added with Joshua Hans&rsquo;s activity.</dd></div>
       <div><dt>You leave with</dt><dd>A lesson package: student directions, the evidence to expect, assessment criteria, and a plan for teaching it.</dd></div>
     </dl>
     <div class="note">
+      <p><strong>Teaching this session?</strong> Use the <a href="slides-4.html">slides</a>, where the confetti runs. The facilitator notes are on this page, under each section.</p>
       <p><strong>Both routes:</strong> leave with one adapted handout for a group you teach or plan to teach, or for yourself as a learner. <a href="index.html#your-way">How live and independent participation work</a>.</p>
-      <p><strong>Can&rsquo;t make it live?</strong> Every block on this page works without the meeting. Follow <a href="#on-your-own">On your own</a>, which takes about 90&ndash;105 minutes, plus a later feedback reply. <strong>Missed Session 3?</strong> <code>ActiveBalls</code> starts from Session 3&rsquo;s objects, already in a prepared list, so you can begin here.</p>
+      <p><strong>Can&rsquo;t make it live?</strong> Every block on this page works without the meeting. Follow <a href="#on-your-own">On your own</a>, which takes about 90&ndash;105 minutes, plus a later feedback reply. <strong>Missed Session 3?</strong> Read the confetti homework in the <a href="recap-3.html">Session 3 recap</a>. <code>ConfettiArray</code> starts from a finished <code>Confetti</code> class, so you can begin here.</p>
     </div>
   </div>
 </section>
@@ -68,11 +71,35 @@
       <h2>Four parts, thirty minutes each</h2>
     </div>
     <div class="ws-agenda">
-      <div class="step"><div class="step-label">Part 1<b>30 min &middot; 7:00 PT</b></div><div class="step-body"><p><strong>Check in.</strong> Housekeeping, loose ends, and a look at work people chose to post in Google Classroom.</p></div></div>
-      <div class="step"><div class="step-label">Part 2<b>30 min &middot; 7:30 PT</b></div><div class="step-body"><p><a href="#predict"><strong>Concept and live coding.</strong></a> Saber covers separating the model from the drawing, then a short Java transfer.</p></div></div>
-      <div class="step"><div class="step-label">Part 3<b>30 min &middot; 8:00 PT</b></div><div class="step-body"><p><a href="#build"><strong>Guided practice.</strong></a> Joshua Hans leads one main activity, with breakouts.</p></div></div>
-      <div class="step"><div class="step-label">Part 4<b>30 min &middot; 8:30 PT</b></div><div class="step-body"><p><strong>Guest and close.</strong> Guest to be announced, then five minutes to close.</p></div></div>
+      <div class="step"><div class="step-label">Part 1<b>30 min &middot; 7:00 PT</b></div><div class="step-body"><p><a href="#checkin"><strong>Check in.</strong></a> Housekeeping, then the confetti people grew since Session 3, and one question about it.</p></div></div>
+      <div class="step"><div class="step-label">Part 2<b>30 min &middot; 7:30 PT</b></div><div class="step-body"><p><a href="#predict"><strong>Concept and live coding.</strong></a> Saber puts the confetti in a list, deletes just the third piece, and takes the picture away. Then a short Java transfer.</p></div></div>
+      <div class="step"><div class="step-label">Part 3<b>30 min &middot; 8:00 PT</b></div><div class="step-body"><p><a href="#temperatures"><strong>Guided practice.</strong></a> Joshua Hans leads temperatures from a text file: read them into an array, draw them, and make each day an object.</p></div></div>
+      <div class="step"><div class="step-label">Part 4<b>30 min &middot; 8:30 PT</b></div><div class="step-body"><p><a href="#guest"><strong>Guest and close.</strong></a> Chris Coleman, artist and open-source advocate, then five minutes to close.</p></div></div>
     </div>
+  </div>
+</section>
+
+<section id="checkin" class="ws-block">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <span class="eyebrow">Part 1 &middot; Check in</span>
+      <h2>Bring your confetti</h2>
+      <p>The homework from Session 3 was to grow the starter <code>Confetti</code> class: give each piece its own <code>x</code> and <code>y</code>, write <code>fall()</code>, and put several pieces on the screen. Share what you have, finished or not. Work from students is welcome too.</p>
+    </div>
+    <ol class="ws-predict">
+      <li>
+        <p>One question for everyone who wrote <code>fall()</code>: how does your piece know where the bottom of the window is?</p>
+        <button class="reveal-btn" type="button" aria-controls="q0">Show answer</button>
+        <div class="answer" id="q0" hidden><p><span class="out">it depends where the class lives</span> There are three common answers. The number is written in, such as <code>600</code>, which breaks when the window changes size. The class reads <code>height</code>, which works in a Processing tab named <code>Confetti</code> because that tab is part of the sketch. Or the sketch tells it: <code>fall(height)</code>. In a file of its own, such as <code>Confetti.java</code> in Pickcode, the class is not part of the sketch, so <code>height</code> isn&rsquo;t there and only the third answer works. That third answer is the one today builds on.</p></div>
+      </li>
+    </ol>
+    <details class="ws-facilitator">
+      <summary>Facilitator notes</summary>
+      <div>
+        <p>Start with whoever has work to show, and say plainly that partial work counts. Two weeks passed since Session 3, so some people will have done a lot and some nothing. Pieces that drift, spin, or pile up are all good discussion material.</p>
+        <p>Collect answers to the question in the chat before revealing anything. Anyone who wrote <code>height</code> inside a <code>.java</code> file has already met today&rsquo;s idea: the class can&rsquo;t see the window. Hold that thought until &ldquo;What Processing hides&rdquo; in Part 2.</p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -80,84 +107,116 @@
   <div class="wrap stack-lg">
     <div class="stack">
       <span class="eyebrow">Part 2 &middot; Concept &middot; Predict</span>
-      <h2>A prepared collection</h2>
-      <p>Four balls, prepared for you in an <code>ArrayList</code>. Each one counts its bounces and stops for good on its third, turning gray. <strong>Before anyone presses Run</strong>, answer the two questions. Then open <code>ActiveBalls</code> from the download and run it.</p>
+      <h2>Sixty pieces, one array</h2>
+      <p>This is the homework, finished. <code>Confetti.java</code> holds the size, place, and speed of one piece, and the rule for falling. It never draws. The sketch makes sixty pieces and draws them. <strong>Before anyone presses Run</strong>, read both files and answer the two questions. Then open <code>ConfettiArray</code> from the download and run it.</p>
     </div>
-<pre class="ws-code" data-file="ActiveBalls/ActiveBalls.pde">
-ArrayList&lt;Ball&gt; balls = new ArrayList&lt;Ball&gt;();
+<pre class="ws-code" data-file="ConfettiArray/Confetti.java: the same file in every Session 4 sketch">
+// One piece of confetti: its own size, place, and speed, and the rule for falling.
+// This file is the same in every Session 4 sketch and in plain-java.
+// It never draws, so it runs anywhere Java runs.
+public class Confetti {
+    private int size;
+    private int x;
+    private int y;
+    private int speed;
+    private boolean landed;
+
+    // No parameters: a random piece somewhere above an 800 x 600 window.
+    // The class can't ask the sketch how big the window is, so the numbers are written in.
+    public Confetti() {
+        size = (int) (Math.random() * 13 + 3);
+        x = (int) (Math.random() * 800);
+        y = (int) (Math.random() * -600);
+        speed = (int) (Math.random() * 4 + 1);
+        landed = false;
+    }
+
+    // Overloaded constructor: the caller chooses everything.
+    // Traces and tests use this one, so they get the same pieces every time.
+    public Confetti(int s, int startX, int startY, int startSpeed) {
+        size = s;
+        x = startX;
+        y = startY;
+        speed = startSpeed;
+        landed = false;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public void setSize(int s) {
+        size = s;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public int getSpeed() {
+        return speed;
+    }
+
+    public boolean hasLanded() {
+        return landed;
+    }
+
+    // Moves the piece down by its own speed.
+    // The caller says where the floor is. Once the piece touches it, it stays there.
+    public void fall(int floor) {
+        if (!landed) {
+            y = y + speed;
+            if (y + size &gt;= floor) {
+                y = floor - size;
+                landed = true;
+            }
+        }
+    }
+} // end Confetti class</pre>
+<pre class="ws-code" data-file="ConfettiArray/ConfettiArray.pde">
+Confetti[] pieces = new Confetti[60];
 
 void setup() {
-  size(400, 400);
-  balls.add(new Ball(60, 200, 4, 0));
-  balls.add(new Ball(200, 60, 0, -3));
-  balls.add(new Ball(300, 300, -5, 5));
-  balls.add(new Ball(120, 330, 2, 6));
+  size(800, 600);
+  noStroke();
+  for (int i = 0; i &lt; pieces.length; i++) {
+    pieces[i] = new Confetti();
+  }
 }
 
 void draw() {
-  background(255);
-  for (Ball b : balls) {
-    b.move();
-    b.show();
+  background(20, 24, 60);
+  for (Confetti p : pieces) {
+    p.fall(height);
+    drawConfetti(p);
   }
 }
 
-class Ball {
-  float x;
-  float y;
-  float xSpeed;
-  float ySpeed;
-  int bounces;
-
-  Ball(float startX, float startY, float startXSpeed, float startYSpeed) {
-    x = startX;
-    y = startY;
-    xSpeed = startXSpeed;
-    ySpeed = startYSpeed;
-    bounces = 0;
-  }
-
-  void move() {
-    if (bounces &lt; 3) {
-      x = x + xSpeed;
-      y = y + ySpeed;
-      if (x &gt; width - 20 || x &lt; 20) {
-        xSpeed = -xSpeed;
-        bounces = bounces + 1;
-      }
-      if (y &gt; height - 20 || y &lt; 20) {
-        ySpeed = -ySpeed;
-        bounces = bounces + 1;
-      }
-    }
-  }
-
-  void show() {
-    if (bounces &lt; 3) {
-      fill(255);
-    } else {
-      fill(180);
-    }
-    circle(x, y, 40);
-  }
+void drawConfetti(Confetti p) {
+  fill(255);
+  square(p.getX(), p.getY(), p.getSize());
 }</pre>
     <ol class="ws-predict">
       <li>
         <p>What will you see when it runs?</p>
         <button class="reveal-btn" type="button" aria-controls="q1">Show answer</button>
-        <div class="answer" id="q1" hidden><p><span class="out">four balls stopping one by one</span> One moves sideways, one up and down, one diagonally, and one steeply. Each freezes gray on its third bounce. The last one stops about four and a half seconds in.</p></div>
+        <div class="answer" id="q1" hidden><p><span class="out">white squares falling in from the top and stopping at the bottom</span> Each piece starts somewhere above the window, so they drift in over several seconds, in four different speeds and thirteen different sizes. When a piece touches the bottom it stays there, so a strip of confetti builds along the floor. The slowest pieces take up to about 20 seconds to land.</p></div>
       </li>
       <li>
-        <p>Which ball stops first?</p>
+        <p>Break it: delete the <code>for</code> loop in <code>setup()</code> that fills the array. What happens?</p>
         <button class="reveal-btn" type="button" aria-controls="q2">Show answer</button>
-        <div class="answer" id="q2" hidden><p><span class="out">the diagonal one</span> The ball that starts at (300, 300). It isn&rsquo;t the fastest. It runs into a floor and a wall, and every bounce counts, so it reaches three in about a second and a half. The ball moving only sideways is last.</p></div>
+        <div class="answer" id="q2" hidden><p><span class="out">the sketch stops with a NullPointerException</span> The error points at <code>p.fall(height)</code>. <code>new Confetti[60]</code> makes sixty empty slots, not sixty pieces. Every slot holds <code>null</code> until something puts a <code>Confetti</code> in it, and you can&rsquo;t call a method on <code>null</code>. This is one of the most common array mistakes on the AP exam.</p></div>
       </li>
     </ol>
     <details class="ws-facilitator">
       <summary>Facilitator notes</summary>
       <div>
-        <p>Most people pick the fastest-looking ball for question 2. The real answer rewards reading the rule (&ldquo;every wall hit counts&rdquo;) rather than the motion, which is the habit this session builds.</p>
-        <p>The list is prepared for participants on purpose. <code>ArrayList</code> is new here, and today it only has to hold four objects. Anyone who missed Session 3 can start right here.</p>
+        <p>One <code>Confetti[]</code> replaces the parallel arrays from Joshua Hans&rsquo;s Session 3 demo: one array for x, one for y, one for size. Ask how many arrays this sketch needs now. One, because each piece carries its own fields.</p>
+        <p>Question 2 is worth running live. Read the error message out loud and find the line it names. The capital-letter habit from Session 3 helps here: <code>Confetti[]</code> is a type, and so is <code>new Confetti()</code>, and the loop is the only place the second one appears.</p>
       </div>
     </details>
   </div>
@@ -167,113 +226,158 @@ class Ball {
   <div class="wrap stack-lg">
     <div class="stack">
       <span class="eyebrow">Part 2 &middot; Concept &middot; Live coding</span>
-      <h2>Count it, then take the picture away</h2>
+      <h2>Delete just the third piece</h2>
       <p>
-        The facilitator runs <code>ActiveTrace</code>: <code>ActiveBalls</code> plus a few lines
-        that count the active balls each frame and print a line whenever the count changes.
-        <strong>Write your answers to questions 3&ndash;6 first.</strong>
+        An array can&rsquo;t shrink. An <code>ArrayList</code> can. <code>LandingTrace</code> puts
+        five pieces with fixed sizes, places, and speeds in a list, so it does the same thing every
+        run. Each frame, it counts the landed pieces and prints a line whenever the count changes.
+        <strong>Write your answers to questions 3&ndash;7 first.</strong>
       </p>
     </div>
-<pre class="ws-code" data-file="ActiveTrace/ActiveTrace.pde: the lines added to ActiveBalls">
-int lastActive = 4;
+<pre class="ws-code" data-file="LandingTrace/LandingTrace.pde (Confetti.java is the same file as above)">
+ArrayList&lt;Confetti&gt; pieces = new ArrayList&lt;Confetti&gt;();
+int lastLanded = 0;
 
-// at the end of draw():
-  int active = 0;
-  for (Ball b : balls) {
-    if (b.bounces &lt; 3) {
-      active = active + 1;
+void setup() {
+  size(800, 600);
+  noStroke();
+  //                       size  x    y    speed
+  pieces.add(new Confetti(10, 120,    0, 3));
+  pieces.add(new Confetti(14, 260,  300, 2));
+  pieces.add(new Confetti( 6, 400, -100, 4));
+  pieces.add(new Confetti(12, 540,  480, 1));
+  pieces.add(new Confetti( 8, 680, -200, 5));
+}
+
+void draw() {
+  background(20, 24, 60);
+  for (Confetti p : pieces) {
+    p.fall(height);
+    drawConfetti(p);
+  }
+
+  int landed = 0;
+  for (Confetti p : pieces) {
+    if (p.hasLanded()) {
+      landed++;
     }
   }
-  if (active != lastActive) {
-    println("frame " + frameCount + ": " + active + " active");
-    lastActive = active;
-  }</pre>
+  if (landed != lastLanded) {
+    println("frame " + frameCount + ": " + landed + " landed");
+    lastLanded = landed;
+  }
+}
+
+void drawConfetti(Confetti p) {
+  if (p.hasLanded()) {
+    fill(255, 200, 60);
+  } else {
+    fill(255);
+  }
+  square(p.getX(), p.getY(), p.getSize());
+}</pre>
     <ol class="ws-predict" start="3">
       <li>
-        <p>How many lines will the console print?</p>
+        <p>Which piece lands first?</p>
         <button class="reveal-btn" type="button" aria-controls="q3">Show answer</button>
-        <div class="answer" id="q3" hidden><p><span class="out">four</span> One each time a ball stops. If two balls stopped on the same frame, there would be fewer lines, because the count would drop by two at once.</p></div>
+        <div class="answer" id="q3" hidden><p><span class="out">the slowest one</span> The piece at index 3, with speed 1. It starts at y 480, so it only has about 108 pixels to fall. The fastest piece, speed 5, starts above the window and lands third. Reading where each piece starts beats watching how fast it moves.</p></div>
       </li>
       <li>
-        <p>What are the first and last lines?</p>
+        <p>How many lines will the console print, and what are the first and last?</p>
         <button class="reveal-btn" type="button" aria-controls="q4">Show answer</button>
         <div class="answer" id="q4" hidden>
-<pre class="ws-console">frame 91: 3 active
-frame 131: 2 active
-frame 256: 1 active
-frame 265: 0 active</pre>
-          <p>Frame 91 is the diagonal ball from question 2. Nobody is expected to predict the frame numbers. The order is the part to reason about.</p>
+<pre class="ws-console">frame 108: 1 landed
+frame 143: 2 landed
+frame 159: 3 landed
+frame 174: 4 landed
+frame 197: 5 landed</pre>
+          <p>Five lines, one for each landing, because no two pieces land on the same frame. Nobody is expected to predict the frame numbers. The order is the part to reason about.</p>
         </div>
       </li>
       <li>
-        <p>Break it: delete <code>b.show();</code>. What changes?</p>
+        <p>Break it: delete <code>drawConfetti(p);</code>. What changes?</p>
         <button class="reveal-btn" type="button" aria-controls="q5">Show answer</button>
-        <div class="answer" id="q5" hidden><p><span class="out">the window goes blank, and the console doesn&rsquo;t change</span> The same four lines print on the same frames. The behavior never needed the picture. Separating that behavior from its drawing is what this session is about. The behavior on its own is called a <em>model</em>.</p></div>
+        <div class="answer" id="q5" hidden><p><span class="out">the window goes dark, and the console doesn&rsquo;t change</span> The same five lines print on the same frames. The falling never needed the picture. That behavior on its own, the state and the rules, is called a <em>model</em>. The drawing is the <em>view</em>. Separating them is what this session is about.</p></div>
       </li>
       <li>
-        <p>Undo that. In <code>move()</code>, change <code>bounces &lt; 3</code> to <code>bounces &lt;= 3</code>. What changes?</p>
+        <p>Undo that. Session 3&rsquo;s question: add <code>pieces.remove(2);</code> as the last line of <code>setup()</code>. Which line disappears from the console?</p>
         <button class="reveal-btn" type="button" aria-controls="q6">Show answer</button>
-        <div class="answer" id="q6" hidden><p><span class="out">same console, wrong picture</span> The console prints the same four lines, because the counting loop still says <code>&lt; 3</code>. But each gray ball keeps moving until it bounces once more. The rule &ldquo;a ball is active&rdquo; now lives in three places, and they disagree. In the build, one method, <code>isActive()</code>, puts it in one place.</p></div>
+        <div class="answer" id="q6" hidden>
+<pre class="ws-console">frame 108: 1 landed
+frame 143: 2 landed
+frame 159: 3 landed
+frame 197: 4 landed</pre>
+          <p>The frame 174 line is gone: that was the piece at index 2, the third one added. The last line now says <code>4 landed</code>, because there are only four pieces. One call, and no other list needs to stay lined up. With parallel arrays, the same change meant removing from every array.</p>
+        </div>
+      </li>
+      <li>
+        <p>Now make it <code>pieces.remove(3);</code>. Which line disappears?</p>
+        <button class="reveal-btn" type="button" aria-controls="q7">Show answer</button>
+        <div class="answer" id="q7" hidden>
+<pre class="ws-console">frame 143: 1 landed
+frame 159: 2 landed
+frame 174: 3 landed
+frame 197: 4 landed</pre>
+          <p>Frame 108 is gone. Index 3 is the fourth piece, the slow one that landed first. &ldquo;The third piece&rdquo; is index 2, because counting starts at 0. If you call <code>remove(2)</code> and then <code>remove(3)</code>, the second call removes a different piece than it would alone, because everything after index 2 slid down one place.</p>
+        </div>
       </li>
     </ol>
 
     <div class="stack">
       <h3>What Processing hides</h3>
-      <p>Processing lets a class reach for anything the sketch has: <code>width</code>, <code>height</code>, <code>circle()</code>. That is convenient, and it is why this <code>Ball</code> can&rsquo;t run anywhere else. Here is the same class as a model only.</p>
+      <p>Back to the check-in question. A class in a Processing tab can reach for anything the sketch has: <code>width</code>, <code>height</code>, <code>square()</code>. That is convenient, and it is why such a class can&rsquo;t run anywhere else. Today&rsquo;s <code>Confetti</code> lives in its own <code>.java</code> file, as it does in Pickcode, so it has to be told.</p>
     </div>
     <div class="seam">
       <div class="side side-a">
-        <div class="side-head"><span class="dot"></span>Model and view, mixed</div>
-<pre><span class="k">class</span> <span class="t">Ball</span> {
-  <span class="c">// fields and constructor</span>
+        <div class="side-head"><span class="dot"></span>Model and view, mixed: a Processing tab</div>
+<pre><span class="k">class</span> <span class="t">Confetti</span> {
+  <span class="c">// fields and constructors</span>
 
-  <span class="k">void</span> move() {
-    <span class="k">if</span> (bounces &lt; <span class="n">3</span>) {
-      <span class="c">// ... uses width and height</span>
+  <span class="k">void</span> fall() {
+    y = y + speed;
+    <span class="k">if</span> (y + size &gt;= height) {
+      y = height - size;
     }
   }
 
   <span class="k">void</span> show() {
-    <span class="k">if</span> (bounces &lt; <span class="n">3</span>) {
-      fill(<span class="n">255</span>);
-    } <span class="k">else</span> {
-      fill(<span class="n">180</span>);
-    }
-    circle(x, y, <span class="n">40</span>);
+    fill(<span class="n">255</span>);
+    square(x, y, size);
   }
 }</pre>
       </div>
       <div class="side side-b">
-        <div class="side-head"><span class="dot"></span>Model only: Ball.java</div>
-<pre><span class="k">public class</span> <span class="t">Ball</span> {
-  <span class="c">// private fields and constructor</span>
+        <div class="side-head"><span class="dot"></span>Model only: Confetti.java</div>
+<pre><span class="k">public class</span> <span class="t">Confetti</span> {
+  <span class="c">// private fields and constructors</span>
 
-  <span class="k">public boolean</span> isActive() {
-    <span class="k">return</span> bounces &lt; <span class="n">3</span>;
-  }
-
-  <span class="k">public void</span> move(<span class="k">int</span> w, <span class="k">int</span> h) {
-    <span class="k">if</span> (isActive()) {
-      <span class="c">// ... uses w and h</span>
+  <span class="k">public void</span> fall(<span class="k">int</span> floor) {
+    <span class="k">if</span> (!landed) {
+      y = y + speed;
+      <span class="k">if</span> (y + size &gt;= floor) {
+        y = floor - size;
+        landed = <span class="k">true</span>;
+      }
     }
   }
 
-  <span class="c">// getX(), getY(), getBounces()</span>
+  <span class="c">// getX(), getY(), getSize(), hasLanded()</span>
 }</pre>
       </div>
     </div>
     <ul class="plain">
-      <li><strong>A model is the state and the rules.</strong> A view is how they are drawn. The model on the right never draws, and it is told the size of its world instead of reading it from a window.</li>
+      <li><strong>A model is the state and the rules.</strong> A view is how they are drawn. The model on the right never draws, and it is told where the floor is instead of reading it from a window. The sketch&rsquo;s <code>drawConfetti()</code> is the view.</li>
       <li><strong>Once they are apart, the model can go anywhere</strong>: into plain Java, into a test, onto the AP exam. The view stays in the sketch.</li>
     </ul>
     <details class="ws-facilitator">
       <summary>Facilitator notes</summary>
       <div>
-        <p>Question 5 is the hinge of the session. Run it on screen and let the blank window sit there while the console keeps printing. It makes &ldquo;the model doesn&rsquo;t need the picture&rdquo; obvious in a way no diagram does.</p>
-        <p>Question 6 is a real bug pattern: the same condition written in several places, edited in one. It motivates <code>isActive()</code> better than any rule about avoiding duplicate code.</p>
+        <p>Question 5 is the hinge of the session. Run it on screen and let the dark window sit there while the console keeps printing. It makes &ldquo;the model doesn&rsquo;t need the picture&rdquo; obvious in a way no diagram does.</p>
+        <p>Questions 6 and 7 answer Session 3&rsquo;s question directly. Expect someone to say <code>remove(3)</code> for &ldquo;the third piece.&rdquo; That off-by-one is the point of question 7, so let it happen before you reveal 6.</p>
+        <p>The constructor with four parameters is what makes the trace and the tests possible. The constructor with none still picks random values, and it still has 800 and 600 written in, because the class can&rsquo;t ask the sketch. Leave that for anyone who wants to fix it.</p>
       </div>
     </details>
-    <div class="stack"><h3>Step through the removal</h3><p>About four minutes. Ask for a prediction first. <a href="demos.html?demo=removal&amp;view=slide">Open it for projecting ↗</a></p></div>
+    <div class="stack"><h3>Step through the removal</h3><p>About four minutes. Ask for a prediction first. Removing while looping forward skips an element, which is the same bug the tests below catch. <a href="demos.html?demo=removal&amp;view=slide">Open it for projecting ↗</a></p></div>
     <div class="vj-demo" data-demo="removal"></div>
   </div>
 </section>
@@ -282,207 +386,203 @@ frame 265: 0 active</pre>
   <div class="wrap stack-lg">
     <div class="stack">
       <span class="eyebrow">Part 2 &middot; About 5 minutes live &middot; Java transfer</span>
-      <h2>The model, with no window at all</h2>
+      <h2>The same Confetti.java, with no window at all</h2>
       <p>
-        <code>Ball.java</code> is the model from the right-hand side above, in full.
-        <code>BallModel.java</code> holds the prepared collection. <strong>Before you open it,
-        write <code>countActive()</code> yourself from this header.</strong>
+        <code>plain-java/Confetti.java</code> is the same file the sketches use, unchanged.
+        <code>ConfettiModel.java</code> holds the list from <code>LandingTrace</code>.
+        <strong>Before you open it, write <code>countLanded()</code> yourself from this header.</strong>
       </p>
     </div>
-<pre class="ws-code" data-file="Write the body. balls is an ArrayList&lt;Ball&gt; field of BallModel.">
-/** Returns how many balls are still active. */
-public int countActive()</pre>
+<pre class="ws-code" data-file="Write the body. pieces is an ArrayList&lt;Confetti&gt; field of ConfettiModel.">
+/** Returns how many pieces have landed. */
+public int countLanded()</pre>
     <button class="reveal-btn" type="button" aria-controls="query-answer">Show one answer</button>
     <div class="answer" id="query-answer" hidden>
-<pre class="ws-console">public int countActive() {
+<pre class="ws-console">public int countLanded() {
   int count = 0;
-  for (Ball b : balls) {
-    if (b.isActive()) {
+  for (Confetti p : pieces) {
+    if (p.hasLanded()) {
       count++;
     }
   }
   return count;
 }</pre>
-      <p>Start the count at 0, visit every ball, test with the method you were given, return the count. A loop with an index, <code>balls.get(i)</code>, earns the same credit.</p>
+      <p>Start the count at 0, visit every piece, test with the method you were given, return the count. A loop with an index, <code>pieces.get(i)</code>, earns the same credit.</p>
     </div>
     <div class="ws-java">
-<pre class="ws-code" data-file="plain-java/BallModel.java">
+<pre class="ws-code" data-file="plain-java/ConfettiModel.java">
 import java.util.ArrayList;
 
-public class BallModel {
-  private ArrayList&lt;Ball&gt; balls;
-  private int width;
-  private int height;
+// The LandingTrace sketch with the picture taken away.
+public class ConfettiModel {
+    private ArrayList&lt;Confetti&gt; pieces;
+    private int floor;
 
-  public BallModel(int w, int h) {
-    balls = new ArrayList&lt;Ball&gt;();
-    width = w;
-    height = h;
-  }
-
-  /** Adds the four starting balls, the same ones the sketch starts with. */
-  public void addStartingBalls() {
-    balls.add(new Ball(60, 200, 4, 0));
-    balls.add(new Ball(200, 60, 0, -3));
-    balls.add(new Ball(300, 300, -5, 5));
-    balls.add(new Ball(120, 330, 2, 6));
-  }
-
-  public void add(Ball b) {
-    balls.add(b);
-  }
-
-  public int size() {
-    return balls.size();
-  }
-
-  /** Moves every ball one frame. */
-  public void step() {
-    for (Ball b : balls) {
-      b.move(width, height);
+    public ConfettiModel(int f) {
+        pieces = new ArrayList&lt;Confetti&gt;();
+        floor = f;
     }
-  }
 
-  /** Returns how many balls are still active. */
-  public int countActive() {
-    int count = 0;
-    for (Ball b : balls) {
-      if (b.isActive()) {
-        count++;
-      }
+    /** Adds the five starting pieces, the same ones LandingTrace starts with. */
+    public void addStartingPieces() {
+        pieces.add(new Confetti(10, 120, 0, 3));
+        pieces.add(new Confetti(14, 260, 300, 2));
+        pieces.add(new Confetti(6, 400, -100, 4));
+        pieces.add(new Confetti(12, 540, 480, 1));
+        pieces.add(new Confetti(8, 680, -200, 5));
     }
-    return count;
-  }
 
-  /** Removes every ball that is no longer active. Returns how many it removed. */
-  public int removeInactive() {
-    int removed = 0;
-    for (int i = balls.size() - 1; i &gt;= 0; i--) {
-      if (!balls.get(i).isActive()) {
-        balls.remove(i);
-        removed++;
-      }
+    public void add(Confetti p) {
+        pieces.add(p);
     }
-    return removed;
-  }
 
-  public static void main(String[] args) {
-    BallModel model = new BallModel(400, 400);
-    model.addStartingBalls();
-
-    int frame = 0;
-    int active = model.countActive();
-    while (active &gt; 0) {
-      frame++;
-      model.step();
-      int now = model.countActive();
-      if (now != active) {
-        System.out.println("frame " + frame + ": " + now + " active");
-        active = now;
-      }
+    public int size() {
+        return pieces.size();
     }
-  }
+
+    /** Moves every piece one frame. */
+    public void step() {
+        for (Confetti p : pieces) {
+            p.fall(floor);
+        }
+    }
+
+    /** Returns how many pieces have landed. */
+    public int countLanded() {
+        int count = 0;
+        for (Confetti p : pieces) {
+            if (p.hasLanded()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /** Removes every piece that has landed. Returns how many it removed. */
+    public int removeLanded() {
+        int removed = 0;
+        for (int i = pieces.size() - 1; i &gt;= 0; i--) {
+            if (pieces.get(i).hasLanded()) {
+                pieces.remove(i);
+                removed++;
+            }
+        }
+        return removed;
+    }
+
+    public static void main(String[] args) {
+        ConfettiModel model = new ConfettiModel(600);
+        model.addStartingPieces();
+        int frame = 0;
+        int landed = 0;
+        while (landed &lt; model.size()) {
+            frame++;
+            model.step();
+            int now = model.countLanded();
+            if (now != landed) {
+                System.out.println("frame " + frame + ": " + now + " landed");
+                landed = now;
+            }
+        }
+    }
 }</pre>
     </div>
-    <p>Put <code>Ball.java</code>, <code>BallModel.java</code>, and <code>BallModelTest.java</code> in one folder. In an IDE, make one project. From a terminal, run <code>javac *.java</code>, then <code>java BallModel</code>. In the session, trace one file together in about five minutes, and run the rest on your own. <strong>The test: the output must match the <code>ActiveTrace</code> console line for line.</strong></p>
-<pre class="ws-console">frame 91: 3 active
-frame 131: 2 active
-frame 256: 1 active
-frame 265: 0 active</pre>
-    <p>Identical. <code>draw()</code> became a <code>while</code> loop that runs until nothing is active, and <code>frameCount</code> became a counter you keep yourself.</p>
+    <p>Put <code>Confetti.java</code>, <code>ConfettiModel.java</code>, and <code>ConfettiModelTest.java</code> in one folder. In an IDE, make one project. From a terminal, run <code>javac *.java</code>, then <code>java ConfettiModel</code>. In the session, trace one file together in about five minutes, and run the rest on your own. <strong>The test: the output must match the <code>LandingTrace</code> console line for line.</strong></p>
+<pre class="ws-console">frame 108: 1 landed
+frame 143: 2 landed
+frame 159: 3 landed
+frame 174: 4 landed
+frame 197: 5 landed</pre>
+    <p>Identical. <code>draw()</code> became a <code>while</code> loop that runs until every piece has landed, and <code>frameCount</code> became a counter you keep yourself.</p>
 
     <div class="stack">
       <h3>Test what the picture can&rsquo;t</h3>
-      <p><code>BallModelTest.java</code> checks one case per line: the third-bounce boundary, a corner hit that counts twice, an empty model, all active, none active, and three stopped balls side by side. <strong>Predict PASS or FAIL for each line before you run <code>java BallModelTest</code>.</strong></p>
+      <p><code>ConfettiModelTest.java</code> checks one case per line: a piece that exactly touches the floor, one a pixel above it, a landed piece that should stay put, an empty model, none landed, one, all, and two landed pieces side by side. <strong>Predict PASS or FAIL for each line before you run <code>java ConfettiModelTest</code>.</strong></p>
     </div>
     <div class="ws-java">
-<pre class="ws-code" data-file="plain-java/BallModelTest.java">
-public class BallModelTest {
+<pre class="ws-code" data-file="plain-java/ConfettiModelTest.java">
+public class ConfettiModelTest {
+    public static void main(String[] args) {
+        // fall: the boundary at the floor
+        Confetti touching = new Confetti(10, 0, 580, 10);
+        touching.fall(600);
+        check("touching the floor, landed", true, touching.hasLanded());
+        check("touching the floor, y", 590, touching.getY());
 
-  public static void main(String[] args) {
-    // isActive: the boundary at the third bounce
-    Ball corner = new Ball(370, 370, 15, 15);
-    corner.move(400, 400);
-    check("a corner hit counts twice", 2, corner.getBounces());
-    check("two bounces is still active", true, corner.isActive());
+        Confetti above = new Confetti(10, 0, 579, 10);
+        above.fall(600);
+        check("one pixel above, landed", false, above.hasLanded());
 
-    Ball runner = new Ball(200, 200, 10, 0);
-    for (int frame = 1; frame &lt;= 100; frame++) {
-      runner.move(400, 400);
+        touching.fall(600);
+        check("a landed piece stays put", 590, touching.getY());
+
+        // countLanded: empty, none, one, all
+        check("empty model, countLanded", 0, new ConfettiModel(600).countLanded());
+        check("starting five, countLanded", 0, stepped(0).countLanded());
+        check("after 108 frames, countLanded", 1, stepped(108).countLanded());
+        check("after 197 frames, countLanded", 5, stepped(197).countLanded());
+
+        // removeLanded: two landed pieces side by side
+        ConfettiModel late = stepped(159);
+        check("after 159 frames, removeLanded", 3, late.removeLanded());
+        check("after 159 frames, size after", 2, late.size());
     }
-    check("after 100 frames, bounces", 3, runner.getBounces());
-    check("after 100 frames, active", false, runner.isActive());
 
-    // countActive: empty, all, some, none
-    check("empty model, countActive", 0, new BallModel(400, 400).countActive());
-    check("starting four, countActive", 4, stepped(0).countActive());
-    check("after 91 frames, countActive", 3, stepped(91).countActive());
-    check("after 265 frames, countActive", 0, stepped(265).countActive());
-
-    // removeInactive: three stopped balls side by side
-    BallModel late = stepped(260);
-    check("after 260 frames, removeInactive", 3, late.removeInactive());
-    check("after 260 frames, size after", 1, late.size());
-  }
-
-  /** Returns a model with the four starting balls, run for the given number of frames. */
-  private static BallModel stepped(int frames) {
-    BallModel model = new BallModel(400, 400);
-    model.addStartingBalls();
-    for (int frame = 1; frame &lt;= frames; frame++) {
-      model.step();
+    /** Returns a model with the five starting pieces, run for the given number of frames. */
+    private static ConfettiModel stepped(int frames) {
+        ConfettiModel model = new ConfettiModel(600);
+        model.addStartingPieces();
+        for (int frame = 1; frame &lt;= frames; frame++) {
+            model.step();
+        }
+        return model;
     }
-    return model;
-  }
 
-  private static void check(String name, int expected, int actual) {
-    report(name, expected == actual, "" + expected, "" + actual);
-  }
+    private static void check(String name, int expected, int actual) {
+        report(name, expected == actual, "" + expected, "" + actual);
+    }
 
-  private static void check(String name, boolean expected, boolean actual) {
-    report(name, expected == actual, "" + expected, "" + actual);
-  }
+    private static void check(String name, boolean expected, boolean actual) {
+        report(name, expected == actual, "" + expected, "" + actual);
+    }
 
-  private static void report(String name, boolean passed, String expected, String actual) {
-    String result = passed ? "PASS" : "FAIL";
-    System.out.println(result + "  " + name + ": expected " + expected + ", got " + actual);
-  }
+    private static void report(String name, boolean passed, String expected, String actual) {
+        String result = passed ? "PASS" : "FAIL";
+        System.out.println(result + "  " + name + ": expected " + expected + ", got " + actual);
+    }
 }</pre>
     </div>
     <button class="reveal-btn" type="button" aria-controls="test-out">Show the output</button>
     <div class="answer" id="test-out" hidden>
-<pre class="ws-console">PASS  a corner hit counts twice: expected 2, got 2
-PASS  two bounces is still active: expected true, got true
-PASS  after 100 frames, bounces: expected 3, got 3
-PASS  after 100 frames, active: expected false, got false
-PASS  empty model, countActive: expected 0, got 0
-PASS  starting four, countActive: expected 4, got 4
-PASS  after 91 frames, countActive: expected 3, got 3
-PASS  after 265 frames, countActive: expected 0, got 0
-PASS  after 260 frames, removeInactive: expected 3, got 3
-PASS  after 260 frames, size after: expected 1, got 1</pre>
+<pre class="ws-console">PASS  touching the floor, landed: expected true, got true
+PASS  touching the floor, y: expected 590, got 590
+PASS  one pixel above, landed: expected false, got false
+PASS  a landed piece stays put: expected 590, got 590
+PASS  empty model, countLanded: expected 0, got 0
+PASS  starting five, countLanded: expected 0, got 0
+PASS  after 108 frames, countLanded: expected 1, got 1
+PASS  after 197 frames, countLanded: expected 5, got 5
+PASS  after 159 frames, removeLanded: expected 3, got 3
+PASS  after 159 frames, size after: expected 2, got 2</pre>
       <p>Everything passes, which only matters once you see what fails. Try the two questions below.</p>
     </div>
     <ol class="ws-predict">
       <li>
-        <p>A colleague writes <code>isActive()</code> as <code>return bounces &lt;= 3;</code>. Which tests fail?</p>
+        <p>A colleague writes the landing check in <code>fall()</code> as <code>y + size &gt; floor</code>. Which tests fail? Does <code>java ConfettiModel</code> still match?</p>
         <button class="reveal-btn" type="button" aria-controls="t1">Show answer</button>
         <div class="answer" id="t1" hidden>
-<pre class="ws-console">FAIL  after 100 frames, active: expected false, got true
-FAIL  after 91 frames, countActive: expected 3, got 4
-FAIL  after 265 frames, countActive: expected 0, got 2
-FAIL  after 260 frames, removeInactive: expected 3, got 2
-FAIL  after 260 frames, size after: expected 1, got 2</pre>
-          <p>Five failures from one character. &ldquo;After 100 frames, bounces&rdquo; still passes, because the ball has bounced exactly three times by then. It just hasn&rsquo;t stopped. A boundary test only helps when it sits right on the boundary.</p>
+<pre class="ws-console">FAIL  touching the floor, landed: expected true, got false
+FAIL  after 108 frames, countLanded: expected 1, got 0</pre>
+          <p>Two failures from one character. A piece that exactly touches the floor no longer lands, so it lands one frame later instead. &ldquo;Touching the floor, y&rdquo; and &ldquo;a landed piece stays put&rdquo; still pass, because the piece happens to end up at 590 either way. <code>java ConfettiModel</code> doesn&rsquo;t match anymore: the first two lines move to frames 109 and 144, and the other three stay put, because those pieces overshoot the floor rather than touching it. A boundary test only helps when it sits right on the boundary.</p>
         </div>
       </li>
       <li>
-        <p>Another colleague writes <code>removeInactive()</code> with a forward loop, <code>for (int i = 0; i &lt; balls.size(); i++)</code>. Which tests fail? Does <code>java BallModel</code> still match the sketch?</p>
+        <p>Another colleague writes <code>removeLanded()</code> with a forward loop, <code>for (int i = 0; i &lt; pieces.size(); i++)</code>. Which tests fail? Does <code>java ConfettiModel</code> still match?</p>
         <button class="reveal-btn" type="button" aria-controls="t2">Show answer</button>
         <div class="answer" id="t2" hidden>
-<pre class="ws-console">FAIL  after 260 frames, removeInactive: expected 3, got 2
-FAIL  after 260 frames, size after: expected 1, got 2</pre>
-          <p>And yes, <code>java BallModel</code> still prints the same four lines, because <code>main</code> never removes anything. Removing index 1 slides the next ball into index 1, and the loop moves on to index 2 and skips it. Neither the sketch nor <code>main</code> could have shown you this bug. Only a test with stopped balls side by side can.</p>
+<pre class="ws-console">FAIL  after 159 frames, removeLanded: expected 3, got 2
+FAIL  after 159 frames, size after: expected 2, got 3</pre>
+          <p>And yes, <code>java ConfettiModel</code> still prints the same five lines, because <code>main</code> never removes anything. After 159 frames, the pieces at indexes 1, 3, and 4 have landed. Removing index 1 slides everything after it down one place, so the piece that was at index 3 is now at index 2. Removing it slides the last landed piece into index 2, and <code>i++</code> moves past it. Neither the sketch nor <code>main</code> could have shown you this bug. Only a test with landed pieces side by side can.</p>
         </div>
       </li>
     </ol>
@@ -501,84 +601,37 @@ FAIL  after 260 frames, size after: expected 1, got 2</pre>
   </div>
 </section>
 
-<section id="build" class="ws-block">
+<section id="temperatures" class="ws-block">
   <div class="wrap stack-lg">
     <div class="stack">
       <span class="eyebrow">Part 3 &middot; Guided practice with Joshua Hans</span>
-      <h2>Pull the model out, with the picture on</h2>
-      <p>Work in <code>ActiveBalls</code>. Every supported mission has to leave the picture exactly as it was, so the running sketch is your first test. The supported missions end at <code>ModelViewCheckpoint</code>. If you fall behind, open that and carry on from there.</p>
+      <h2>Temperatures from a text file</h2>
+      <p>Joshua Hans is preparing this activity. Its directions and files will be added here before Sunday.</p>
     </div>
-    <h3>Supported</h3>
-    <div class="grid">
-      <article class="ws-mission">
-        <span class="eyebrow">Mission 1</span>
-        <h3>Take the drawing out</h3>
-        <p>Move <code>show()</code> out of <code>Ball</code> and into the sketch as <code>void drawBall(Ball b)</code>, using <code>b.x</code>, <code>b.y</code>, and <code>b.bounces</code>. Change <code>move()</code> to <code>move(int w, int h)</code>, use <code>w</code> and <code>h</code> where it said <code>width</code> and <code>height</code>, and call <code>b.move(width, height);</code> and <code>drawBall(b);</code>.</p>
-        <p class="ws-expect"><strong>Expect</strong> &nbsp;No visible change. <code>Ball</code> no longer uses anything that belongs to Processing.</p>
-      </article>
-      <article class="ws-mission">
-        <span class="eyebrow">Mission 2</span>
-        <h3>Name the rule</h3>
-        <p>Add <code>boolean isActive() { return bounces &lt; 3; }</code> to <code>Ball</code>. Use <code>isActive()</code> in <code>move()</code> and in <code>drawBall()</code> in place of each <code>bounces &lt; 3</code>.</p>
-        <p class="ws-expect"><strong>Expect</strong> &nbsp;No visible change. The rule now lives in one place, so question 6&rsquo;s bug can&rsquo;t happen anymore.</p>
-      </article>
-      <article class="ws-mission">
-        <span class="eyebrow">Mission 3</span>
-        <h3>Ask the collection</h3>
-        <p>In the sketch, write <code>int countActive()</code>: loop over <code>balls</code>, count the ones where <code>isActive()</code> is true, and return the count. Add <code>textSize(16);</code> to <code>setup()</code>, and show it with <code>fill(0); text(countActive() + " active", 10, 25);</code></p>
-        <p class="ws-expect"><strong>Expect</strong> &nbsp;&ldquo;4 active&rdquo; in the corner, dropping by one as each ball stops, and reaching 0 about four and a half seconds in. This is <code>ModelViewCheckpoint</code>.</p>
-      </article>
-    </div>
-    <h3>Independent extension</h3>
-    <div class="grid">
-      <article class="ws-mission stretch">
-        <span class="eyebrow">Extension 1</span>
-        <h3>Clear the stopped balls</h3>
-        <p>Write <code>int removeInactive()</code>: loop through <code>balls</code> backward, remove every ball that is not active, and return how many you removed. Call it when the <code>c</code> key is pressed, and print the result.</p>
-        <p class="ws-expect"><strong>Expect</strong> &nbsp;<code>c</code> makes the gray balls disappear, and the console reports how many went. An <code>ArrayList</code> can shrink. An array can&rsquo;t.</p>
-      </article>
-      <article class="ws-mission stretch">
-        <span class="eyebrow">Extension 2</span>
-        <h3>Add by clicking</h3>
-        <p>Add <code>mousePressed()</code>: add a new <code>Ball</code> at the mouse, kept inside the walls with <code>constrain</code>, with speeds from <code>random(-6, 6)</code>.</p>
-        <p class="ws-expect"><strong>Expect</strong> &nbsp;Each click adds a white ball and raises the count by one. The input stays in the sketch. The model only receives a new ball. One answer to both extensions is <code>ModelViewComplete</code>.</p>
-      </article>
-    </div>
-    <details class="ws-facilitator">
-      <summary>Facilitator notes</summary>
-      <div>
-        <p>&ldquo;Refactor with the picture on&rdquo; is the move to teach. A change that breaks the picture is caught in seconds, and students trust a change once the sketch still looks right.</p>
-        <p>Mission 3 is a complete free-response Question 3 answer in miniature: loop, condition, count, return. Point out that it calls <code>isActive()</code> instead of repeating <code>bounces &lt; 3</code>. Calling the method you were given is how those questions work.</p>
-        <p>In extension 1, someone will remove inside a <code>for (Ball b : balls)</code> loop. Java stops that with a <code>ConcurrentModificationException</code>. Someone else will loop forward with an index and skip a ball. The tests in the transfer catch that one.</p>
-      </div>
-    </details>
+    <ul class="plain">
+      <li><strong>Read it in.</strong> A text file of temperature readings goes into an array, one reading per element.</li>
+      <li><strong>Draw it.</strong> Loop over the array and turn each reading into something you can see: a hotter day gets a taller bar or a bigger circle.</li>
+      <li><strong>Make each day an object.</strong> Each line becomes a record that knows its month, its day of the month, and its temperature.</li>
+      <li><strong>Start on paper.</strong> Sketch the data and the picture by hand before writing code.</li>
+    </ul>
+    <p>Everyone has a temperature where they are, so everyone has a reading to add. The traversals from Part 2 come back: counting, finding, and looping over every element.</p>
+    <div class="note"><p><strong>Want to start early?</strong> The <a href="labs.html#data-bars">data bars lab</a> turns a small text file into a bar chart, one line at a time, with a plain-Java version.</p></div>
   </div>
 </section>
 
-<section id="exchange" class="ws-block">
+<section id="guest" class="ws-block">
   <div class="wrap stack-lg">
     <div class="stack">
-      <span class="eyebrow">After the session &middot; Optional</span>
-      <h2>What counts as evidence?</h2>
-      <p>Use a group you teach or plan to teach, or yourself as a learner. Work in pairs for the exchange; the first revision happens inside the core session.</p>
+      <span class="eyebrow">Part 4 &middot; Guest</span>
+      <h2>Meet Chris Coleman</h2>
+      <p>Chris Coleman is an artist and the director of ACCAD, the Advanced Computing Center for the Arts and Design at Ohio State. Before that, he taught for seventeen years at the University of Denver, where he founded and directed the Clinic for Open Source Arts. The clinic supports the people and communities who build open-source tools for artists, and it hosted a Processing Community Day. His own work includes sculpture, video, creative coding, and interactive installations.</p>
+      <p>Every sketch in this workshop runs on tools that people chose to build in the open. Chris has spent years helping more people take part in making those tools, from writing code to deciding how a project is run, and that includes high school students. Bring your questions, out loud or in the chat.</p>
     </div>
-    <ol class="ws-checklist">
-      <li><div><h3>Adapt</h3><p>Open your copy of the handout in this session&rsquo;s Google Classroom assignment, or <a href="downloads/workshop/session-4/session-4-student-handout.md">download it &darr;</a>. Change one prompt for your learners. Keep the prediction before Run and a way to check the answer.</p></div></li>
-      <li><div><h3>Exchange</h3><p>Use a minute to pair up, then three minutes each to try the opening instructions. Ask: Who is this for? What will learners predict? Where might they get stuck? Give one specific suggestion, using the discussion prompt below to focus your feedback.</p></div></li>
-      <li><div><h3>Revise</h3><p>Make one change, and write one sentence: what did you change, for whom, and why? If you would like it shown at the next check-in, post it in Google Classroom. Posting is optional.</p></div></li>
-    </ol>
-    <div class="note">
-      <p><strong>Discussion prompt.</strong> A student&rsquo;s <code>countActive()</code> passes every test. What else would you want to see before you were sure they understand it? Which would you assess: the sketch, the tests they wrote, or a written explanation?</p>
-    </div>
-    <button class="reveal-btn" type="button" aria-controls="example-response">Show an example response</button>
-    <div class="answer" id="example-response" hidden>
-      <p>&ldquo;Passing my tests only shows the method is right. I want to see the tests the student would have written. If they list the empty case and the side-by-side case without being told, they understand the traversal. I&rsquo;d assess a short written explanation most heavily: &lsquo;Why does <code>removeInactive</code> loop backward?&rsquo; A student who can answer that in two sentences has learned something that transfers to any language.&rdquo;</p>
-    </div>
+    <div class="note"><p><strong>Questions to have ready.</strong> What does contributing to an open-source project look like for a high school student? Where could a teacher&rsquo;s class start? How does a project like Processing decide what to change?</p></div>
     <details class="ws-facilitator">
       <summary>Facilitator notes</summary>
       <div>
-        <p>Pair educators with different teaching backgrounds when possible. This prompt feeds directly into the assessment criteria in the lesson package, so ask each group to keep their best sentence.</p>
-        <p>Invite participants to post a revision in Google Classroom if they want it shown at the next check-in. These drafts can become Session 5 showcase shares. If someone has no partner, they can read the instructions as a learner, flag a sticking point, and request feedback in Classroom.</p>
+        <p>About twenty-five minutes, then five to close. Offer the chat as well as open mic. Connect back to Joshua Davis in Session 3: being in the Processing world means students are part of a community of artists and builders, not only doing assignments. Processing&rsquo;s own aim is for the people who use it to help make it.</p>
       </div>
     </details>
   </div>
@@ -591,9 +644,38 @@ FAIL  after 260 frames, size after: expected 1, got 2</pre>
       <h2>Before you go</h2>
     </div>
     <ol class="ws-checklist">
-      <li><div><h3>Exit evidence</h3><p>Post your answer to question 5 in one sentence: the window went blank but the console didn&rsquo;t change. What does that tell you about the model?</p></div></li>
-      <li><div><h3>Next step</h3><p>The showcase, <strong>Sunday, December 13</strong>. Sign up in Google Classroom by December 9 to share something you made or adapted.</p></div></li>
+      <li><div><h3>Exit evidence</h3><p>Post your answer to question 5 in one sentence: the window went dark but the console didn&rsquo;t change. What does that tell you about the model?</p></div></li>
+      <li><div><h3>Next step</h3><p>The showcase, <strong>Sunday, December 13</strong>. Sign up in Google Classroom by December 9 to share something you made or adapted. Confetti, temperatures, and student work all count.</p></div></li>
     </ol>
+  </div>
+</section>
+
+<section id="exchange" class="ws-block">
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <span class="eyebrow">After the session &middot; Optional</span>
+      <h2>What counts as evidence?</h2>
+      <p>Use a group you teach or plan to teach, or yourself as a learner. Work in pairs for the exchange.</p>
+    </div>
+    <ol class="ws-checklist">
+      <li><div><h3>Adapt</h3><p>Open your copy of the handout in this session&rsquo;s Google Classroom assignment, or <a href="downloads/workshop/session-4/session-4-student-handout.md">download it &darr;</a>. Change one prompt for your learners. Keep the prediction before Run and a way to check the answer.</p></div></li>
+      <li><div><h3>Exchange</h3><p>Use a minute to pair up, then three minutes each to try the opening instructions. Ask: Who is this for? What will learners predict? Where might they get stuck? Give one specific suggestion, using the discussion prompt below to focus your feedback.</p></div></li>
+      <li><div><h3>Revise</h3><p>Make one change, and write one sentence: what did you change, for whom, and why? If you would like it shown at the next check-in, post it in Google Classroom. Posting is optional.</p></div></li>
+    </ol>
+    <div class="note">
+      <p><strong>Discussion prompt.</strong> A student&rsquo;s <code>countLanded()</code> passes every test. What else would you want to see before you were sure they understand it? Which would you assess: the sketch, the tests they wrote, or a written explanation?</p>
+    </div>
+    <button class="reveal-btn" type="button" aria-controls="example-response">Show an example response</button>
+    <div class="answer" id="example-response" hidden>
+      <p>&ldquo;Passing my tests only shows the method is right. I want to see the tests the student would have written. If they list the empty case and the side-by-side case without being told, they understand the traversal. I&rsquo;d assess a short written explanation most heavily: &lsquo;Why does <code>removeLanded</code> loop backward?&rsquo; A student who can answer that in two sentences has learned something that transfers to any language.&rdquo;</p>
+    </div>
+    <details class="ws-facilitator">
+      <summary>Facilitator notes</summary>
+      <div>
+        <p>Pair educators with different teaching backgrounds when possible. This prompt feeds directly into the assessment criteria in the lesson package, so ask each group to keep their best sentence.</p>
+        <p>These drafts can become Session 5 showcase shares. If someone has no partner, they can read the instructions as a learner, flag a sticking point, and request feedback in Classroom.</p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -602,9 +684,31 @@ FAIL  after 260 frames, size after: expected 1, got 2</pre>
     <div class="stack">
       <span class="eyebrow">After the session &middot; Optional</span>
       <h2>Go further</h2>
-      <p>Choose whichever helps: the extensions, this AP-style question, or the lesson package.</p>
+      <p>Choose whichever helps: more confetti, this AP-style question, or the lesson package.</p>
     </div>
     <div class="note"><p><strong>Tools for this session.</strong> Compare <a href="examples.html">&ldquo;A list that grows and shrinks&rdquo;</a>, try &ldquo;Removing while looping&rdquo; in <a href="traps.html">Predict output</a>, and use <a href="port.html">Port a sketch</a> with a project of your own.</p></div>
+    <h3>More confetti</h3>
+    <p>Work in your own confetti sketch, or in <code>ConfettiArray</code>. Each mission should leave the falling exactly as it was, so the running sketch is your first test. <code>ConfettiCrowd</code> is one answer to all three.</p>
+    <div class="grid">
+      <article class="ws-mission">
+        <span class="eyebrow">Mission 1</span>
+        <h3>One list</h3>
+        <p>Change <code>Confetti[] pieces</code> to an <code>ArrayList&lt;Confetti&gt;</code>. Fill it with <code>add</code> in a loop of 60.</p>
+        <p class="ws-expect"><strong>Expect</strong> &nbsp;No visible change. The <code>for (Confetti p : pieces)</code> loop in <code>draw()</code> works on both.</p>
+      </article>
+      <article class="ws-mission">
+        <span class="eyebrow">Mission 2</span>
+        <h3>Ask the collection</h3>
+        <p>Write <code>int countLanded()</code> in the sketch, and show it in the corner with <code>text()</code>.</p>
+        <p class="ws-expect"><strong>Expect</strong> &nbsp;A count that starts at 0 and climbs to 60 as the floor fills.</p>
+      </article>
+      <article class="ws-mission stretch">
+        <span class="eyebrow">Mission 3</span>
+        <h3>Sweep and throw</h3>
+        <p>Press <code>s</code> to remove every landed piece, looping backward, and print how many went. Click to throw ten new pieces in at the mouse.</p>
+        <p class="ws-expect"><strong>Expect</strong> &nbsp;The floor clears and the count drops. The list shrinks and grows, which an array can&rsquo;t do.</p>
+      </article>
+    </div>
     <article class="trap">
       <div class="trap-head"><span class="eyebrow">AP-style multiple choice</span><h3>Which call shows the error?</h3></div>
 <pre class="ws-code" data-file="The method below is intended to count the values in ys that are between top and bottom, inclusive.">
@@ -632,7 +736,7 @@ public static int countBetween(ArrayList&lt;Double&gt; ys, double top, double bo
       </div>
     </article>
     <div class="note">
-      <p><strong>Continue your adaptation, 20&ndash;30 optional minutes.</strong> Open <code>session-4-student-handout.md</code> from the download. It is a complete set of student directions for this lesson: separate a sketch&rsquo;s model, write a query, and test it. The teacher guide adds the expected evidence, assessment criteria, and an implementation plan with blanks for your class. Continue the plan for a group you teach or plan to teach, or for yourself as a learner. Bring the package to Session 5.</p>
+      <p><strong>Continue your adaptation, 20&ndash;30 optional minutes.</strong> Open <code>session-4-student-handout.md</code> from the download. It is a complete set of student directions for this lesson: put objects in a list, write a query, and test the model. The teacher guide adds the expected evidence, assessment criteria, and an implementation plan with blanks for your class. Continue the plan for a group you teach or plan to teach, or for yourself as a learner. Bring the package to Session 5.</p>
     </div>
   </div>
 </section>
@@ -646,12 +750,13 @@ public static int countBetween(ArrayList&lt;Double&gt; ys, double top, double bo
     </div>
     <ol class="ws-checklist">
       <li><div><h3>Set up</h3><p>Download <a href="downloads/workshop/session-4-files.zip">session-4-files.zip</a>. If Processing isn&rsquo;t installed, start with <a href="processing.html">Your first sketch</a>. About 10 minutes.</p></div></li>
-      <li><div><h3>Predict</h3><p>Answer questions 1&ndash;6 on paper <em>before</em> running anything. Then run <code>ActiveBalls</code> and <code>ActiveTrace</code>, make the two changes, and check. About 20 minutes.</p></div></li>
-      <li><div><h3>Build</h3><p>Missions 1&ndash;3, and the extensions if you want more. Compare with <code>ModelViewCheckpoint</code> and <code>ModelViewComplete</code>. About 25 minutes.</p></div></li>
-      <li><div><h3>Transfer</h3><p>Write <code>countActive()</code> from its header first. Then compile the three Java files, run <code>BallModel</code>, and predict every line of <code>BallModelTest</code> before you run it. About 20 minutes.</p></div></li>
+      <li><div><h3>Check in</h3><p>Answer the <a href="#checkin">check-in question</a> about your own confetti, or the starter from the <a href="recap-3.html">Session 3 recap</a>. About 5 minutes.</p></div></li>
+      <li><div><h3>Predict</h3><p>Answer questions 1&ndash;7 on paper <em>before</em> running anything. Then run <code>ConfettiArray</code> and <code>LandingTrace</code>, make the changes, and check. About 20 minutes.</p></div></li>
+      <li><div><h3>Transfer</h3><p>Write <code>countLanded()</code> from its header first. Then compile the three Java files, run <code>ConfettiModel</code>, and predict every line of <code>ConfettiModelTest</code> before you run it. About 20 minutes.</p></div></li>
+      <li><div><h3>Temperatures</h3><p>Joshua Hans&rsquo;s activity, once its directions are posted. Until then, try the <a href="labs.html#data-bars">data bars lab</a>. About 20 minutes.</p></div></li>
       <li><div><h3>Adapt &middot; about 8 minutes</h3><p>Open your copy of the handout in this session&rsquo;s Google Classroom assignment, or <a href="downloads/workshop/session-4/session-4-student-handout.md">download it &darr;</a>. Change one prompt for a group you teach or plan to teach, or for yourself as a learner. Read the opening instructions as a learner and revise one likely sticking point. Use the <a href="#exchange">discussion prompt</a> and example response to check your thinking.</p></div></li>
       <li><div><h3>Exchange &middot; about 7 minutes, plus a later reply</h3><p>If you want feedback, or want your work shown at the next check-in, post your draft in the workshop&rsquo;s Google Classroom. The invite link is in your email. Include: Who is this for? What will learners predict? Where might they get stuck? Try another participant&rsquo;s opening instructions and leave one specific suggestion. If no draft is available yet, return later; you can continue without waiting for a partner.</p></div></li>
-      <li><div><h3>Return and revise</h3><p>When feedback arrives, save a revision and explain what changed, for whom, and why. For more development time, try the <a href="#studio">optional studio task</a>. The teacher guide has explained answers and likely misconceptions.</p></div></li>
+      <li><div><h3>Return and revise</h3><p>When feedback arrives, save a revision and explain what changed, for whom, and why. For more development time, try <a href="#studio">Go further</a>. The teacher guide has explained answers and likely misconceptions.</p></div></li>
     </ol>
   </div>
 </section>
@@ -666,16 +771,16 @@ public static int countBetween(ArrayList&lt;Double&gt; ys, double top, double bo
       <table>
         <thead><tr><th>File</th><th>What it is</th></tr></thead>
         <tbody>
-          <tr><td><code>ActiveBalls/</code></td><td class="why">Starter. Four balls in a prepared <code>ArrayList</code>, with model and drawing mixed. Where everyone begins.</td></tr>
-          <tr><td><code>ActiveTrace/</code></td><td class="why">The demo sketch: prints a line whenever the number of active balls changes.</td></tr>
-          <tr><td><code>ModelViewCheckpoint/</code></td><td class="why">Checkpoint: missions 1&ndash;3 done. The model is separate, and <code>countActive()</code> is written.</td></tr>
-          <tr><td><code>ModelViewComplete/</code></td><td class="why">Completed example of both extensions.</td></tr>
-          <tr><td><code>plain-java/</code></td><td class="why"><code>Ball.java</code>, <code>BallModel.java</code>, <code>BallModelTest.java</code>. Compile them together.</td></tr>
-          <tr><td><code>session-4-student-handout.md</code></td><td class="why">Editable student directions for the model-and-test lesson.</td></tr>
+          <tr><td><code>ConfettiArray/</code></td><td class="why">Starter. Sixty pieces in an array. Model in <code>Confetti.java</code>, drawing in the sketch. Where everyone begins.</td></tr>
+          <tr><td><code>LandingTrace/</code></td><td class="why">The demo sketch: five fixed pieces in an <code>ArrayList</code>, printing a line whenever the number of landed pieces changes.</td></tr>
+          <tr><td><code>ConfettiCrowd/</code></td><td class="why">One answer to the Go further missions: a count on screen, a sweep, and a throw.</td></tr>
+          <tr><td><code>plain-java/</code></td><td class="why"><code>Confetti.java</code>, <code>ConfettiModel.java</code>, <code>ConfettiModelTest.java</code>. Compile them together. <code>Confetti.java</code> is the same file as in every sketch folder.</td></tr>
+          <tr><td><code>session-4-student-handout.md</code></td><td class="why">Editable student directions for the list-model-and-test lesson.</td></tr>
           <tr><td><code>session-4-teacher-guide.md</code></td><td class="why">Expected evidence, assessment criteria, likely misconceptions, and an implementation plan.</td></tr>
         </tbody>
       </table>
     </div>
+    <p>In Pickcode, <code>Confetti.java</code> pastes in as it is. In the Processing editor, add it as a new tab named <code>Confetti.java</code>, with the <code>.java</code> ending, so it stays separate from the sketch.</p>
   </div>
 </section>
 
@@ -691,9 +796,10 @@ public static int countBetween(ArrayList&lt;Double&gt; ys, double top, double bo
 
 </main>
 
+
 <footer>
   <div class="wrap stack-sm">
-    <p>Every sketch and Java file on this page was run with Processing 4.3.4 and Java 17. Every expected output shown is real output.</p>
+    <p>Every sketch on this page was run against Processing 4&rsquo;s core library, and every Java file with Java 17. Every expected output shown is real output. Part 3 will be added with its own files.</p>
     <p><button class="reveal-btn" type="button" id="theme">Switch theme</button></p>
   </div>
 </footer>
