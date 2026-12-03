@@ -4,7 +4,7 @@ int lastLanded = 0;
 void setup() {
   size(800, 600);
   noStroke();
-  //                       size  x    y    speed
+  //                      size x      y  speed
   pieces.add(new Confetti(10, 120,    0, 3));
   pieces.add(new Confetti(14, 260,  300, 2));
   pieces.add(new Confetti( 6, 400, -100, 4));

@@ -90,7 +90,7 @@
       <li>
         <p>One question for everyone who wrote <code>fall()</code>: how does your piece know where the bottom of the window is?</p>
         <button class="reveal-btn" type="button" aria-controls="q0">Show answer</button>
-        <div class="answer" id="q0" hidden><p><span class="out">it depends where the class lives</span> There are three common answers. The number is written in, such as <code>600</code>, which breaks when the window changes size. The class reads <code>height</code>, which works in a Processing tab named <code>Confetti</code> because that tab is part of the sketch. Or the sketch tells it: <code>fall(height)</code>. In a file of its own, such as <code>Confetti.java</code> in Pickcode, the class is not part of the sketch, so <code>height</code> isn&rsquo;t there and only the third answer works. That third answer is the one today builds on.</p></div>
+        <div class="answer" id="q0" hidden><p><span class="out">it depends where the class lives</span> There are three common answers. The number is written in, such as <code>600</code>, which breaks when the window changes size. The class reads <code>height</code>, which works in a Processing tab named <code>Confetti</code> because that tab is part of the sketch. Or the sketch tells it: <code>fall(height)</code>. In a file of its own, such as <code>Confetti.java</code> in Pickcode, the class is not part of the sketch, so it can&rsquo;t read <code>height</code> directly. A number written in still works there, but only for one window size. Passing the floor in lets the same class work with any window size and in tests. That third answer is the one today builds on.</p></div>
       </li>
     </ol>
     <details class="ws-facilitator">
@@ -241,7 +241,7 @@ int lastLanded = 0;
 void setup() {
   size(800, 600);
   noStroke();
-  //                       size  x    y    speed
+  //                      size x      y  speed
   pieces.add(new Confetti(10, 120,    0, 3));
   pieces.add(new Confetti(14, 260,  300, 2));
   pieces.add(new Confetti( 6, 400, -100, 4));
@@ -311,7 +311,7 @@ frame 197: 4 landed</pre>
         </div>
       </li>
       <li>
-        <p>Now make it <code>pieces.remove(3);</code>. Which line disappears?</p>
+        <p>Reset, then try <code>pieces.remove(3);</code> instead of <code>remove(2)</code>. Which line disappears?</p>
         <button class="reveal-btn" type="button" aria-controls="q7">Show answer</button>
         <div class="answer" id="q7" hidden>
 <pre class="ws-console">frame 143: 1 landed
