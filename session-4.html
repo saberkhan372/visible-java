@@ -54,7 +54,7 @@
       <div><dt>Java ideas</dt><dd>Arrays of objects and <code>null</code>, <code>ArrayList</code> (a list that can grow and shrink) with <code>add</code>, <code>get</code>, <code>remove</code>, and <code>size</code>, traversing a collection to count, removing while traversing, separating a model (state and rules) from its view (drawing), and tests. In Part 3: reading a text file into an array, and an object for each line.</dd></div>
       <div><dt>AP link</dt><dd>AP CS A Unit 4: arrays, <code>ArrayList</code>, the standard traversals, and text files. Unit 3 again for the class. Free-response Question 3 asks for exactly the kind of method written here. <strong>Outside AP:</strong> any project with many things on screen, a data unit in a math or science class, or any project where the logic should outlive the graphics.</dd></div>
       <div><dt>Files</dt><dd><a href="downloads/workshop/session-4-files.zip">session-4-files.zip</a>: three sketches that share one <code>Confetti.java</code>; three Java files that compile together; an editable student lesson; and a teacher guide with evidence, assessment criteria, and an implementation plan. Part 3&rsquo;s files will be added with Joshua Hans&rsquo;s activity.</dd></div>
-      <div><dt>You leave with</dt><dd>A lesson package: student directions, the evidence to expect, assessment criteria, and a plan for teaching it.</dd></div>
+      <div><dt>You leave with</dt><dd>A complete starter lesson package, with student directions, the evidence to expect, assessment criteria, and a plan for teaching it, plus the direction you chose for adapting it.</dd></div>
     </dl>
     <div class="note">
       <p><strong>Teaching this session?</strong> Use the <a href="slides-4.html">slides</a>, where the confetti runs. The facilitator notes are on this page, under each section.</p>
@@ -72,7 +72,7 @@
     </div>
     <div class="ws-agenda">
       <div class="step"><div class="step-label">Part 1<b>30 min &middot; 7:00 PT</b></div><div class="step-body"><p><a href="#checkin"><strong>Check in.</strong></a> Housekeeping, then the confetti people grew since Session 3, and one question about it.</p></div></div>
-      <div class="step"><div class="step-label">Part 2<b>30 min &middot; 7:30 PT</b></div><div class="step-body"><p><a href="#predict"><strong>Concept and live coding.</strong></a> Saber puts the confetti in a list, deletes just the third piece, draws the same model three ways, and takes the picture away. Then a short Java transfer, a sweep that loops backward, and two minutes to make it yours.</p></div></div>
+      <div class="step"><div class="step-label">Part 2<b>30 min &middot; 7:30 PT</b></div><div class="step-body"><p><a href="#predict"><strong>Concept and live coding.</strong></a> Saber puts the confetti in a list, deletes just the third piece, draws the same model three ways, and takes the picture away. Then a short Java transfer and five minutes to make it yours.</p></div></div>
       <div class="step"><div class="step-label">Part 3<b>30 min &middot; 8:00 PT</b></div><div class="step-body"><p><a href="#temperatures"><strong>Guided practice.</strong></a> Joshua Hans leads temperatures from a text file: read them into an array, draw them, and make each day an object.</p></div></div>
       <div class="step"><div class="step-label">Part 4<b>30 min &middot; 8:30 PT</b></div><div class="step-body"><p><a href="#guest"><strong>Guest and close.</strong></a> Chris Coleman, artist and open-source advocate, then five minutes to close.</p></div></div>
     </div>
@@ -98,6 +98,7 @@
       <div>
         <p>Start with whoever has work to show, and say plainly that partial work counts. Two weeks passed since Session 3, so some people will have done a lot and some nothing. Pieces that drift, spin, or pile up are all good discussion material.</p>
         <p>Collect answers to the question in the chat before revealing anything. Anyone who wrote <code>height</code> inside a <code>.java</code> file has already met today&rsquo;s idea: the class can&rsquo;t see the window. Hold that thought until &ldquo;What Processing hides&rdquo; in Part 2.</p>
+        <p>Before the big idea, say the bridge slide out loud, so nobody hears today as a correction of their homework. Last time, pieces recycled to the top, and one breakout room had each piece draw itself. Today pieces land so we can count them, and the drawing moves out of the class so the rules can be reused and tested. Both are reasonable designs.</p>
       </div>
     </details>
   </div>
@@ -217,6 +218,7 @@ void drawConfetti(Confetti p) {
       <div>
         <p>One <code>Confetti[]</code> replaces the parallel arrays from Joshua Hans&rsquo;s Session 3 demo: one array for x, one for y, one for size. Ask how many arrays this sketch needs now. One, because each piece carries its own fields.</p>
         <p>Question 2 is worth running live. Read the error message out loud and find the line it names. The capital-letter habit from Session 3 helps here: <code>Confetti[]</code> is a type, and so is <code>new Confetti()</code>, and the loop is the only place the second one appears.</p>
+        <p>Before the five-piece questions, the slides add <strong>From array to list</strong>, paper first. Everyone draws five boxes, numbers them from 0, and writes 1st to 5th inside. Three swaps: <code>length</code> becomes <code>size()</code>, <code>[i]</code> becomes <code>get(i)</code>, and <code>remove(i)</code> is new: every later piece moves down one. That shift is what questions 6 and 7 test.</p>
       </div>
     </details>
   </div>
@@ -375,7 +377,7 @@ frame 197: 4 landed</pre>
         <p>Question 5 is the hinge of the session. Run it on screen and let the dark window sit there while the console keeps printing. It makes &ldquo;the model doesn&rsquo;t need the picture&rdquo; obvious in a way no diagram does.</p>
         <p>Questions 6 and 7 answer Session 3&rsquo;s question directly. Expect someone to say <code>remove(3)</code> for &ldquo;the third piece.&rdquo; That off-by-one is the point of question 7, so let it happen before you reveal 6.</p>
         <p>The constructor with four parameters is what makes the trace and the tests possible. The constructor with none still picks random values, and it still has 800 and 600 written in, because the class can&rsquo;t ask the sketch. Leave that for anyone who wants to fix it.</p>
-        <p>On the slides, <strong>One model, three pictures</strong> comes right after &ldquo;What Processing hides&rdquo;: about three minutes, by 7:45. One list of sixty pieces is drawn as squares, as colored spinning squares, and as piles in a bar chart, and only <code>drawConfetti()</code> changes. The spin comes from <code>getY()</code>, so it stops by itself when a piece lands, because the model already knows. The piles turn the same pieces into data, which sets up Joshua Hans&rsquo;s temperatures. Ask what picture participants&rsquo; students would make from the same model.</p>
+        <p>On the slides, <strong>One model, three pictures</strong> comes right after &ldquo;What Processing hides&rdquo;: about three minutes, by 7:50. One list of sixty pieces is drawn as squares, as colored spinning squares, and as piles in a bar chart, and only <code>drawConfetti()</code> changes. The spin comes from <code>getY()</code>, so it stops by itself when a piece lands, because the model already knows. The piles turn the same pieces into data, which sets up Joshua Hans&rsquo;s temperatures. Ask what picture participants&rsquo; students would make from the same model.</p>
       </div>
     </details>
     <div class="stack"><h3>Step through the removal</h3><p>About four minutes. Ask for a prediction first. Removing while looping forward skips an element, which is the same bug the tests below catch. <a href="demos.html?demo=removal&amp;view=slide">Open it for projecting ↗</a></p></div>
@@ -592,9 +594,10 @@ FAIL  after 159 frames, size after: expected 2, got 3</pre>
       <div>
         <p>Before anyone reads the test file, ask the room to list the cases they would test. Then compare with the file. The list on <a href="frq.html">FRQ</a> (empty list, one element, nothing matches, everything matches) is the place to start, and &ldquo;side by side&rdquo; is the case for any method that removes.</p>
         <p>Each test is one line: a name, an expected value, and the actual call. Students can write that before they know any testing framework, and the expected column is where the thinking happens. <a href="port.html">Port your own project</a> applies the same process to a year of real student sketches.</p>
-        <p><strong>Timing on the slides.</strong> After <code>countLanded()</code> (by 7:50) come Sweep and throw (by 7:55), then Make it yours, then the handoff to Joshua Hans by 8:00. The &ldquo;Which tests fail?&rdquo; slide is usually skipped, and the two questions above stay here for anyone who wants them.</p>
-        <p><strong>Sweep and throw.</strong> The slide runs <code>ConfettiCrowd</code>. Let pieces land for about ten seconds, ask why <code>sweep()</code> loops backward, then sweep: every gold piece goes. Reset, switch Loop to forward, and sweep again: some gold pieces stay behind. That is the second test question above, happening on screen, and the same bug as &ldquo;Step through the removal,&rdquo; so use whichever fits the time. Clicking the window throws ten more pieces: the list grows, which an array can&rsquo;t do.</p>
-        <p><strong>Make it yours.</strong> Two minutes before the handoff. If time is short, skip the tests slide, not this one. Don&rsquo;t build in the session: ask each person to pick a card (a new picture, a new question, or their own context) and name it in the chat. These can become showcase shares on December 13. If Chris Coleman can&rsquo;t join, the cards are a good use of the last half hour.</p>
+        <p><strong>Timing on the slides.</strong> Part 2 keeps three moves at the center: delete one piece, change or remove the picture, and write <code>countLanded()</code>. Array by 7:35, list by 7:38, LandingTrace by 7:45, three pictures by 7:50, <code>countLanded()</code> by 7:55, then five minutes to make it yours before the handoff to Joshua Hans at 8:00. Sweep and throw and &ldquo;Which tests fail?&rdquo; are optional and skipped by default; the two questions above stay here for anyone who wants them.</p>
+        <p><strong>Sweep and throw (optional).</strong> Use it only if Part 2 runs early, or as a Go further demo. The slide runs <code>ConfettiCrowd</code>. Let pieces land for about ten seconds, ask why <code>sweep()</code> loops backward, then sweep: every gold piece goes. Reset, switch Loop to forward, and sweep again: some gold pieces stay behind. That is the second test question above, happening on screen, and the same bug as &ldquo;Step through the removal,&rdquo; so use whichever fits the time. Clicking the window throws ten more pieces: the list grows, which an array can&rsquo;t do.</p>
+        <p><strong>Make it yours.</strong> About five minutes, from 7:55 to the handoff. Skip the optional slides, not this one. Ask each person to pick a card (a new picture, a new question, or their own context) and do one small thing: change one line, or write down the change and what learners would predict. Take two or three answers out loud or in the chat. These can become showcase shares on December 13: one image, one code decision, and what learners would predict. If Chris Coleman can&rsquo;t join, the cards are a good use of the last half hour.</p>
+        <p><strong>Handoff to Part 3.</strong> Ask the question on the handoff slide: &ldquo;How many pieces have landed?&rdquo; becomes &ldquo;How many days were above a temperature you choose?&rdquo; The loop, the counter, and the <code>if</code> stay; the class, the list, and the condition change.</p>
       </div>
     </details>
     <aside class="note">
@@ -618,7 +621,7 @@ FAIL  after 159 frames, size after: expected 2, got 3</pre>
       <li><strong>Make each day an object.</strong> Each line becomes a record that knows its month, its day of the month, and its temperature.</li>
       <li><strong>Start on paper.</strong> Sketch the data and the picture by hand before writing code.</li>
     </ul>
-    <p>Everyone has a temperature where they are, so everyone has a reading to add. The traversals from Part 2 come back: counting, finding, and looping over every element.</p>
+    <p>Everyone has a temperature where they are, so everyone has a reading to add. The traversals from Part 2 come back: counting, finding, and looping over every element. The question carries over too: &ldquo;How many pieces have landed?&rdquo; becomes &ldquo;How many days were above a temperature you choose?&rdquo; What changes, and what stays the same?</p>
     <div class="note"><p><strong>Want to start early?</strong> The <a href="labs.html#data-bars">data bars lab</a> turns a small text file into a bar chart, one line at a time, with a plain-Java version.</p></div>
   </div>
 </section>
@@ -648,8 +651,8 @@ FAIL  after 159 frames, size after: expected 2, got 3</pre>
       <h2>Before you go</h2>
     </div>
     <ol class="ws-checklist">
-      <li><div><h3>Exit evidence</h3><p>Post your answer to question 5 in one sentence: the window went dark but the console didn&rsquo;t change. What does that tell you about the model?</p></div></li>
-      <li><div><h3>Next step</h3><p>The showcase, <strong>Sunday, December 13</strong>. Sign up in Google Classroom by December 9 to share something you made or adapted. Confetti, temperatures, and student work all count.</p></div></li>
+      <li><div><h3>Exit evidence</h3><p>Post your answer to question 5 in one sentence: the window went dark but the console didn&rsquo;t change. What does that tell you about the model? Then name one change to the view that should leave the console the same, and one change to the model that should change it.</p></div></li>
+      <li><div><h3>Next step</h3><p>The showcase, <strong>Sunday, December 13</strong>. Sign up in Google Classroom by December 9 to share something you made or adapted. Confetti, temperatures, and student work all count. A small share is plenty: one image, one code decision, and what learners would predict.</p></div></li>
     </ol>
   </div>
 </section>
@@ -671,7 +674,7 @@ FAIL  after 159 frames, size after: expected 2, got 3</pre>
     </div>
     <button class="reveal-btn" type="button" aria-controls="example-response">Show an example response</button>
     <div class="answer" id="example-response" hidden>
-      <p>&ldquo;Passing my tests only shows the method is right. I want to see the tests the student would have written. If they list the empty case and the side-by-side case without being told, they understand the traversal. I&rsquo;d assess a short written explanation most heavily: &lsquo;Why does <code>removeLanded</code> loop backward?&rsquo; A student who can answer that in two sentences has learned something that transfers to any language.&rdquo;</p>
+      <p>&ldquo;Passing my tests only shows the method works for the cases I tested. I want to see the tests the student would have written. If they list the empty case and the side-by-side case without being told, they understand the traversal. I&rsquo;d assess a short written explanation most heavily: &lsquo;Why does <code>removeLanded</code> loop backward?&rsquo; A student who can answer that in two sentences has learned something that transfers to any language.&rdquo;</p>
     </div>
     <details class="ws-facilitator">
       <summary>Facilitator notes</summary>
