@@ -49,6 +49,10 @@ body.presenter #pv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1
 .demo button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #16211f}
 .demo button:focus-visible{outline:4px solid #0a5a7e;outline-offset:3px}
 .demo .read{max-width:600px;font:600 26px "Source Code Pro","Courier New",monospace;color:#16211f}
+.demo .views{display:flex;gap:48px}
+.demo .views figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.demo .views figcaption{font:600 34px Fredoka,Verdana,sans-serif}
+.demo .views pre{margin:0;padding:10px 14px;background:#fff;border:2px solid #16211f;border-radius:10px;font:400 20px/1.5 'Source Code Pro','Courier New',monospace;color:#16211f}
 @media (max-width:760px){body.presenter #pv{grid-template-columns:1fr}}
 [data-loop-trace] .ls-pane{margin:0;background:#fff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;overflow:hidden}
 [data-loop-trace] .ls-pane figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 18px;background:#5fcfaf;border-bottom:2px solid #16211f;font:600 26px Fredoka,Verdana,sans-serif}
@@ -81,7 +85,7 @@ body.presenter #pv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1
 <img class="hero-logo" src="assets/visible-java-icon.svg" alt="Visible Java logo">
 </section>
 <section id="today" class="slide" data-title="Our two hours" data-notes="The times can flex. Hand off to Joshua Hans by 8:00. The 8:30 slot is Chris Coleman. If he can&#x27;t join, the last half hour goes to sharing confetti and temperature work." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
-<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Our two hours</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:32px;flex:1"><div style="background:#d6f3e8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">7:00 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Check in</h3><p style="font-size:32px">Your confetti, and one question about it.</p></div><div style="background:#ffefbf;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">7:30 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Confetti in a list</h3><p style="font-size:32px">Delete just the third piece, then take the picture away.</p></div><div style="background:#ece2f8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">8:00 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Temperatures</h3><p style="font-size:32px">A text file into an array, with Joshua Hans.</p></div><div style="background:#d9eef9;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">8:30 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Chris Coleman</h3><p style="font-size:32px">Art and open source, then close.</p></div></div>
+<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Our two hours</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:32px;flex:1"><div style="background:#d6f3e8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">7:00 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Check in</h3><p style="font-size:32px">Your confetti, and one question about it.</p></div><div style="background:#ffefbf;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">7:30 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Confetti in a list</h3><p style="font-size:32px">Delete the third piece, change the picture, then take it away.</p></div><div style="background:#ece2f8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">8:00 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Temperatures</h3><p style="font-size:32px">A text file into an array, with Joshua Hans.</p></div><div style="background:#d9eef9;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:36px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">8:30 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Chris Coleman</h3><p style="font-size:32px">Art and open source, then close.</p></div></div>
 
 <img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
 </section>
@@ -125,16 +129,32 @@ body.presenter #pv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1
 
 <img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
 </section>
+<section id="views" class="slide" data-title="One model, three pictures" data-notes="About three minutes, by 7:45. Run the demo from the audience window; the preview in the presenter view has no controls. One list of sixty pieces, and every frame all three pictures read it. Nothing in Confetti.java changed, only drawConfetti(). The spin comes from getY(), so it stops by itself when a piece lands: the model already knows. The piles turn the same pieces into data, which is where Joshua Hans goes with temperatures. Ask: what picture would your students make from the same model?" style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:96px 128px;display:flex;flex-direction:column;justify-content:center;gap:36px">
+<div style="display:flex;align-items:center;gap:32px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#5fcfaf;border:2px solid #16211f;border-radius:999px;padding:8px 24px">Design</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:72px;font-weight:600">One model, three pictures</h2></div><div class="demo" data-demo="views" data-w="512" data-h="384"></div><p style="font-size:38px;line-height:1.35">All three read the same sixty pieces. Only <b>drawConfetti()</b> changed, never <b>Confetti.java</b>.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
 <section id="transfer" class="slide" data-title="Write countLanded()" data-notes="About five minutes, by 7:50. Write it before opening ConfettiModel.java. Start at 0, visit every piece, call hasLanded(), return the count. Then run java ConfettiModel: the same five lines as LandingTrace. The same Confetti.java runs with no window at all." style="background:#d9eef9;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
 <p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffffff;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Java transfer</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:72px;font-weight:600">Same <b>Confetti.java</b>. No window at all.</h2><div style="align-self:start"><div style="background:#ffffff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:36px"><p style="font-family:'Source Code Pro', 'Courier New', monospace;font-size:40px;line-height:1.45;white-space:nowrap">/**&#160;Returns&#160;how&#160;many&#160;pieces&#160;have&#160;landed.&#160;*/<br><span style="color:#1f7a63">public</span>&#160;<span style="color:#b04e0f">int</span>&#160;<span style="color:#006699">countLanded</span>()</p></div></div><p style="font-size:38px;line-height:1.35">Then <b>java ConfettiModel</b> must match the <b>LandingTrace</b> console, line for line.</p>
 
 <img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
 </section>
-<section id="tests" class="slide" data-title="Which tests fail?" data-notes="Optional, if time. Skip it if it is past 7:55 and hand off to Joshua Hans; the same question, with the forward-loop one, is on the Session 4 page under Test what the picture can&#x27;t. All ten checks pass as written. With &gt; instead of &gt;=, two fail: touching the floor, landed (expected true, got false) and after 108 frames, countLanded (expected 1, got 0). A piece exactly touching the floor lands a frame late, so the first two console lines move to 109 and 144. The other eight still pass." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start">
+<section id="sweep" class="slide" data-title="Sweep and throw" data-notes="About four minutes, by 7:55. Run the demo from the audience window; the preview in the presenter view has no controls. Run it for about ten seconds, until plenty of pieces are gold. Before pressing Sweep, ask: why does it loop backward? Sweep: every gold piece goes, and none are left behind. Reset, switch Loop to forward (the code on the left changes too), run, and sweep again: some gold pieces stay. After remove(i), every later piece shifts down one, and i++ jumps over the piece that moved into slot i, so the second of two landed pieces in a row survives. Then click the window to throw ten more: the list grows, which an array can&#x27;t do. This is removeLanded() in ConfettiModel and the forward-loop question on the Session 4 page." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:28px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Predict</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:60px;font-weight:600">Sweep and throw</h2><div style="background:#ffffff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:36px"><p style="font-family:'Source Code Pro', 'Courier New', monospace;font-size:24px;line-height:1.45;white-space:nowrap"><span style="color:#b04e0f">int</span>&#160;<span style="color:#006699">sweep</span>()&#160;{<br>&#160;&#160;<span style="color:#b04e0f">int</span>&#160;removed&#160;=&#160;<span style="color:#7d4793">0</span>;<br>&#160;&#160;<span data-loop="backward"><span style="color:#1f7a63">for</span>&#160;(<span style="color:#b04e0f">int</span>&#160;i&#160;=&#160;pieces.<span style="color:#006699">size</span>()&#160;-&#160;<span style="color:#7d4793">1</span>;&#160;i&#160;&gt;=&#160;<span style="color:#7d4793">0</span>;&#160;i--)&#160;{</span><span data-loop="forward" hidden><span style="color:#1f7a63">for</span>&#160;(<span style="color:#b04e0f">int</span>&#160;i&#160;=&#160;<span style="color:#7d4793">0</span>;&#160;i&#160;&lt;&#160;pieces.<span style="color:#006699">size</span>();&#160;i++)&#160;{</span><br>&#160;&#160;&#160;&#160;<span style="color:#1f7a63">if</span>&#160;(pieces.<span style="color:#006699">get</span>(i).<span style="color:#006699">hasLanded</span>())&#160;{<br>&#160;&#160;&#160;&#160;&#160;&#160;pieces.<span style="color:#006699">remove</span>(i);<br>&#160;&#160;&#160;&#160;&#160;&#160;removed++;<br>&#160;&#160;&#160;&#160;}<br>&#160;&#160;}<br>&#160;&#160;<span style="color:#1f7a63">return</span>&#160;removed;<br>}</p></div><p style="font-size:38px;line-height:1.35">Why does it loop <b>backward</b>? What if it counted up from 0?</p></div><div style="display:flex;flex-direction:column;gap:28px;padding-top:120px"><div class="demo" data-demo="crowd" data-w="640" data-h="480"></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="tests" class="slide" data-title="Which tests fail?" data-notes="Optional, if time. Usually skipped now: if it is past 7:54, go straight to Make it yours; the same question, with the forward-loop one, is on the Session 4 page under Test what the picture can&#x27;t. All ten checks pass as written. With &gt; instead of &gt;=, two fail: touching the floor, landed (expected true, got false) and after 108 frames, countLanded (expected 1, got 0). A piece exactly touching the floor lands a frame late, so the first two console lines move to 109 and 144. The other eight still pass." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start">
 <div style="display:flex;flex-direction:column;gap:24px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Optional · if time</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:56px;font-weight:600">A colleague changes one character. Which checks fail?</h2><p style="font-family:Fredoka, Verdana, sans-serif;font-size:28px;font-weight:600">In fall(int floor):</p><div style="background:#ffffff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:36px"><p style="font-family:'Source Code Pro', 'Courier New', monospace;font-size:30px;line-height:1.45;white-space:nowrap">y&#160;=&#160;y&#160;+&#160;speed;<br><span style="color:#1f7a63">if</span>&#160;(y&#160;+&#160;size&#160;&gt;&#160;floor)&#160;{&#160;&#160;&#160;<span style="color:#6b7774">//&#160;was&#160;&gt;=</span><br>&#160;&#160;y&#160;=&#160;floor&#160;-&#160;size;<br>&#160;&#160;landed&#160;=&#160;<span style="color:#1f7a63">true</span>;<br>}</p></div><p style="font-size:30px;line-height:1.35">Floor is 600. The five pieces land at frames 108, 143, 159, 174 and 197.</p></div><div style="display:flex;flex-direction:column;gap:16px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:28px;font-weight:600">ConfettiModelTest: the ten checks</p><div style="background:#ffffff;border:2px solid #16211f;border-radius:14px;box-shadow:4px 4px 0 #16211f;padding:36px"><p style="font-family:'Source Code Pro', 'Courier New', monospace;font-size:23px;line-height:1.45;white-space:nowrap"><span style="color:#6b7774">//&#160;check&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;expected</span><br><span style="color:#6b7774">//&#160;new&#160;Confetti(10,&#160;0,&#160;580,&#160;10).fall(600)</span><br>touching&#160;the&#160;floor,&#160;landed&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#1f7a63">true</span><br>touching&#160;the&#160;floor,&#160;y&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#7d4793">590</span><br><span style="color:#6b7774">//&#160;new&#160;Confetti(10,&#160;0,&#160;579,&#160;10).fall(600)</span><br>one&#160;pixel&#160;above,&#160;landed&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#1f7a63">false</span><br><span style="color:#6b7774">//&#160;the&#160;first&#160;piece&#160;falls&#160;again</span><br>a&#160;landed&#160;piece&#160;stays&#160;put&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#7d4793">590</span><br><span style="color:#6b7774">//&#160;the&#160;five&#160;LandingTrace&#160;pieces</span><br>empty&#160;model,&#160;countLanded&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#7d4793">0</span><br>starting&#160;five,&#160;countLanded&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#7d4793">0</span><br>after&#160;<span style="color:#7d4793">108</span>&#160;frames,&#160;countLanded&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#7d4793">1</span><br>after&#160;<span style="color:#7d4793">197</span>&#160;frames,&#160;countLanded&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#7d4793">5</span><br>after&#160;<span style="color:#7d4793">159</span>&#160;frames,&#160;removeLanded&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#7d4793">3</span><br>after&#160;<span style="color:#7d4793">159</span>&#160;frames,&#160;size&#160;after&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#7d4793">2</span></p></div></div>
 
 <img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
 </section>
+<section id="yours" class="slide" data-title="Make it yours" data-notes="Two minutes, before the handoff at 8:00. If time is short, skip the tests slide, not this one. Don&#x27;t build now: ask everyone to pick one card and name it in the chat. The first card is today&#x27;s idea from the other side: the model doesn&#x27;t need the picture, so the picture can change while Confetti.java stays exactly the same. The second is the Go further missions on the Session 4 page; ConfettiCrowd is one answer. The third leads into Joshua Hans: a day of temperatures is another object in a list. If Chris Coleman can&#x27;t join, these cards are a good use of the last half hour." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Make it yours</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;flex:1"><div style="background:#d6f3e8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">1. New picture</h3><p style="font-size:36px;line-height:1.4">Change only <b>drawConfetti()</b>. Leave <b>Confetti.java</b> as it is.</p><p style="font-size:36px;line-height:1.4">Color the landed ones. Try circles, or a spin.</p></div><div style="background:#ffefbf;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">2. New question</h3><p style="font-size:36px;line-height:1.4">Write a method: <b>how many are still falling?</b></p><p style="font-size:36px;line-height:1.4">Or click to throw more, and press <b>s</b> to sweep.</p></div><div style="background:#ece2f8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">3. Your context</h3><p style="font-size:36px;line-height:1.4">Instead of confetti, <b>what is your list of objects?</b></p><p style="font-size:36px;line-height:1.4">What would you ask it?</p></div></div><p style="font-size:36px;line-height:1.4"><b>ConfettiCrowd</b> in the download is one answer. Bring yours to the <b>showcase on December 13</b>.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+
 <section id="handoff" class="slide" data-title="Temperatures from a text file" data-notes="Hand off to Joshua Hans by 8:00. His slides for Part 3 go here. Plan from the December 1 planning call: read a text file of temperatures into an array, loop over it to draw, then make each day an object with a month, a day of the month, and a temperature. Start on paper or a whiteboard. Everyone has a local temperature to add." style="background:#ece2f8;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
 <p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffffff;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Part 3 · Joshua Hans</p><h1 style="font-family:Fredoka, Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.08">Temperatures from a text file</h1><p style="font-size:44px;line-height:1.35">Read them into an array. Draw them. Make each day an object.</p>
 
@@ -276,7 +296,144 @@ body.presenter #pv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1
     });
   }
 
+  function canvas(w, h) {
+    var c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2; c.style.width = w + 'px'; c.style.height = h + 'px';
+    var g = c.getContext('2d'); g.scale(2 * w / 800, 2 * h / 600);
+    c.addEventListener('click', function (e) { e.stopPropagation(); });
+    return { el: c, g: g };
+  }
+  function landedCount(m) { return m.pieces.filter(function (p) { return p.landed; }).length; }
+  // A fixed 60 steps a second, like Processing's frame rate, for the views and crowd demos.
+  function clock(st, draw) {
+    return function () {
+      if (!st.running) { return; }
+      var now = performance.now();
+      st.acc += Math.min(now - st.last, 100); st.last = now;
+      var stepped = false;
+      while (st.acc >= 1000 / 60) { st.m.step(); st.acc -= 1000 / 60; stepped = true; }
+      if (stepped) { draw(); }
+    };
+  }
+  function addButton(row, label, go, fn, draw) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (go) { b.className = 'go'; }
+    b.addEventListener('click', function (e) { e.stopPropagation(); fn(b); draw(); b.blur(); });
+    row.appendChild(b); return b;
+  }
+  function runButtons(row, st, draw, onReset) {
+    var run = addButton(row, 'Run', true, function (b) {
+      st.running = !st.running; st.last = performance.now(); st.acc = 0; b.textContent = st.running ? 'Pause' : 'Run';
+    }, draw);
+    addButton(row, 'Reset', false, function () {
+      st.m = model('array'); st.running = false; run.textContent = 'Run'; if (onReset) { onReset(); }
+    }, draw);
+    return function start() { if (!st.running) { st.running = true; st.last = performance.now(); st.acc = 0; run.textContent = 'Pause'; } };
+  }
+
+  // One model, three views: every frame, all three pictures read the same sixty pieces.
+  var PALETTE = [null, '#ff6fa8', '#ffc93c', '#5fcfaf', '#6fc3ff'];   // colors[p.getSpeed()], speeds 1 to 4
+  var VIEWS = [
+    { label: 'Squares', code: 'fill(255);\nsquare(p.getX(), p.getY(), p.getSize());', draw: function (g, m) {
+      g.fillStyle = '#fff';
+      m.pieces.forEach(function (p) { g.fillRect(p.x, p.y, p.size, p.size); });
+    } },
+    { label: 'Color and spin', code: 'fill(colors[p.getSpeed()]);\nrotate(p.getY() * 0.05);', draw: function (g, m) {
+      m.pieces.forEach(function (p) {
+        g.save(); g.translate(p.x + p.size / 2, p.y + p.size / 2); g.rotate(p.y * 0.05);
+        g.fillStyle = PALETTE[p.speed]; g.fillRect(-p.size / 2, -p.size / 2, p.size, p.size); g.restore();
+      });
+    } },
+    { label: 'Piles', code: 'if (p.hasLanded())\n  piles[p.getX() / 80]++;', draw: function (g, m) {
+      var piles = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      m.pieces.forEach(function (p) { if (p.landed) { piles[Math.floor(p.x / 80)]++; } });
+      g.fillStyle = '#ffc93c';
+      piles.forEach(function (n, i) { var h = Math.min(n * 40, 500); g.fillRect(i * 80 + 8, 600 - h, 64, h); });
+      g.fillStyle = '#fff'; g.font = '600 56px Fredoka, Verdana, sans-serif';
+      g.fillText(landedCount(m) + ' landed', 28, 76);
+    } }
+  ];
+  function makeViews(el, preview) {
+    var w = +el.dataset.w, h = +el.dataset.h;
+    var grid = document.createElement('div'); grid.className = 'views';
+    var row = document.createElement('div'); row.className = 'row';
+    var read = document.createElement('span'); read.className = 'read';
+    el.appendChild(grid); el.appendChild(row);
+    var pens = VIEWS.map(function (v) {
+      var fig = document.createElement('figure'), cap = document.createElement('figcaption'), code = document.createElement('pre');
+      var c = canvas(w, h);
+      cap.textContent = v.label; code.textContent = v.code;
+      fig.appendChild(cap); fig.appendChild(c.el); fig.appendChild(code); grid.appendChild(fig);
+      return { g: c.g, draw: v.draw };
+    });
+    var st = { m: model('array'), running: false, last: 0, acc: 0 };
+    function draw() {
+      pens.forEach(function (pen) { pen.g.fillStyle = 'rgb(20,24,60)'; pen.g.fillRect(0, 0, 800, 600); pen.draw(pen.g, st.m); });
+      read.textContent = 'frame ' + st.m.frame + ' · ' + landedCount(st.m) + ' of 60 landed';
+    }
+    if (preview === true) {
+      for (var i = 0; i < 300; i++) { st.m.step(); }
+      row.appendChild(read); draw(); read.textContent = 'Run this from the audience window'; return;
+    }
+    runButtons(row, st, draw);
+    row.appendChild(read);
+    el.tick = clock(st, draw); el.draw = draw; draw();
+  }
+
+  // ConfettiCrowd: an ArrayList that grows (click to throw ten) and shrinks (sweep the landed pieces).
+  function makeCrowd(el, preview) {
+    var w = +el.dataset.w, h = +el.dataset.h, c = canvas(w, h), g = c.g;
+    var row = document.createElement('div'); row.className = 'row';
+    var read = document.createElement('span'); read.className = 'read';
+    el.appendChild(c.el); el.appendChild(row);
+    var slide = el.closest('.slide');
+    var st = { m: model('array'), running: false, last: 0, acc: 0 }, backward = true, result = '';
+    function draw() {
+      g.fillStyle = 'rgb(20,24,60)'; g.fillRect(0, 0, 800, 600);
+      st.m.pieces.forEach(function (p) { g.fillStyle = p.landed ? 'rgb(255,200,60)' : '#fff'; g.fillRect(p.x, p.y, p.size, p.size); });
+      g.fillStyle = '#fff'; g.font = '400 32px "Atkinson Hyperlegible Next", Verdana, sans-serif';
+      g.fillText(landedCount(st.m) + ' landed of ' + st.m.pieces.length, 16, 44);
+      read.textContent = result || 'Click the window to throw ten more.';
+    }
+    if (preview === true) {
+      for (var i = 0; i < 300; i++) { st.m.step(); }
+      row.appendChild(read); draw(); read.textContent = 'Run this from the audience window'; return;
+    }
+    // The sketch's sweep(), backward; forward is the bug: i++ skips the piece that slid into slot i.
+    function sweep() {
+      var removed = 0, ps = st.m.pieces, j;
+      if (backward) {
+        for (j = ps.length - 1; j >= 0; j--) { if (ps[j].landed) { ps.splice(j, 1); removed++; } }
+      } else {
+        for (j = 0; j < ps.length; j++) { if (ps[j].landed) { ps.splice(j, 1); removed++; } }
+      }
+      return removed;
+    }
+    var start = runButtons(row, st, draw, function () { result = ''; });
+    addButton(row, 'Sweep', false, function () {
+      var removed = sweep(), left = landedCount(st.m);
+      result = 'swept ' + removed + ' · ' + left + (left === 1 ? ' landed piece' : ' landed pieces') + ' left behind';
+    }, draw);
+    addButton(row, 'Loop: backward', false, function (b) {
+      backward = !backward; b.textContent = backward ? 'Loop: backward' : 'Loop: forward';
+      if (slide) { slide.querySelectorAll('[data-loop]').forEach(function (s) { s.hidden = s.dataset.loop !== (backward ? 'backward' : 'forward'); }); }
+    }, draw);
+    row.appendChild(read);
+    // mousePressed(): ten new pieces near the click, like the sketch.
+    c.el.addEventListener('click', function (e) {
+      var r = c.el.getBoundingClientRect();
+      var mx = (e.clientX - r.left) / r.width * 800, my = (e.clientY - r.top) / r.height * 600;
+      for (var k = 0; k < 10; k++) {
+        var s = Math.floor(Math.random() * 13 + 3);
+        var x = Math.max(0, Math.min(800 - s, Math.floor(mx + Math.random() * 80 - 40)));
+        st.m.pieces.push(new Confetti(s, x, Math.floor(my), Math.floor(Math.random() * 4 + 1)));
+      }
+      start(); draw();
+    });
+    el.tick = clock(st, draw); el.draw = draw; draw();
+  }
+
   function make(el, preview) {
+    if (el.dataset.demo === 'views') { return makeViews(el, preview); }
+    if (el.dataset.demo === 'crowd') { return makeCrowd(el, preview); }
     var w = +el.dataset.w, h = +el.dataset.h, kind = el.dataset.demo;
     var c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2; c.style.width = w + 'px'; c.style.height = h + 'px';
     var g = c.getContext('2d'); g.scale(2 * w / 800, 2 * h / 600);
