@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make learning transferable: Session 4 recap — Visible Java</title>
+<meta name="description" content="Recap of Visible Java Session 4: confetti homework and where display code belongs, lists of confetti and the skip bug, Joshua Hans&rsquo;s year of temperatures from a text file, guest Chris Coleman on open-source tools, and what to try before the showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@500;600;700&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261020e"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="index.html">Visible Java<span class="logo-sub">A CC Fest learning studio</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html" aria-current="true">Workshop</a>
+      <a href="course.html">Course</a>
+      <a href="library.html">Library</a>
+    </nav>
+    <a href="camp.html#interest" class="nav-join">Join the interest list <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Workshop navigation">
+  <div class="wrap">
+      <a href="index.html#sessions">All sessions</a>
+      <a href="readiness.html">Get ready</a>
+      <a href="index.html#your-way">On your own</a>
+      <a href="about.html">About</a>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+<section>
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <span class="eyebrow"><a href="session-4.html">Session 04</a> &middot; Recap &middot; Sunday, December 6, 2026</span>
+      <h1>Make learning transferable</h1>
+      <p class="lede">Your confetti raised the big design questions on its own: where should the drawing code live, and why keep the pieces in a list at all? We looked at lists of confetti and what goes wrong when you remove from one, followed Joshua Hans through a year of New York City temperatures read from a text file, and heard from Chris Coleman about who builds the tools we teach with.</p>
+      <div class="camp-actions"><a class="camp-button primary" href="#try-this">What to try next</a><a class="camp-button" href="slides-4.html">Open the slides</a><a class="camp-button" href="session-4.html">Open Session 4</a></div>
+    </div>
+    <div class="note">
+      <p><strong>Recording:</strong> coming soon. It will be added here once it is posted.</p>
+      <p><strong>About this recap:</strong> participants are not named on this page. If you would like anything changed or removed here or in the recording, <a href="mailto:mrkhanatndv@gmail.com?subject=Visible%20Java%20recap">email Saber</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="try-this" class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">Before December 13</span><h2>Bring something to the showcase</h2><p>Session 5 is the showcase, and there is no agenda beyond what you bring. Confetti, temperatures, a lesson you adapted, and student work all count. Sign up in Google Classroom by <strong>December 9</strong> if you would like to share.</p></div>
+<ol class="plain">
+<li><strong>Plan on paper.</strong> Before opening the temperature starter, sketch the <code>DayRecord</code> class: its three private fields, its constructor, and its getters. Then sketch the grid: which value sets the row, which sets the column, and which sets the color?</li>
+<li><strong>Read.</strong> Open Joshua Hans&rsquo;s temperature starter in Pickcode. While the file has a next line, get the line and print it, so you know every line came through.</li>
+<li><strong>Parse.</strong> Split each line on the space. Turn the day and the temperature into numbers with <code>Integer.parseInt</code>, and make a new <code>DayRecord</code>.</li>
+<li><strong>Start with January.</strong> Store the records in an <code>ArrayList</code>. Get January&rsquo;s 31 days on screen before you worry about the rest of the year.</li>
+<li><strong>Find the extremes.</strong> Loop through the records to find the coldest and warmest days, then color each square with the <code>tempColor</code> helper. You only need to know how to call it.</li>
+<li><strong>Make it yours.</strong> Swap in your own data: your town&rsquo;s temperatures, rainfall, or something your students care about. Or compare two years.</li>
+</ol>
+<div class="note"><p><strong>Want a smaller start?</strong> The <a href="labs.html#data-bars">data bars lab</a> turns a small text file into a bar chart, one line at a time. The confetti list sketches, the plain Java model, and its tests are on the <a href="session-4.html">Session 4 page</a>. Joshua Hans will post a link in Google Classroom for check-ins during the week.</p></div>
+</div></section>
+
+<section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">The first twenty-five minutes</span><h2>What your confetti taught us</h2><p>Two people shared their confetti, and both turned into design questions.</p></div>
+<ul class="plain">
+<li><strong>Make it work at any size.</strong> One participant gave every piece a random speed, size, and color, and wanted the whole scene to work in any window. Each <code>Confetti</code> constructor takes the canvas width and height, because construction is the only moment a piece learns about its world. A small scaling helper wrapped around each of Joshua Hans&rsquo;s billboard coordinates rescales the 800 by 600 scene without working out any numbers again. Saber called this the start of a model that does not care about the view, the idea behind model-view-controller, and the same move as going from one formula to the general one in algebra.</li>
+<li><strong>What <code>this</code> is for.</strong> You need it when a parameter has the same name as an instance variable. It also lets an object pass itself along as data, as in the flocking example from Session 3.</li>
+<li><strong>Should a piece draw itself?</strong> Another participant put a <code>display()</code> method inside <code>Confetti</code>, which means handing the sketch to the constructor. Is that too confusing? Joshua Hans: the sketch is the canvas, and passing <code>this</code> is like an artist handing over the canvas so someone else can paint on it. Saber suggested diagramming the new arrangement, and noted it is what you would do to run several windows. Another teacher&rsquo;s rule: a natural thing in the world becomes a class. The confetti knows its own color, and the sketch does the drawing. The buildings and billboards could be classes too, if there were many of them.</li>
+<li><strong>Do you need the array?</strong> Could a <code>for</code> loop just make and draw pieces without keeping them? It is often the first misconception. If pieces only fly across the screen, maybe not. To call them back, pile them up at the bottom, limit how many there are, or check collisions, you need a list. Saber&rsquo;s picture: the mice in <em>The Nutcracker</em>, waiting backstage for their cue.</li>
+<li><strong>Start with one or two.</strong> Joshua Hans: it is tempting to jump to a thousand pieces because it is pretty. Have students follow one or two in the console first, so they see that piece A&rsquo;s data is different from piece B&rsquo;s.</li>
+</ul>
+</div></section>
+
+<section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">With Saber</span><h2>Lists of confetti</h2><p>Saber walked through the first part of the <a href="slides-4.html">Session 4 slides</a>, then stopped early to leave time for temperatures and our guest.</p></div>
+<ul class="plain">
+<li><strong>Two kinds of <code>for</code> loop.</strong> The slide shows both side by side. The loop in <code>setup()</code> needs the index, because it puts a new <code>Confetti</code> into each slot. The loop in <code>draw()</code> only visits each piece, so <code>for (Confetti p : pieces)</code> with <code>p.fall()</code> reads more easily. Joshua Hans compared choosing between them to choosing between factoring and the quadratic formula.</li>
+<li><strong>Delete the fill loop.</strong> What happens? The array is full of <code>null</code>, and the first call on a piece throws a <code>NullPointerException</code> when the sketch runs.</li>
+<li><strong>Arrays cannot shrink.</strong> That is where <code>ArrayList</code> comes in. Trace it on paper, even if it feels like a math class for a day.</li>
+<li><strong>Predict, then remove.</strong> Which piece lands first? Which one disappears after <code>remove(2)</code>? Build methods that report to the console, or draw each piece&rsquo;s state as text beside it, and check against the prediction.</li>
+<li><strong>The skip bug.</strong> Remove pieces that hit the ground while looping forward, and every later piece shifts left, so one gets skipped. Add an off-by-one index, and students may see the wrong piece vanish while the landed one stays. That mismatch with a prediction is where the learning happens.</li>
+<li><strong>What Processing hides.</strong> In the Processing editor, students never see <code>public</code>, <code>private</code>, or the sketch class. Eclipse, Pickcode, or CodeHS show that layer.</li>
+<li><strong>Build your own tools.</strong> Students making bigger projects need small tools that report what is happening in their simulation. One teacher added that this opens a good conversation about how random is not truly random.</li>
+</ul>
+</div></section>
+
+<section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">With Joshua Hans</span><h2>A year of temperatures</h2><p>Last year Joshua Hans gave his students a year of New York City daily temperatures. Most built a grid, one row per month and one column per day, with each square colored from deep blue on the coldest day to deep red on the hottest. Some compared one year with the next. It has a low floor and a high ceiling. He shared looping animations for each step, made with AI, and turned them into videos you can pause during the session.</p></div>
+<ol class="plain">
+<li><strong>Read.</strong> A <code>Scanner</code> on the file: while there is a next line, get the line. His students first meet this with Advent of Code puzzles that have a thousand lines of input.</li>
+<li><strong>Parse.</strong> <code>split</code> on the space separates the month, the day, and the temperature. <code>Integer.parseInt</code> turns text into a number you can compare. The <code>int</code> primitive has no methods, so the <code>Integer</code> class does that job.</li>
+<li><strong>Build.</strong> A <code>DayRecord</code> class with private month, day, and temperature, a constructor, and getters. No setters: January 19 never changes. Private instance variables matter on free-response Question 2.</li>
+<li><strong>Draw.</strong> Find the minimum and maximum, then color each 20 by 20 square with a <code>tempColor</code> helper. The month sets the row and the day sets the column.</li>
+</ol>
+<ul class="plain">
+<li><strong>Trust a method.</strong> Students don&rsquo;t write <code>tempColor</code>, they only call it, like the &ldquo;implementation not shown&rdquo; methods on many free-response questions.</li>
+<li><strong>In class.</strong> It comes after about two months of objects, in checkpoints: January, then January and February, then the full file. Students draw the class diagram and memory diagrams before coding.</li>
+<li><strong>What can go wrong.</strong> Nothing checks that the day is really a number. Java wants a try-catch just to open the file. February is shorter than January, and the US and UK write dates in a different order. Saber: so much of computer science is whether the data arrives in the form the algorithm expects. Bad data is also a way into ethics, since a mistake travels downstream.</li>
+<li><strong>Data that means something.</strong> One teacher in Hawaii said a red January in New York would surprise anyone from the islands. Comparing a warm year with a snowy one starts a conversation about how data shapes opinions and actions. Students can swap in other data, such as rainfall.</li>
+<li><strong>Pickcode tips.</strong> To go back to an earlier version, open the file menu, choose View History, and restore. Teachers can also see large pastes there, and copy and paste can be turned off. For your own Processing sandbox, choose New project, Java, Graphics, then the Processing template.</li>
+</ul>
+</div></section>
+
+<section id="guest" class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">Guest</span><h2>Chris Coleman: who keeps the tools alive</h2><p>Using Processing makes students part of a community that cares about how tools are made and who gets to make them. Chris Coleman, director of ACCAD at Ohio State and founder of the <a href="https://liberalarts.du.edu/open-source-arts">Clinic for Open Source Arts ↗</a>, has spent years making that community stronger. He started by saying that, like all of us, he is a teacher first.</p></div>
+<ul class="plain">
+<li><strong>A tool that got popular.</strong> Around 2009, Chris taught sensors with Max, a visual programming tool, and found the jump to Arduino code awkward. He built Maxuino so students could control sensors, motors, and lights from Max in one language. It spread to schools, and he became a help desk.</li>
+<li><strong>Abandonware.</strong> When he stopped teaching Max, he let the project go, and teachers who had built lessons on it were stranded. He felt responsible, and started using his position as a professor to host the people who build tools. The Processing team finished Processing 3 in his classrooms. &ldquo;I gave them a room and a whole bunch of whiteboards, and I fed them.&rdquo;</li>
+<li><strong>A clinic, not a center.</strong> The name is deliberate: a place for study and also a roaming health clinic for tools. Its yearly Open Source Arts Contributors Conference brings together people making small and medium tools, from one person to thirty. This year&rsquo;s, at Ohio State, had about forty, including people building online editors and people working on file formats that carry a design from p5.js to a loom to a garment.</li>
+<li><strong>Anyone can contribute.</strong> Building on Lauren Lee McCarthy&rsquo;s work on p5.js, Chris counts as a contributor anyone who uses a tool, writes a tutorial, posts an excited five-minute video, answers forum questions, organizes an event, or teaches it. His own first contribution was plain-language documentation for openFrameworks&rsquo; 3D functions, after someone spent thirty minutes showing him how.</li>
+<li><strong>AI and pull requests.</strong> Pull requests with AI-written code that the sender does not understand have gone through the roof, and most are well meant. You can call AI a new layer of abstraction, &ldquo;the new JavaScript,&rdquo; since none of us writes assembly. The open question is what is lost and what to keep. Thinking through a problem step by step is still a valuable, creative skill.</li>
+<li><strong>Someone has to pay.</strong> If tools should be made by more than people with spare time, money has to be part of it, and that means hard conversations about where it comes from.</li>
+<li><strong>What should students learn now?</strong> It depends on the class. In a sensing class, letting students use AI to write Arduino code may be the shortcut to meaningful work. In generative design, the code is the process, and the failures and successes along the way are the work.</li>
+<li><strong>Where do ideas come from?</strong> Art is not imagining a perfect answer and having a computer make it. &ldquo;Art is the line from here to here.&rdquo; Give quick assignments that make students look closely at what is around them, and code in front of them, failing and looking things up, the way Daniel Shiffman leaves the dead ends in his videos.</li>
+</ul>
+<div class="note"><p><strong>His ask of teachers:</strong> open the door for young people and tell them their contribution is needed. It can be as simple as a tutorial for something they made.</p></div>
+</div></section>
+
+<section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">From the group</span><h2>Moves to borrow</h2></div>
+<ul class="plain">
+<li><strong>No laptop until there is a plan.</strong> One teacher locks the laptop cart until students show a plan on paper. Another has students stand and plan on chart paper.</li>
+<li><strong>Make work visible.</strong> Saber has students plug into monitors, so everyone can see and talk about each other&rsquo;s work.</li>
+<li><strong>Animate the step.</strong> A short looping video of a substring window sliding along, or a file being read line by line, replaces a lot of drawing on the board. Make sure students can pause it.</li>
+<li><strong>Follow one object.</strong> Print one or two pieces to the console before making a thousand.</li>
+<li><strong>Ask why.</strong> When making things gets easy, the question of why we make them matters more. Saber: in art, people look for the maker&rsquo;s intention.</li>
+</ul>
+</div></section>
+
+<section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">Keep going</span><h2>Not covered live, and what&rsquo;s next</h2><p>The live session covered the first part of the slides and walked through temperatures, with no work time. The plain Java <code>ConfettiModel</code> and its tests, the confetti missions, and the exit question on the <a href="session-4.html">Session 4 page</a> were not run live. They work on your own.</p></div>
+<ul class="plain">
+<li><a href="slides-4.html">Session 4 slides</a>, with the confetti running</li>
+<li><a href="downloads/workshop/session-4-files.zip">Session 4 files</a>, including the confetti sketches and the plain Java model and tests</li>
+<li><a href="labs.html#data-bars">Data bars lab</a>, a text file to a bar chart</li>
+<li><a href="https://adventofcode.com/">Advent of Code ↗</a>, puzzles with long input files</li>
+<li><a href="https://liberalarts.du.edu/open-source-arts">Clinic for Open Source Arts ↗</a> and <a href="https://accad.osu.edu/">ACCAD ↗</a></li>
+<li><a href="https://pickcode.io/">Pickcode ↗</a></li>
+</ul>
+<div class="camp-actions"><a class="camp-button primary" href="session-5.html">Session 5 showcase, Dec 13</a></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap stack-sm">
+    <p>Drafted with AI help from the session transcript, then checked against it.</p>
+    <p><button class="reveal-btn" type="button" id="theme">Switch theme</button></p>
+  </div>
+</footer>
+<script src="assets/content.js"></script>
+<script src="assets/workshop.js?v=20261019a"></script>
+<script src="assets/role.js?v=20260729c"></script>
+</body>
+</html>
