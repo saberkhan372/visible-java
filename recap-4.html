@@ -49,15 +49,18 @@
 </section>
 
 <section id="try-this" class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">Before December 13</span><h2>Bring something to the showcase</h2><p>Session 5 is the showcase, and there is no agenda beyond what you bring. Confetti, temperatures, a lesson you adapted, and student work all count. Sign up in Google Classroom by <strong>December 9</strong> if you would like to share.</p></div>
+<p><a class="camp-button primary" href="https://app.pickcode.io/project/cmxc23fuab6rg17reu9bnd324">Open the temperature starter in Pickcode ↗</a></p>
+<p>The starter has January and February of New York City temperatures in <code>temps.txt</code>, one line per day, such as <code>Jan 24 17</code>. It already reads the file and prints each line, and its <code>tempColor()</code> helper and color key work from the start. Four TODOs in <code>Sketch.java</code> take you the rest of the way.</p>
 <ol class="plain">
-<li><strong>Plan on paper.</strong> Before opening the temperature starter, sketch the <code>DayRecord</code> class: its three private fields, its constructor, and its getters. Then sketch the grid: which value sets the row, which sets the column, and which sets the color?</li>
-<li><strong>Read.</strong> Open Joshua Hans&rsquo;s temperature starter. He assigned it to the workshop&rsquo;s Pickcode class during the session, so it is in your Pickcode classroom with the confetti lesson. Not in the Pickcode class? Ask in Google Classroom, or start with the <a href="labs.html#data-bars">data bars lab</a>, which works the same way. While the file has a next line, get the line and print it, so you know every line came through.</li>
-<li><strong>Parse.</strong> Split each line on the space. Turn the day and the temperature into numbers with <code>Integer.parseInt</code>, and make a new <code>DayRecord</code>.</li>
-<li><strong>Start with January.</strong> Store the records in an <code>ArrayList</code>. Get January&rsquo;s 31 days on screen before you worry about the rest of the year.</li>
-<li><strong>Find the extremes.</strong> Loop through the records to find the coldest and warmest days, then color each square with the <code>tempColor</code> helper. You only need to know how to call it.</li>
+<li><strong>Plan on paper.</strong> Before you code, sketch a <code>DayRecord</code> class: three private fields (month, day, temperature), a constructor, and getters. Then sketch the grid: which value sets the row, which sets the column, and which sets the color?</li>
+<li><strong>Run it.</strong> Every line of the file prints to the console, and the color key draws along the bottom. Now you know the file is being read.</li>
+<li><strong>TODO 1, parse.</strong> Split each line on the space. Keep the month as a <code>String</code>, turn the day and the temperature into numbers with <code>Integer.parseInt</code>, and make a new <code>DayRecord</code>.</li>
+<li><strong>TODO 2, store.</strong> Write the <code>DayRecord</code> class in its own file, then uncomment the <code>ArrayList&lt;DayRecord&gt;</code> and add each record to it.</li>
+<li><strong>TODO 3, find the extremes.</strong> The starter uses a placeholder range of 17&deg;F to 54&deg;F. Write a method that loops through the days to find the real minimum and maximum, and call it in <code>setup()</code>.</li>
+<li><strong>TODO 4, draw.</strong> Loop through the days. The column is <code>day - 1</code>, the row is 0 for January and 1 for February, and the fill is <code>tempColor(temperature)</code>. One square per day.</li>
 <li><strong>Make it yours.</strong> Swap in your own data: your town&rsquo;s temperatures, rainfall, or something your students care about. Or compare two years. If you do, find the minimum and maximum across both years together, so both grids share one color scale. With a separate scale for each year, each year&rsquo;s hottest day comes out the same red, and the difference between the years disappears.</li>
 </ol>
-<div class="note"><p><strong>Want a smaller start?</strong> The <a href="labs.html#data-bars">data bars lab</a> turns a small text file into a bar chart, one line at a time. The confetti list sketches, the plain Java model, and its tests are on the <a href="session-4.html">Session 4 page</a>. Joshua Hans will post a link in Google Classroom for check-ins during the week.</p></div>
+<div class="note"><p><strong>Can&rsquo;t open Pickcode?</strong> Ask in Google Classroom. <strong>Want a smaller start?</strong> The <a href="labs.html#data-bars">data bars lab</a> turns a small text file into a bar chart, one line at a time. The confetti list sketches, the plain Java model, and its tests are on the <a href="session-4.html">Session 4 page</a>. Joshua Hans will post a link in Google Classroom for check-ins during the week.</p></div>
 </div></section>
 
 <section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">The first twenty-five minutes</span><h2>What your confetti taught us</h2><p>Two people shared their confetti, and both turned into design questions.</p></div>
@@ -82,7 +85,7 @@
 </ul>
 </div></section>
 
-<section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">With Joshua Hans</span><h2>A year of temperatures</h2><p>Last year Joshua Hans gave his students a year of New York City daily temperatures. Most built a grid, one row per month and one column per day, with each square colored from deep blue on the coldest day to deep red on the hottest. Some compared one year with the next. It has a low floor and a high ceiling. He shared looping animations for each step, made with AI, and turned them into videos you can pause during the session.</p></div>
+<section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">With Joshua Hans</span><h2>A year of temperatures</h2><p>Last year Joshua Hans gave his students a year of New York City daily temperatures. Most built a grid, one row per month and one column per day, with each square colored from deep blue on the coldest day to deep red on the hottest. Some compared one year with the next. It has a low floor and a high ceiling. The <a href="https://app.pickcode.io/project/cmxc23fuab6rg17reu9bnd324">Pickcode starter ↗</a> is a smaller version: January and February. He shared looping animations for each step, made with AI, and turned them into videos you can pause during the session.</p></div>
 <ol class="plain">
 <li><strong>Read.</strong> A <code>Scanner</code> on the file: while there is a next line, get the line. His students first meet this with Advent of Code puzzles that have a thousand lines of input.</li>
 <li><strong>Parse.</strong> <code>split</code> on the space separates the month, the day, and the temperature. <code>Integer.parseInt</code> turns text into a number you can compare. The <code>int</code> primitive has no methods, so the <code>Integer</code> class does that job.</li>
@@ -134,6 +137,7 @@
 <li><a href="https://ethicalcs.github.io/">Ethical CS ↗</a>, lessons that build ethics into CS projects</li>
 <li><a href="https://learn.java/">Learn.java ↗</a>, Java lessons and videos for students and teachers</li>
 <li><a href="https://cycling74.com/">Max ↗</a>, the visual programming tool Chris started with</li>
+<li><a href="https://app.pickcode.io/project/cmxc23fuab6rg17reu9bnd324">Temperature starter in Pickcode ↗</a>, by Joshua Hans</li>
 <li><a href="https://pickcode.io/">Pickcode ↗</a></li>
 </ul>
 <div class="camp-actions"><a class="camp-button primary" href="session-5.html">Session 5 showcase, Dec 13</a></div>
