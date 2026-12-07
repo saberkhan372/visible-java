@@ -67,11 +67,11 @@
 <section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">The first twenty-five minutes</span><h2>What your confetti taught us</h2><p>Two people shared their confetti, and both turned into design questions.</p></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
 <figure style="margin:0">
-<img src="assets/recap-4/randy-scene.jpeg" width="1280" height="968" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="The Times Square confetti scene running in Pickcode: colored confetti falling past slanted billboards reading Broadway, Times Square, Visible Java, Biggest Party, and NYC, around a center tower showing 2027 Happy New Year.">
+<img src="assets/recap-4/confetti-scene.jpeg" width="1280" height="968" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="The Times Square confetti scene running in Pickcode: colored confetti falling past slanted billboards reading Broadway, Times Square, Visible Java, Biggest Party, and NYC, around a center tower showing 2027 Happy New Year.">
 <figcaption style="margin-top:8px;font-size:15px">A participant&rsquo;s confetti: random speed, size, and color over Joshua Hans&rsquo;s Times Square scene.</figcaption>
 </figure>
 <figure style="margin:0">
-<img src="assets/recap-4/randy-scaling.jpeg" width="1400" height="812" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="Java code in Pickcode. A comment says scene coordinates were designed for an 800 by 600 window. Helper methods sx, sy, and sz scale x, y, and sizes by the window, and drawBillboards calls textSize(sz(18)) and wraps every billboard coordinate in sx and sy.">
+<img src="assets/recap-4/coordinate-scaling.jpeg" width="1400" height="812" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="Java code in Pickcode. A comment says scene coordinates were designed for an 800 by 600 window. Helper methods sx, sy, and sz scale x, y, and sizes by the window, and drawBillboards calls textSize(sz(18)) and wraps every billboard coordinate in sx and sy.">
 <figcaption style="margin-top:8px;font-size:15px">The scaling helpers. Each original coordinate is wrapped in <code>sx()</code> or <code>sy()</code>, so the scene fits any window.</figcaption>
 </figure>
 </div>
@@ -81,7 +81,7 @@
 <li><strong>Should a piece draw itself?</strong> Another participant put a <code>display()</code> method inside <code>Confetti</code>, which means handing the sketch to the constructor. Is that too confusing? Joshua Hans: the sketch is the canvas, and passing <code>this</code> is like an artist handing over the canvas so someone else can paint on it. Saber suggested diagramming the new arrangement, and noted it is what you would do to run several windows. Another teacher&rsquo;s rule: a natural thing in the world becomes a class. The confetti knows its own color, and the sketch does the drawing. The buildings and billboards could be classes too, if there were many of them.</li>
 </ul>
 <figure style="margin:0">
-<img src="assets/recap-4/sarah-display.jpeg" width="1400" height="837" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="Java code in Pickcode. In setup, a comment asks what this is referencing exactly here, above the line piece = new Confetti(this). Further down, draw calls piece.display() and piece.fall() in place of drawConfetti(piece).">
+<img src="assets/recap-4/confetti-display.jpeg" width="1400" height="837" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="Java code in Pickcode. In setup, a comment asks what this is referencing exactly here, above the line piece = new Confetti(this). Further down, draw calls piece.display() and piece.fall() in place of drawConfetti(piece).">
 <figcaption style="margin-top:8px;font-size:15px">&ldquo;What is <code>this</code> referencing exactly here?&rdquo; Passing the sketch to <code>Confetti</code> so each piece can draw itself.</figcaption>
 </figure>
 <ul class="plain">
@@ -119,8 +119,8 @@
 <figcaption style="margin-top:8px;font-size:15px">The finished product from Joshua Hans&rsquo;s class last year: a full year, blue for the coldest days and red for the hottest.</figcaption>
 </figure>
 <figure style="margin:0">
-<img src="assets/recap-4/temps-parse.jpeg" width="1400" height="817" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="An animated slide titled From a text file to a picture in 4 steps. Step 1, Read, highlights the line Jan 24 17 from temps.txt. Step 2, Parse, splits it into the strings Jan, 24, and 17, then parseInt turns 24 and 17 into ints.">
-<figcaption style="margin-top:8px;font-size:15px">Joshua Hans&rsquo;s step animations. Read one line, then split it and parse the numbers.</figcaption>
+<img src="assets/recap-4/temps-parse.jpeg" width="1400" height="817" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="A still from an animated slide titled From a text file to a picture in 4 steps. Step 1, Read, highlights the line Jan 24 17 from temps.txt. Step 2, Parse, splits it into the strings Jan, 24, and 17, then parseInt turns 24 and 17 into ints.">
+<figcaption style="margin-top:8px;font-size:15px">Still from Joshua&rsquo;s animation: read one line, then split it and parse the numbers. <a href="https://youtu.be/qEpt7Do-unU?t=2716">Watch the Parse walkthrough at 45:16 ↗</a>.</figcaption>
 </figure>
 </div>
 <ol class="plain">
@@ -130,8 +130,8 @@
 <li><strong>Draw.</strong> Find the minimum and maximum, then color each 20 by 20 square with a <code>tempColor</code> helper. The month sets the row and the day sets the column.</li>
 </ol>
 <figure style="margin:0">
-<img src="assets/recap-4/temps-draw.jpeg" width="1400" height="817" loading="lazy" style="display:block;width:100%;max-width:760px;height:auto;border-radius:8px" alt="The Draw step of the animation. A row of DayRecord cards from Jan 1 at 36 degrees to Jan 10 at 52 degrees. Jan 3 at 30 degrees is highlighted: its column is day minus 1, or 2, its row is 0 for January, and tempColor(30) picks a purple between the cold blue at 17 degrees and the hot red at 54. Beside it is the draw loop code.">
-<figcaption style="margin-top:8px;font-size:15px">One square per object: <code>getDay()</code> picks the column, the month picks the row, and <code>tempColor()</code> picks the fill.</figcaption>
+<img src="assets/recap-4/temps-draw.jpeg" width="1400" height="817" loading="lazy" style="display:block;width:100%;max-width:760px;height:auto;border-radius:8px" alt="A still from the Draw step of the animation. A row of DayRecord cards from Jan 1 at 36 degrees to Jan 10 at 52 degrees. Jan 3 at 30 degrees is highlighted: its column is day minus 1, or 2, its row is 0 for January, and tempColor(30) picks a purple between the cold blue at 17 degrees and the hot red at 54. Beside it is the draw loop code.">
+<figcaption style="margin-top:8px;font-size:15px">Still from Joshua&rsquo;s animation: one square per object. <code>getDay()</code> picks the column, the month picks the row, and <code>tempColor()</code> picks the fill. <a href="https://youtu.be/qEpt7Do-unU?t=3417">Watch the Draw walkthrough at 56:57 ↗</a>.</figcaption>
 </figure>
 <ul class="plain">
 <li><strong>Records?</strong> <code>DayRecord</code> is an ordinary class. Java&rsquo;s <code>record</code> keyword is not in AP CS A, but students who want to see it can try Crystal Sheldon&rsquo;s <a href="https://learn.java/">Learn.java ↗</a>, which a participant shared in chat.</li>
