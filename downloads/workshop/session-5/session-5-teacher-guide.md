@@ -1,97 +1,124 @@
 # Session 5 facilitator guide
 
-Session 5, Sunday, December 13, 7-9 a.m. PT. No new Java. Participants share their Session 4
-work, hear about CC Fest and building community around code, reflect on the workshop, and
-leave with a one-page proposal or plan. Slides with speaker notes: `slides-5.html` on the
-site (press `p` for the presenter view).
+Session 5, Sunday, December 13, 7-9 a.m. PT. No new Java. Reflection and conversation are at
+the center; planning is an optional outcome. Slides with speaker notes: `slides-5.html` on
+the site (press `p` for the presenter view).
+
+The session helps the group answer three questions:
+
+- What from these sessions is worth carrying into our teaching?
+- What would make that possible in our actual classrooms?
+- What could we do together that would be harder alone?
+
+**Success looks like:** participants feel their experience was heard, each can name
+something worth carrying forward, and Saber and Joshua understand what support people would
+actually use. A few promising collaborations or plans are a welcome extra.
 
 ## Run of show (120 minutes)
 
 | Part | Time (PT) | Min | Lead | What happens |
 | --- | --- | --- | --- | --- |
-| 1. Session 4 work and showcase | 7:00 | 30 | Saber and Joshua Hans | Welcome (3), work sent in by people who can't join live (5), live shares at 3 minutes each (20), back to the main room (2). Ends at 7:30 sharp. |
-| 2. Possibilities for connection | 7:30 | 20 | Saber | CC Fest pitch (5), then discussion (15): what CC Fest can do to support this work. |
-| 3. Community for code | 7:50 | 20 | Joshua Hans | Talk (5), then discussion (15): code in and out of the classroom. |
-| 4. Your turn | 8:10 | 30 | Everyone | Reflect (5), draft a proposal or plan (15, protected), present or discuss (10). |
-| 5. Guest and close | 8:40 | 20 | Charlie Meyer, then Saber | Charlie Meyer from Pickcode with questions (12), feedback and CC Fest interest form (3), headlines and close (5). |
+| 1. Welcome and reflect | 7:00 | 35 | Saber and Joshua Hans | Welcome and a few glimpses of participant work (10), quiet reflection (7), small groups (10), whole-group takeaways (8). |
+| 2. CC Fest | 7:35 | 20 | Saber | A concrete invitation (5), then discussion of the support people need (15). |
+| 3. Community for code | 7:55 | 20 | Joshua Hans | One real example (5), then discussion (15). |
+| 4. Respond to the room | 8:15 | 25 | Everyone | Draft a small step, find a partner, or keep a useful discussion going (20). Capture next steps and unanswered needs (5). |
+| 5. Guest and close | 8:40 | 20 | Charlie Meyer, then Saber | Charlie Meyer from Pickcode (10), feedback form (3), what we heard (7). |
 
-**Protect the drafting.** Leaving with a concrete plan is the session's main outcome. If
-anything runs long, shorten the Part 2 or Part 3 discussion, or Part 4's present-or-discuss.
-Never cut the 15 minutes of drafting.
+Reflection comes before CC Fest on purpose. If the pitch comes first, people tend to propose
+festival activities instead of saying what they actually need.
 
-## Running the showcase (Part 1)
+## Part 1: start with their experience
 
-- Sign-ups closed Wednesday, December 9, in Google Classroom or by email. Count live
-  sign-ups and submitted work before Sunday and fill in the order of shares (slide 5).
-- **Submitted work first, 7:03-7:08.** Show work from people who can't join live, with their
-  permission, and read their three answers. Reserve these five minutes even if only one
-  piece came in.
-- **Live shares, 7:08-7:28, three minutes each.** One room holds six.
-- **Seven or more live sign-ups:** split into two breakout rooms, one with Saber and one with
-  Joshua Hans, up to six each. Over twelve: two minutes each, or move the rest to Part 4.
-- **7:28:** close the rooms. Part 1 ends at 7:30 whatever happens.
-- Anyone who didn't share, or signed up late, can share in Part 4's present-or-discuss or
-  post in Google Classroom.
-- Each share answers three questions: Who is this for? What will learners predict? What
-  would you change next?
+- **Glimpses, 7:02-7:10.** Three to five people, one or two minutes each, from the sign-ups
+  and Classroom posts. Show the work and ask what stayed with them. No critique, no formal
+  presentations. A temperature sketch is evidence for the conversation, not a performance.
+- **Quiet reflection, 7:10-7:17.** Paste the prompts in the chat:
+  1. Choose one moment, project, or teaching move from the workshop that stayed with you.
+     What made it useful, or difficult?
+  2. What have you tried with students, or what can you realistically imagine trying?
+  3. What is still getting in the way?
+- **Small groups, 7:17-7:27.** Breakout rooms of three or four. Each person shares one answer;
+  the others ask one follow-up. People without a finished project have plenty to contribute.
+- **Whole group, 7:27-7:35.** Each room offers one thing worth carrying forward and one thing
+  in the way. Joshua captures the barriers in a shared doc; Part 2 starts from them.
 
-## Prompts
+## What to listen for
 
-**CC Fest (Part 2).** Would you bring students to a CC Fest, and what would make that easy
-or hard? What could you or your students present? What would help you keep going after
-today? What is missing for AP CS A teachers in particular? If dates aren't confirmed, point
-people to ccfest.rocks and to the form, which asks how they want to take part.
+Listen for the distance between enjoying the workshop and using it.
 
-**Community for code (Part 3).** Where does code show up outside your classroom? Who nearby
-could be a partner? What is one low-effort way for students to see each other's work this
-year? How do we keep this group connected after today?
+- "I liked the confetti project" is encouraging.
+- "I can use prediction before running code with my ninth graders" tells you what transferred.
+- "I'd use it, but I need a shorter starter and help getting students into the editor" tells
+  you what support to build.
 
-**Reflect (Part 4).** What is one idea from Sessions 1-4 you will actually use with
-students? Where did you or will your students get stuck? What changed in how you think about
-teaching Java with Processing?
+Ask follow-ups that reach that level without making people feel assessed: "What would that
+look like with your students?" "What would make that easier?"
 
-## The proposal or plan (Part 4)
+## Part 2: CC Fest
 
-Pick one: a **CC Fest proposal** (you or your students present), a **classroom plan** (one
-Processing lesson this year), or a **community plan** (a club, showcase, gallery, or
-partnership). Then answer:
+About five minutes, concrete: what attending looks like, what a modest student contribution
+could be (one sketch in a gallery, a two-minute demo), and how someone takes the next step
+(dates at ccfest.rocks, and the form at the end). Don't guess dates. Then:
 
-1. What: one or two sentences.
-2. Who it's for.
-3. The Java or AP link (optional).
-4. What learners will make or predict.
-5. Your first step, with a date.
-6. What you need, from CC Fest, this group, your school, or a partner.
-7. Who you'll work with.
+- Thinking about the barriers we just heard, where could CC Fest help?
+- What would you actually take part in next semester?
 
-Ask each person one question while they draft: what is your first step, and when? Plans are
-posted in Google Classroom, or emailed by anyone not in the Classroom.
+Offer examples only after people answer: a monthly help session, a place to exchange
+classroom-tested activities, partners for student showcases. Ask which one they would use
+and what would make it feasible. That is more useful than a long wish list.
 
-## Close (Part 5)
+## Part 3: community for code
 
-After Charlie, paste the feedback and CC Fest interest form in the chat:
+Joshua shares one concrete example of how a coding community started, what kept people
+coming back, and what was difficult. The goal is to make community feel achievable at a small
+scale, even if attending an event isn't realistic. Then:
+
+- Where could your students find an audience for their work?
+- Who could you start with, inside your school or in this group?
+
+## Part 4: respond to the room
+
+Read the room. If people are ready, offer three sentences to finish, alone or in pairs:
+
+> I'd like to try ___.
+> My first small step is ___.
+> It would help to have ___.
+
+People can also find a partner, ask for help choosing a direction, or continue a useful
+discussion. Nobody has to produce a plan; a fuller plan or CC Fest proposal can come later if
+there's interest. At 8:35, everyone puts one line in the chat: a next step, or a need nobody
+has answered yet.
+
+## Part 5: close the loop
+
+After Charlie, paste the feedback and CC Fest interest form in the chat. Its email question
+is the opt-in for staying in touch:
 https://docs.google.com/forms/d/e/1FAIpQLSeB1g4vb6cTjZOR6SC8EHOE5WlBnJbURYqEs2tGAZEiWQwLZg/viewform
 
-Then headlines: "In the next two months I will ___, and I need ___ to make it happen."
+Then close the loop on what you heard:
+
+- Reflect back two or three specific themes, in participants' words.
+- Name what you can realistically follow up on.
+- Separate that from ideas you still need to explore.
+- If people want to stay connected, agree on a concrete next contact and point to the form
+  as the opt-in.
 
 ## On your own
 
 If you can't attend, about 60 minutes:
 
-1. **Share (10 min).** Post your Session 4 project, or anything you made, in Google Classroom
-   with your answers to the three showcase questions.
-2. **Reflect (10 min).** Write answers to the three reflection questions.
-3. **Connect (15 min).** Read the CC Fest and community sections of the Session 5 page, and
-   watch those parts of the recording if you can. Note one way you or your students could
-   take part.
-4. **Plan (15 min).** Draft a proposal or plan with the template above, including a first
-   step and a date.
-5. **Post and tell us (10 min).** Post your plan in Google Classroom, and fill in the
-   feedback and CC Fest interest form.
+1. **Reflect (15 min).** Write answers to the three reflection questions.
+2. **Talk it through (15 min).** Share them with one colleague, or post them in Google
+   Classroom and reply to someone else's.
+3. **Connect (15 min).** Read the CC Fest and community sections of the Session 5 page, watch
+   those parts of the recording if you can, and answer one question from each.
+4. **Next step (5 min).** If it helps, finish the three sentences.
+5. **Tell us (10 min).** Fill in the feedback and CC Fest interest form, especially what is
+   getting in the way and what would help.
 
 ## Grouping
 
-Most participants do not teach AP CS A. Mix groups where you can, so that AP and non-AP teachers test each other's lessons. Keep the AP link optional, and ask each presenter to say who the lesson is for before the group tries it.
+Most participants do not teach AP CS A. Mix the Part 1 small groups where you can, so AP and non-AP teachers hear each other's classrooms. Keep the AP link optional.
 
 ## Optional: polish a lesson package
 
