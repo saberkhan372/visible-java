@@ -21,11 +21,17 @@ actually use. A few promising collaborations or plans are a welcome extra.
 | 1. Welcome and reflect | 7:00 | 35 | Saber and Joshua Hans | Welcome and a few glimpses of participant work (10), quiet reflection (7), small groups (10), whole-group takeaways (8). |
 | 2. CC Fest | 7:35 | 20 | Saber | A concrete invitation (5), then discussion of the support people need (15). |
 | 3. Community for code | 7:55 | 20 | Joshua Hans | One real example (5), then discussion (15). |
-| 4. Respond to the room | 8:15 | 25 | Everyone | Draft a small step, find a partner, or keep a useful discussion going (20). Capture next steps and unanswered needs (5). |
-| 5. Guest and close | 8:40 | 20 | Charlie Meyer, then Saber | Charlie Meyer from Pickcode (10), feedback form (3), what we heard (7). |
+| 4. Respond to the room | 8:15 | 15 | Everyone | Draft a small step, find a partner, or keep a useful discussion going (10). What we heard, follow-up, and the feedback form (5). |
+| 5. Guest | 8:30 | 30 | Charlie Meyer | Charlie Meyer from Pickcode, with time for questions. A one-minute thank-you at the end. |
+
+Give appreciation and discovery as much attention as barriers: what surprised people, what they're proud of, what a colleague helped them understand. That makes the last meeting feel like a shared accomplishment and still gives you direction.
 
 Reflection comes before CC Fest on purpose. If the pitch comes first, people tend to propose
 festival activities instead of saying what they actually need.
+
+## Shared notes doc
+
+Keep one shared doc with three columns: **Worth carrying forward / What would help / Possible next step.** Joshua captures during Part 1 and Saber's Part 2; Saber captures during Joshua's Part 3 and Part 4. It feeds the closing synthesis at 8:25 and the follow-up afterward. Keep its link out of the public site.
 
 ## Part 1: start with their experience
 
@@ -37,10 +43,15 @@ festival activities instead of saying what they actually need.
      What made it useful, or difficult?
   2. What have you tried with students, or what can you realistically imagine trying?
   3. What is still getting in the way?
+  4. What surprised you, what are you proud of, or what did a colleague help you understand?
 - **Small groups, 7:17-7:27.** Breakout rooms of three or four. Each person shares one answer;
-  the others ask one follow-up. People without a finished project have plenty to contribute.
-- **Whole group, 7:27-7:35.** Each room offers one thing worth carrying forward and one thing
-  in the way. Joshua captures the barriers in a shared doc; Part 2 starts from them.
+  the others ask one follow-up. Each group chooses someone to share one thing worth carrying
+  forward and one thing getting in the way. People without a finished project have plenty to
+  contribute.
+- **Whole group, 7:27-7:35.** Start with appreciation: what surprised people, or what a
+  colleague helped them understand. Then each room's reporter shares one thing worth carrying
+  forward and one thing in the way. Joshua captures in the shared notes doc; Part 2 starts
+  from the "What would help" column.
 
 ## What to listen for
 
@@ -76,9 +87,10 @@ scale, even if attending an event isn't realistic. Then:
 - Where could your students find an audience for their work?
 - Who could you start with, inside your school or in this group?
 
-## Part 4: respond to the room
+## Part 4: respond to the room (8:15-8:30)
 
-Read the room. If people are ready, offer three sentences to finish, alone or in pairs:
+**8:15-8:25.** Read the room. If people are ready, offer three sentences to finish, alone or in
+pairs:
 
 > I'd like to try ___.
 > My first small step is ___.
@@ -86,28 +98,28 @@ Read the room. If people are ready, offer three sentences to finish, alone or in
 
 People can also find a partner, ask for help choosing a direction, or continue a useful
 discussion. Nobody has to produce a plan; a fuller plan or CC Fest proposal can come later if
-there's interest. At 8:35, everyone puts one line in the chat: a next step, or a need nobody
-has answered yet.
+there's interest.
 
-## Part 5: close the loop
-
-After Charlie, paste the feedback and CC Fest interest form in the chat. Its email question
-is the opt-in for staying in touch:
-https://docs.google.com/forms/d/e/1FAIpQLSeB1g4vb6cTjZOR6SC8EHOE5WlBnJbURYqEs2tGAZEiWQwLZg/viewform
-
-Then close the loop on what you heard:
+**8:25-8:30: close the loop before Charlie.** From the shared notes doc:
 
 - Reflect back two or three specific themes, in participants' words.
 - Name what you can realistically follow up on.
 - Separate that from ideas you still need to explore.
-- If people want to stay connected, agree on a concrete next contact and point to the form
-  as the opt-in.
+- If people want to stay connected, agree on a concrete next contact. Paste the feedback and
+  CC Fest interest form in the chat; its email question is the opt-in:
+  https://docs.google.com/forms/d/e/1FAIpQLSeB1g4vb6cTjZOR6SC8EHOE5WlBnJbURYqEs2tGAZEiWQwLZg/viewform
+
+## Part 5: Charlie Meyer (8:30-9:00)
+
+Charlie gets the full half hour, with plenty of time for questions. Many participants used
+Pickcode, so getting students into the editor may come up. Leave the last minute to thank
+Joshua, the guests across the five sessions, and everyone who came.
 
 ## On your own
 
 If you can't attend, about 60 minutes:
 
-1. **Reflect (15 min).** Write answers to the three reflection questions.
+1. **Reflect (15 min).** Write answers to the four reflection questions.
 2. **Talk it through (15 min).** Share them with one colleague, or post them in Google
    Classroom and reply to someone else's.
 3. **Connect (15 min).** Read the CC Fest and community sections of the Session 5 page, watch
