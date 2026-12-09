@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching moves — Visible Java</title>
+<meta name="description" content="Six teaching moves from the Visible Java workshop, each with a concrete example, a prompt to use with students, and the projects where it applies. Plus a simple way to share what happened in your classroom.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@500;600;700&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261209a"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
+</head>
+<body class="studio-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="index.html">Visible Java<span class="logo-sub">A CC Fest learning studio</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="projects.html">Projects</a>
+      <a href="teaching.html" aria-current="page">Teaching ideas</a>
+      <a href="workshop.html">Workshop</a>
+      <a href="course.html">AP course</a>
+    </nav>
+    <a href="teaching.html#contribute" class="nav-join">Share what happened <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Teaching ideas navigation">
+  <div class="wrap">
+      <a href="teaching.html" aria-current="page">Teaching moves</a>
+      <a href="library.html">Tools by question</a>
+      <a href="setup.html">Java setup</a>
+      <a href="teaching.html#contribute">Share what happened</a>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+<section class="studio-section"><div class="wrap stack">
+  <span class="eyebrow">Teaching ideas / From the workshop</span>
+  <h1 class="directory-title">Six teaching moves.<br><em>Borrow one tomorrow.</em></h1>
+  <p class="lede">These came from teachers making things together and noticing what went wrong. Each one has an example from the workshop, a prompt you can use with students, and the projects where it fits.</p>
+  <div class="evidence-key" aria-label="How to read the labels">
+    <span><span class="evidence demonstrated">Demonstrated</span> happened in a live workshop session</span>
+    <span><span class="evidence reported">Reported</span> a teacher described it from their own classroom</span>
+  </div>
+</div></section>
+
+<section class="studio-section"><div class="wrap stack-lg">
+  <ol class="move-list">
+    <li id="predict">
+      <span class="eyebrow">01</span>
+      <h3>Predict before running</h3>
+      <p><strong>In the workshop:</strong> before running the traffic light starter, teachers read the code and said what each click would do before running it. Only the red light answered, and the surprise opened the lesson. <span class="evidence demonstrated">Demonstrated</span></p>
+      <p><strong>In classrooms:</strong> one teacher hands out the Parsons pumpkin lines on slips of paper, and students predict the order before touching the code. <span class="evidence reported">Reported</span></p>
+      <p class="prompt">“Before you run it, write down what you’ll see. Then run it. Were you right? What surprised you?”</p>
+      <p><strong>Use it with:</strong> <a href="traffic-lights.html#think-first">Traffic lights</a>, <a href="projects.html#confetti">Confetti</a> (which piece disappears after <code>remove(2)</code>?), <a href="traps.html">Predict output</a></p>
+    </li>
+    <li id="plan">
+      <span class="eyebrow">02</span>
+      <h3>Plan with a drawing or diagram</h3>
+      <p><strong>In the workshop:</strong> the temperature assignment starts on paper: sketch the <code>DayRecord</code> class, then decide which value sets the row, which sets the column, and which sets the color.</p>
+      <p><strong>In classrooms:</strong> Joshua’s students pick one anchor point on paper and place every other shape relative to it, such as <code>x + 60</code>. Another teacher keeps the laptop cart locked until students show a plan. <span class="evidence reported">Reported</span></p>
+      <p class="prompt">“Mark your reference point. Where is every other shape, measured from it?”</p>
+      <p><strong>Use it with:</strong> <a href="projects.html#pumpkins">Pumpkin and stamp scenes</a>, <a href="projects.html#temperatures">Temperature pictures</a></p>
+    </li>
+    <li id="visible-error">
+      <span class="eyebrow">03</span>
+      <h3>Make an error visible</h3>
+      <p><strong>In the workshop:</strong> a shared snowman stamped down and to the right of the mouse, because its circles were drawn around (200, 100) and not (0, 0). Someone spotted it from the picture alone. A pumpkin meant for the center landed in the corner because <code>1/2</code> is 0. <span class="evidence demonstrated">Demonstrated</span></p>
+      <p>When an error is this easy to see, celebrate it and put it in front of the class.</p>
+      <p class="prompt">“What do you see on the canvas? What does that tell you about the code?”</p>
+      <p><strong>Use it with:</strong> <a href="projects.html#pumpkins">Pumpkin and stamp scenes</a>, <a href="traffic-lights.html#noticed">Traffic lights</a> (the car that jumped back to the start)</p>
+    </li>
+    <li id="one-object">
+      <span class="eyebrow">04</span>
+      <h3>Follow one object before making many</h3>
+      <p><strong>In the workshop:</strong> it is tempting to jump to a thousand pieces of confetti because it is pretty. Joshua Hans has students follow one or two in the console first, so they see that piece A’s data is different from piece B’s. <span class="evidence demonstrated">Demonstrated</span></p>
+      <p><strong>In classrooms:</strong> the temperature project runs in checkpoints: January, then January and February, then the full year. <span class="evidence reported">Reported</span></p>
+      <p class="prompt">“Pick one piece. Where is it now, and where will it be next frame? How is it different from the piece beside it?”</p>
+      <p><strong>Use it with:</strong> <a href="projects.html#confetti">Confetti</a>, <a href="projects.html#temperatures">Temperature pictures</a></p>
+    </li>
+    <li id="need">
+      <span class="eyebrow">05</span>
+      <h3>Let a project create the need for an abstraction</h3>
+      <p><strong>In the workshop:</strong> three pieces of confetti with copied variables, then parallel arrays, made everyone want a better way before a class was shown. A traffic light full of named constants and booleans made the case for objects without anyone meaning to. <span class="evidence demonstrated">Demonstrated</span></p>
+      <p><strong>In classrooms:</strong> students who write <code>if</code> statements for frame 180, 360, and 540 feel the problem that <code>%</code> solves. <span class="evidence reported">Reported</span></p>
+      <p class="prompt">“What if you want to delete just the third piece?” or “What if only this light should blink?”</p>
+      <p><strong>Use it with:</strong> <a href="projects.html#confetti">Confetti</a>, <a href="traffic-lights.html#change-it">Traffic lights</a> (the timer)</p>
+    </li>
+    <li id="share">
+      <span class="eyebrow">06</span>
+      <h3>Share work to generate the next question</h3>
+      <p><strong>In the workshop:</strong> Sessions 2 to 4 opened with the group’s own work. A shared mushroom stamp led Joshua Hans to ask how to make mushrooms grow only on the grass, which brought in conditionals before the unit started. Shared confetti raised the next design questions: should a piece draw itself, and do you need the list at all? <span class="evidence demonstrated">Demonstrated</span></p>
+      <p><strong>In classrooms:</strong> students plug into monitors so everyone can see each other’s work, and posters of first, middle, and last frames go up on the wall. <span class="evidence reported">Reported</span></p>
+      <p class="prompt">“What do you see on their canvas? What would you ask them to try next?”</p>
+      <p><strong>Use it with:</strong> every project. Start the next lesson with two or three students’ screens.</p>
+    </li>
+  </ol>
+</div></section>
+
+<section id="tools" class="studio-section"><div class="wrap stack">
+  <div class="section-intro"><span class="eyebrow">Tools</span><div><h2>Have a specific question?</h2><p>Compare, translate, port, predict, the loop lab, visible labs, step demos, and Java setup are grouped by the question you’re asking. <a href="library.html">Tools by question ↗</a></p></div></div>
+</div></section>
+
+<section id="contribute" class="studio-section"><div class="wrap stack-lg">
+  <div class="section-intro"><span class="eyebrow">Share what happened</span><div><h2>Tried this<br>with your students?</h2><p class="lede">Share one change you made, one question they asked, or one thing that helped.</p></div></div>
+  <p>Unfinished work and things that didn’t work are welcome; they are often the most useful part. A contribution could be:</p>
+  <ul class="plain">
+    <li>a troubleshooting note for an editor, a device, or a school network</li>
+    <li>a variation of a starter, with what you wanted, what you changed, and what you learned</li>
+    <li>a translation of a handout or directions</li>
+    <li>a small tutorial, or a short video of something a student made</li>
+    <li>an adaptation of an activity for a different age group or course</li>
+  </ul>
+  <p><a class="camp-button primary" href="mailto:mrkhanatndv@gmail.com?subject=Visible%20Java%3A%20what%20happened%20in%20my%20class">Email what happened ↗</a></p>
+  <p>We’ll ask before publishing anything, and you choose whether and how you’re named. Our Session 4 guest, Chris Coleman, counts as a contributor anyone who uses a tool, writes a tutorial, answers a question, or teaches it. That includes you.</p>
+</div></section>
+</main>
+<footer><div class="wrap studio-footer">
+  <div><strong>Visible Java</strong><p>A learning studio from <a href="https://ccfest.rocks">CC Fest</a>. Creative code, shared freely.</p></div>
+  <div><a href="projects.html">Projects</a><a href="workshop.html">Workshop</a><a href="about.html">About</a><button class="reveal-btn" type="button" id="theme">Switch theme</button></div>
+  <p class="footer-note">Drawn from the workshop recaps. Participants are not named.</p>
+</div></footer>
+<script src="assets/content.js"></script>
+<script src="assets/role.js?v=20260729c"></script>
+</body>
+</html>
