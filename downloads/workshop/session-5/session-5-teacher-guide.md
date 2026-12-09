@@ -18,7 +18,7 @@ actually use. A few promising collaborations or plans are a welcome extra.
 
 | Part | Time (PT) | Min | Lead | What happens |
 | --- | --- | --- | --- | --- |
-| 1. Welcome and reflect | 7:00 | 35 | Saber and Joshua Hans | Welcome and a few glimpses of participant work (10), quiet reflection (7), small groups (10), whole-group takeaways (8). |
+| 1. Welcome and reflect | 7:00 | 35 | Saber and Joshua Hans | Welcome and a few glimpses of participant work (9), what we saw across four sessions (2), quiet reflection (6), small groups (10), whole-group takeaways (8). |
 | 2. CC Fest | 7:35 | 20 | Saber | A concrete invitation (5), then discussion of the support people need (15). |
 | 3. Community for code | 7:55 | 20 | Joshua Hans | One real example (5), then discussion (15). |
 | 4. Respond to the room | 8:15 | 15 | Everyone | Draft a small step, find a partner, or keep a useful discussion going (10). What we heard, follow-up, and the feedback form (5). |
@@ -35,21 +35,36 @@ Keep one shared doc with three columns: **Worth carrying forward / What would he
 
 ## Part 1: start with their experience
 
-- **Glimpses, 7:02-7:10.** Three to five people, one or two minutes each, from the sign-ups
+- **Glimpses, 7:02-7:09.** Three to five people, one or two minutes each, from the sign-ups
   and Classroom posts. Show the work and ask what stayed with them. No critique, no formal
   presentations. A temperature sketch is evidence for the conversation, not a performance.
-- **Quiet reflection, 7:10-7:17.** Paste the prompts in the chat:
-  1. Choose one moment, project, or teaching move from the workshop that stayed with you.
-     What made it useful, or difficult?
-  2. What have you tried with students, or what can you realistically imagine trying?
-  3. What is still getting in the way?
-  4. What surprised you, what are you proud of, or what did a colleague help you understand?
+- **What we saw across four sessions, 7:09-7:11.** Two minutes; name these, don't teach
+  them. The big idea from the recaps: making something personally meaningful gives people a
+  reason to understand the code, and sharing it gives everyone else something to learn from.
+  1. The picture makes thinking, and mistakes, visible (the pumpkin in the corner, the
+     snowman drawn around the wrong point, the wrong piece of confetti vanishing).
+  2. A project creates the need for the next idea (mushrooms only on the grass, many traffic
+     lights, removing one piece, your own temperatures).
+  3. Participants' work became the curriculum (stamp scenes fed Session 2, traffic lights
+     fed Session 3, confetti fed Session 4).
+  4. Creative freedom works alongside deliberate thinking (paper plans, predicting, tracing
+     one object, printing values, and what thinking a learner still owns with AI).
+  5. Many places to start, and somewhere further to go (Art Simon's open-ended assignments,
+     Joshua Davis on fluency and freedom, data students care about).
+  6. From using tools to belonging (Chris Coleman: teaching, documenting, and sharing are
+     contributions too).
+  Say plainly that not everyone did every activity, and several planned exercises (the
+  plain-Java transfers among them) never ran live. Reflect on what people actually experienced.
+- **Quiet reflection, 7:11-7:17.** Paste the prompts in the chat:
+  1. What did you understand because you could see it happen?
+  2. What did someone else's work help you notice or want to try?
+  3. What would help you create that kind of experience for your students?
 - **Small groups, 7:17-7:27.** Breakout rooms of three or four. Each person shares one answer;
   the others ask one follow-up. Each group chooses someone to share one thing worth carrying
   forward and one thing getting in the way. People without a finished project have plenty to
   contribute.
-- **Whole group, 7:27-7:35.** Start with appreciation: what surprised people, or what a
-  colleague helped them understand. Then each room's reporter shares one thing worth carrying
+- **Whole group, 7:27-7:35.** Start with appreciation: what someone else's work helped people
+  notice or want to try. Then each room's reporter shares one thing worth carrying
   forward and one thing in the way. Joshua captures in the shared notes doc; Part 2 starts
   from the "What would help" column.
 
@@ -67,7 +82,9 @@ look like with your students?" "What would make that easier?"
 
 ## Part 2: CC Fest
 
-About five minutes, concrete: what attending looks like, what a modest student contribution
+Open with the bridge from Part 1: "Across these sessions, your work and questions kept giving
+us somewhere new to go. What would help us keep that exchange going, and give our students an
+audience and community too?" Then about five minutes, concrete: what attending looks like, what a modest student contribution
 could be (one sketch in a gallery, a two-minute demo), and how someone takes the next step
 (dates at ccfest.rocks, and the form at the end). Don't guess dates. Then:
 
@@ -119,7 +136,7 @@ Joshua, the guests across the five sessions, and everyone who came.
 
 If you can't attend, about 60 minutes:
 
-1. **Reflect (15 min).** Write answers to the four reflection questions.
+1. **Reflect (15 min).** Read the six through-lines, then write answers to the three reflection questions.
 2. **Talk it through (15 min).** Share them with one colleague, or post them in Google
    Classroom and reply to someone else's.
 3. **Connect (15 min).** Read the CC Fest and community sections of the Session 5 page, watch
