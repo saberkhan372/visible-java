@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 5 slides — Visible Java</title>
+<meta name="description" content="Slides for Visible Java Session 5, Showcase and what comes next, with a presenter view and speaker notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Fredoka:wght@500;600&family=Source+Code+Pro:wght@400;600&display=swap">
+<link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#16211f;--paper:#fff6e5;--stage:#141a19;--cream:#f6f1e4;--soft:#b8c2be;--sun:#ffc93c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden}
+#scaler{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+.slide[hidden]{display:none!important}
+.slide h1,.slide h2,.slide h3,.slide p,.slide ul,.slide ol{margin:0}
+.slide table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink)}
+.slide th,.slide td{padding:14px 24px;text-align:left;border:1.5px solid #ecdfc4}
+.slide th{background:#fbeed3;font-family:Fredoka,Verdana,sans-serif;font-weight:600}
+#bar{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--paper);border-top:2px solid var(--ink);font-size:16px;flex-wrap:wrap}
+#bar a{color:#0a5a7e;font-weight:700}
+#bar button{font:600 15px Fredoka,Verdana,sans-serif;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #0a5a7e;outline-offset:2px}
+#count{min-width:64px}
+.spacer{flex:1}
+body.fs #bar{display:none}
+body.presenter{overflow:auto}
+body.presenter #stage{display:none}
+#pv{display:none}
+body.presenter #pv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding:24px;flex:1;min-height:0}
+.pv-frame{position:relative;background:#fff;aspect-ratio:16/9;overflow:hidden;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+.pv-frame .inner{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#pv h2{margin:0 0 8px;font:600 18px Fredoka,Verdana,sans-serif;color:#4a5552}
+#notes{font-size:24px;line-height:1.45;white-space:pre-wrap;margin:0 0 20px}
+#timer{font:600 40px "Source Code Pro",monospace;color:#7f5600}
+
+.slide[style*="#fff6e5"]{background-image:radial-gradient(#ead9b6 2.5px,transparent 2.5px)!important;background-size:32px 32px!important}
+.corner-logo{position:absolute;right:48px;bottom:40px;width:64px;height:64px}
+.hero-logo{position:absolute;right:128px;top:200px;width:360px;height:360px;transform:rotate(3deg)}
+@media (max-width:760px){body.presenter #pv{grid-template-columns:1fr}}
+.parts{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;flex:1}
+</style>
+</head>
+<body>
+<div id="stage"><div id="scaler">
+<section id="cover" class="slide" data-title="Showcase and what comes next" data-notes="Welcome people as they arrive. Remind everyone that the session is recorded before you start. Put the Zoom chat to work early: ask people to drop their name, what they teach, and one word for how the last five weeks went." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:12px 32px;box-shadow:4px 4px 0 #16211f;align-self:start;transform:rotate(-3deg)">Session 5</p>
+<h1 style="font-family:Fredoka, Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.05;max-width:1180px">Showcase and what comes next</h1>
+<p style="font-size:44px;line-height:1.3;color:#4a5552">Sunday, December 13 · 7–9 a.m. PT / 10 a.m.–noon ET</p>
+<p style="font-size:32px;color:#4a5552">Visible Java · A CC Fest learning studio</p>
+
+<img class="hero-logo" src="assets/visible-java-icon.svg" alt="Visible Java logo">
+</section>
+<section id="today" class="slide" data-title="Our two hours" data-notes="Five parts, the same pattern as Sessions 1 to 4. Part 1 is 30 minutes, Parts 2 and 3 are 20 each, Part 4 is 30, and Part 5 is 20. Part 4 is the one that flexes: if the shares run long, shorten the drafting and make the plan take-home. Keep Part 5 fixed so Charlie Meyer is not squeezed." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Our two hours</h2><div class="parts"><div style="background:#d6f3e8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:32px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">7:00 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:48px;font-weight:600">Your work</h3><p style="font-size:36px;line-height:1.35">Session 4 projects and the showcase.</p></div><div style="background:#ffefbf;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:32px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">7:30 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:48px;font-weight:600">Connection</h3><p style="font-size:36px;line-height:1.35">CC Fest, with Saber.</p></div><div style="background:#ece2f8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:32px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">7:50 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:48px;font-weight:600">Community</h3><p style="font-size:36px;line-height:1.35">Code in and out of class, with Joshua.</p></div><div style="background:#d9eef9;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:32px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">8:10 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:48px;font-weight:600">Your turn</h3><p style="font-size:36px;line-height:1.35">Reflect, then present or discuss a plan.</p></div><div style="background:#ffffff;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:32px;display:flex;flex-direction:column;gap:20px"><p style="font-family:Fredoka, Verdana, sans-serif;font-size:36px;font-weight:600">8:40 PT</p><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:48px;font-weight:600">Charlie Meyer</h3><p style="font-size:36px;line-height:1.35">Pickcode, then close.</p></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="welcome" class="slide" data-title="Welcome back" data-notes="Five minutes, inside Part 1. Only new people introduce themselves. Say plainly that today has no new Java: it is about what people made, what they are taking away, and what we could do together next. Every session page, recap, and download stays up after today." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Welcome back</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1"><div style="background:#ffffff;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">New today?</h3><p style="font-size:36px;line-height:1.4">Tell us your name and what you teach.</p><p style="font-size:36px;line-height:1.4"><b>All four sessions, recaps, and files are on the site.</b></p></div><div style="background:#d6f3e8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">Today</h3><p style="font-size:36px;line-height:1.4">No new Java.</p><p style="font-size:36px;line-height:1.4">Your work, what you are taking away, and what we could do together next.</p></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="share" class="slide" data-title="Share your Session 4 work" data-notes="About 25 minutes. Signed-up shares go first, up to five minutes each; everyone else gets about two. Joshua Hans co-runs this part, since the temperature project was his Part 3. Take any work posted in Google Classroom or emailed by people who cannot join live, show it, and read their three answers. More than twelve people: split into two breakout rooms, one per facilitator. Partial work counts. Thank each sharer by naming one specific thing they did." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Part 1 · Your work</p><h1 style="font-family:Fredoka, Verdana, sans-serif;font-size:100px;font-weight:600;line-height:1.08">Share your Session 4 work</h1><p style="font-size:44px;line-height:1.35">Your temperature project, or anything you made or adapted.</p><ol style="font-size:42px;line-height:1.4;padding-left:56px;display:flex;flex-direction:column;gap:20px"><li><b>Who is this for?</b></li><li><b>What will learners predict?</b></li><li><b>What would you change next?</b></li></ol>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="order" class="slide" data-title="Order of shares" data-notes="Fill in names before Sunday from the Google Classroom posts and emails that came in by December 9. Put people sharing live first, then work we are showing for people who cannot join. Leave the last row open for anyone who wants to share on the spot." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Order of shares</h2><table style="font-size:34px"><tr><th>#</th><th>Who</th><th>What</th><th>Live or shown</th></tr><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td></tr><tr><td>+</td><td colspan="3">Anyone else, two minutes each</td></tr></table>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="connect" class="slide" data-title="Possibilities for connection" data-notes="Saber, about 5 minutes of pitch and 15 of discussion. Before Sunday, add the upcoming CC Fest dates and the sign-up link to the next slide. Keep the pitch short and personal: why CC Fest exists, what a day looks like for teachers and students, and that presenting can be small, such as one sketch or a five-minute lightning talk." style="background:#ffefbf;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Part 2 · Saber Khan</p><h1 style="font-family:Fredoka, Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.08">Possibilities for connection</h1><p style="font-size:44px;line-height:1.35">What CC Fest is, how you and your students can be part of it, and what it could do for this work.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="ccfest" class="slide" data-title="CC Fest" data-notes="Fill in the next dates and the sign-up link before Sunday; do not guess them. Point out that students can present too, not only teachers, and that the Visible Java site will stay up as a CC Fest learning studio." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">CC Fest</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;flex:1"><div style="background:#d6f3e8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">Attend</h3><p style="font-size:36px;line-height:1.4">A free creative coding festival for teachers and students.</p><p style="font-size:36px;line-height:1.4">Next: <b>[date and link]</b></p></div><div style="background:#ffefbf;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">Bring students</h3><p style="font-size:36px;line-height:1.4">Students code, make, and meet other young coders.</p></div><div style="background:#d9eef9;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">Present</h3><p style="font-size:36px;line-height:1.4">A sketch, a lesson, a lightning talk, or a gallery piece.</p><p style="font-size:36px;line-height:1.4">From you, or from your students.</p></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="ccfest-talk" class="slide" data-title="What could CC Fest do?" data-notes="About 15 minutes. Ask one question at a time and take answers out loud and in the chat. Have someone (or Joshua) capture ideas in a shared doc as they come. Question 4 is the one to push on: what is missing for AP CS A teachers in particular. If the room is quiet, start with a concrete menu: a monthly drop-in, a shared lesson bank, a teacher camp, office hours, or a place to post student work." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Part 2 · Discussion</p><ol style="font-size:42px;line-height:1.4;padding-left:56px;display:flex;flex-direction:column;gap:20px"><li>Would you bring students to a CC Fest? What would make that easy, or hard?</li><li>What could you or your students present?</li><li>What would help you keep going after today?</li><li>What is missing for AP CS A teachers in particular?</li></ol>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="community" class="slide" data-title="Community for code" data-notes="Hand off to Joshua Hans by 7:50. His slides or talking points go here: about 5 minutes on building community for code in and out of the classroom, then 15 minutes of discussion. If Joshua prefers not to present, use the next slide as a discussion only, or give the time back to the CC Fest discussion." style="background:#ece2f8;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffffff;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Part 3 · Joshua Hans</p><h1 style="font-family:Fredoka, Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.08">Community for code</h1><p style="font-size:44px;line-height:1.35">Building community around code in and out of the classroom.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="community-talk" class="slide" data-title="Where does code live?" data-notes="About 15 minutes. Joshua leads. Question 4 sets up Part 4: if people want to stay connected, a community plan is one of the three plan types." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ece2f8;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Part 3 · Discussion</p><ol style="font-size:42px;line-height:1.4;padding-left:56px;display:flex;flex-direction:column;gap:20px"><li>Where does code show up outside your classroom? A club, a showcase night, a hallway display, an online gallery?</li><li>Who nearby could be a partner? An art teacher, a librarian, a college, a maker space?</li><li>What is one low-effort way for students to see each other&rsquo;s work this year?</li><li>How do we keep this group connected after today?</li></ol>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="reflect" class="slide" data-title="Reflect" data-notes="Part 4 starts at 8:10. Five quiet minutes to write; cameras optional. Then each person answers question 1 aloud in about a minute, or in the chat. Questions 2 and 3 can go in the chat. A strong answer names something specific: a sketch, a trace, or a routine, not just Processing." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Part 4 · Your turn</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Reflect</h2><ol style="font-size:42px;line-height:1.4;padding-left:56px;display:flex;flex-direction:column;gap:20px"><li>What is one idea from Sessions 1–4 you will actually use with students? Name the sketch, trace, or routine.</li><li>Where did you get stuck, or where do you expect your students to get stuck?</li><li>What changed in how you think about teaching Java with Processing?</li></ol>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="plan" class="slide" data-title="Your proposal or plan" data-notes="About 10 minutes to draft, alone or in pairs. The template is also on the Session 5 page, under Your turn. A half-finished draft is fine. Float between people, or hold breakout rooms if the group is big. Ask each person one question: what is your first step, and when? If energy is low or time is short, skip drafting and go straight to discussion, and make the plan take-home." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Part 4 · Your turn</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Your proposal or plan</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1"><div style="background:#d6f3e8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Pick one</h3><p style="font-size:36px;line-height:1.4"><b>CC Fest proposal:</b> you or your students present.</p><p style="font-size:36px;line-height:1.4"><b>Classroom plan:</b> one Processing lesson this year.</p><p style="font-size:36px;line-height:1.4"><b>Community plan:</b> a club, showcase, gallery, or partnership.</p></div><div style="background:#ffefbf;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:44px;font-weight:600">Then answer</h3><p style="font-size:36px;line-height:1.4">What, and who it&rsquo;s for.</p><p style="font-size:36px;line-height:1.4">What learners will make or predict.</p><p style="font-size:36px;line-height:1.4"><b>Your first step, with a date.</b></p><p style="font-size:36px;line-height:1.4">What you need, and who you&rsquo;ll work with.</p></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="present" class="slide" data-title="Present or discuss" data-notes="About 15 minutes. Two or three people present their plan in about two minutes each, and the group responds: warm first (what will work), then one question. If no one wants to present, run it as a discussion of what people need to make their plans happen, and connect answers back to the CC Fest ideas from Part 2. Ask everyone to post their draft in Google Classroom, or email Saber if they are not in the Classroom." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Part 4 · Your turn</p><h1 style="font-family:Fredoka, Verdana, sans-serif;font-size:110px;font-weight:600;line-height:1.08">Present or discuss</h1><p style="font-size:44px;line-height:1.35">Two minutes on your plan. We respond with what will work, then one question.</p><p style="font-size:40px;line-height:1.35"><b>Post your draft in Google Classroom</b>, even unfinished.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="guest" class="slide" data-title="Meet Charlie Meyer" data-notes="About 15 minutes, starting by 8:40. Offer the chat as well as open mic. Many participants used Pickcode for the sessions, so invite questions about using it with students. Before Sunday, ask Charlie for one line of background to read as the introduction, and replace the description on the slide if he prefers different wording." style="background:#d9eef9;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-size:44px;line-height:1.35">Our guest today</p><h1 style="font-family:Fredoka, Verdana, sans-serif;font-size:120px;font-weight:600;line-height:1.08">Meet Charlie Meyer</h1><p style="font-size:40px;line-height:1.35">From <b>Pickcode</b>, the browser editor many of us used to run Processing and Java in these sessions.</p><p style="font-size:40px;line-height:1.35">Bring your questions, out loud or in the chat.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="feedback" class="slide" data-title="Tell us how it went" data-notes="About 3 minutes, right after Charlie and before headlines, so people fill it in while they are still here. Paste the form link in the Zoom chat and on this slide before Sunday. The form has two parts: feedback on the workshop, and interest in doing more with CC Fest. Say that every answer is read, and that the CC Fest questions are how we will follow up with people who want to present, bring students, or help." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<p style="font-family:Fredoka, Verdana, sans-serif;font-size:32px;font-weight:600;background:#ffc93c;border:2px solid #16211f;border-radius:999px;padding:8px 24px;align-self:start">Before you go</p><h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Tell us how it went</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1"><div style="background:#d6f3e8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">The workshop</h3><p style="font-size:36px;line-height:1.4">What worked, what to change, and what you will use.</p></div><div style="background:#ffefbf;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">More with CC Fest</h3><p style="font-size:36px;line-height:1.4">Attend, bring students, present, or help plan.</p><p style="font-size:36px;line-height:1.4"><b>Form link: [paste before Sunday]</b></p></div></div><p style="font-size:36px;line-height:1.35">Link in the chat. About three minutes.</p>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+<section id="close" class="slide" data-title="Thank you" data-notes="About 5 minutes. Headlines: everyone finishes the sentence in the chat or aloud. Then thank Joshua Hans, the guests across the five sessions, and everyone who shared. Remind people the site, recaps, and downloads stay up, and that a recap of today will be posted. End on time." style="background:#fff6e5;color:#16211f;font-family:'Atkinson Hyperlegible Next', Verdana, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:Fredoka, Verdana, sans-serif;font-size:80px;font-weight:600">Before you go</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1"><div style="background:#ffefbf;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">Your headline</h3><p style="font-size:36px;line-height:1.4">In the chat:</p><p style="font-size:36px;line-height:1.4"><b>&ldquo;In the next two months I will ___, and I need ___ to make it happen.&rdquo;</b></p></div><div style="background:#d6f3e8;border:2px solid #16211f;border-radius:22px;box-shadow:4px 4px 0 #16211f;padding:48px;display:flex;flex-direction:column;gap:24px"><h3 style="font-family:Fredoka, Verdana, sans-serif;font-size:52px;font-weight:600">What stays</h3><p style="font-size:36px;line-height:1.4">Every session page, recap, and download stays on the site.</p><p style="font-size:36px;line-height:1.4">A recap of today will be posted.</p><p style="font-size:36px;line-height:1.4"><b>Thank you.</b></p></div></div>
+
+<img class="corner-logo" src="assets/visible-java-icon.svg" alt="">
+</section>
+</div></div>
+<div id="pv">
+  <div><h2>Now</h2><div class="pv-frame" id="now"></div><h2 style="margin-top:16px">Speaker notes</h2><p id="notes"></p></div>
+  <div><h2>Elapsed</h2><p id="timer">0:00</p><button id="reset" type="button">Reset timer</button><h2 style="margin-top:20px">Next</h2><div class="pv-frame" id="next"></div></div>
+</div>
+<div id="bar">
+  <button id="prev" type="button">Back</button><span id="count" aria-live="polite"></span><button id="fwd" type="button">Next</button>
+  <button id="openpv" type="button">Open presenter view</button><button id="full" type="button">Full screen</button>
+  <span class="spacer"></span><a href="session-5.html#showcase">Session 5 page</a><a href="index.html#sessions">All sessions</a>
+</div>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var params = new URLSearchParams(location.search);
+  var presenter = params.get('presenter') === '1';
+  var channel = 'BroadcastChannel' in window ? new BroadcastChannel('visible-java-session-5') : null;
+  var index = 0, started = Date.now();
+  var scaler = document.getElementById('scaler'), stage = document.getElementById('stage');
+
+  function fit() {
+    var scale = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080);
+    scaler.style.transform = 'translate(' + (stage.clientWidth - 1920 * scale) / 2 + 'px,' + (stage.clientHeight - 1080 * scale) / 2 + 'px) scale(' + scale + ')';
+  }
+  function copy(id, slide) {
+    var box = document.getElementById(id);
+    box.innerHTML = '';
+    if (!slide) { return; }
+    var inner = document.createElement('div'), clone = slide.cloneNode(true);
+    inner.className = 'inner'; clone.removeAttribute('id'); clone.hidden = false;
+    inner.appendChild(clone); box.appendChild(inner);
+    clone.querySelectorAll('.demo').forEach(function (d) { d.innerHTML = ''; make(d, true); });
+    inner.style.transform = 'scale(' + box.clientWidth / 1920 + ')';
+  }
+  function show(n, fromChannel) {
+    index = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, i) { s.hidden = i !== index; });
+    document.getElementById('count').textContent = (index + 1) + ' / ' + slides.length;
+    document.title = slides[index].dataset.title + ' — Visible Java';
+    if (presenter) {
+      document.getElementById('notes').textContent = slides[index].dataset.notes;
+      copy('now', slides[index]); copy('next', slides[index + 1]);
+    } else {
+      history.replaceState(null, '', '#' + (index + 1));
+    }
+    if (channel && !fromChannel) { channel.postMessage({ index: index }); }
+  }
+  if (channel) { channel.onmessage = function (e) {
+    if (typeof e.data.index === 'number') { show(e.data.index, true); }
+  }; }
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) > -1) { e.preventDefault(); show(index + 1); }
+    if (['ArrowLeft', 'PageUp'].indexOf(e.key) > -1) { e.preventDefault(); show(index - 1); }
+    if (e.key === 'Home') { show(0); }
+    if (e.key === 'End') { show(slides.length - 1); }
+    if (e.key === 'f') { toggleFull(); }
+    if (e.key === 'p') { openPresenter(); }
+  });
+  function toggleFull() {
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+  }
+  function openPresenter() { window.open('slides-5.html?presenter=1#' + (index + 1), 'visible-java-presenter', 'width=1100,height=760'); }
+  document.addEventListener('fullscreenchange', function () { document.body.classList.toggle('fs', !!document.fullscreenElement); fit(); });
+  document.getElementById('prev').onclick = function () { show(index - 1); };
+  document.getElementById('fwd').onclick = function () { show(index + 1); };
+  document.getElementById('full').onclick = toggleFull;
+  document.getElementById('openpv').onclick = openPresenter;
+  document.getElementById('reset').onclick = function () { started = Date.now(); };
+  stage.addEventListener('click', function (e) { if (!presenter && !e.target.closest('.demo')) { show(index + 1); } });
+  window.addEventListener('resize', function () { fit(); if (presenter) { show(index, true); } });
+  if (presenter) {
+    document.body.classList.add('presenter');
+    document.getElementById('openpv').hidden = true; document.getElementById('full').hidden = true;
+    setInterval(function () {
+      var t = Math.floor((Date.now() - started) / 1000);
+      document.getElementById('timer').textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    }, 1000);
+  }
+
+  function make() {}
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
+})();
+</script>
+</body>
+</html>
