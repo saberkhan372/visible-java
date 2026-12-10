@@ -6,7 +6,7 @@
 <title>Traffic lights: a project — Visible Java</title>
 <meta name="description" content="A traffic light that only knows how to turn red. A creative coding project for conditions, state, and timing, with a browser demo, Processing starter, student directions, teacher notes, and what happened when teachers tried it.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@500;600;700&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261209a"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=20261210a"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -47,7 +47,7 @@
 
 <section id="see-it" class="ws-block"><div class="wrap stack-lg">
   <div class="stack"><span class="eyebrow">1 &middot; See it</span><h2>Click a light</h2>
-  <p>This is a browser redrawing of the sketch with the same numbers, not the Java itself. <strong>Starter</strong> behaves like the code students receive. <strong>Finished</strong> and <strong>On a timer</strong> show where they can take it. Each click prints the distance to every light, as one breakout room did.</p></div>
+  <p><strong>A preview for you, the teacher.</strong> With students, start at <a href="#think-first">Think first</a>, so they predict before they see anything run. This is a browser redrawing of the sketch with the same numbers, not the Java itself. <strong>Starter</strong> behaves like the code students receive. <strong>Finished</strong> and <strong>On a timer</strong> show where they can take it. Each click prints the distance to every light, as one breakout room did.</p></div>
   <div class="tl-demo" data-traffic-demo>
     <canvas width="600" height="400" role="img" aria-label="A traffic light beside a road with a blue car. Click a light, or use the buttons below."></canvas>
     <div class="tl-controls" data-traffic-controls hidden role="group" aria-label="Version">
@@ -62,18 +62,28 @@
 
 <section id="try-it" class="ws-block"><div class="wrap stack-lg">
   <div class="stack"><span class="eyebrow">2 &middot; Try it</span><h2>Get the starter running</h2>
-  <p>About 5 minutes. Try it yourself before you plan the lesson.</p></div>
+  <p>About 10 minutes, for you as the teacher. With students, ask the <a href="#think-first">Think first</a> questions before anyone runs it.</p></div>
   <div class="tbl-scroll"><table>
-    <thead><tr><th>Route</th><th>What you need</th><th>Files</th></tr></thead>
+    <thead><tr><th>Route</th><th>What you need</th><th>Steps</th></tr></thead>
     <tbody>
-      <tr><td><strong>Processing editor</strong> (tested)</td><td>Free install on Windows, Mac, or Linux. No account. <a href="processing.html">Install Processing</a></td><td><a href="downloads/workshop/session-2-files.zip">session-2-files.zip</a>: open <code>TrafficLight/TrafficLight.pde</code></td></tr>
-      <tr><td><strong>Browser editor</strong></td><td>A browser editor that runs Processing in Java mode, such as <a href="https://pickcode.io/">Pickcode</a> (free account). Paste the starter below into the sketch file.</td><td>Copy the starter below</td></tr>
-      <tr><td><strong>No editor yet</strong></td><td>Nothing</td><td>Use the <a href="#see-it">browser demo</a> above for the Think first questions</td></tr>
+      <tr><td><strong>Processing editor</strong></td><td>A free install on Windows, Mac, or Linux. No account. <a href="processing.html">Install Processing</a></td><td>Download <a href="downloads/workshop/session-2-files.zip">session-2-files.zip</a>, unzip it, and open <code>TrafficLight/TrafficLight.pde</code>. Press Run.</td></tr>
+      <tr><td><strong>Pickcode</strong> (browser)</td><td>A free <a href="https://pickcode.io/">Pickcode</a> account. Works on Chromebooks unless your school blocks the site.</td><td><a href="#pickcode">Steps below</a></td></tr>
+      <tr><td><strong>No editor yet</strong></td><td>Nothing</td><td>Use the <a href="#see-it">browser demo</a> above.</td></tr>
     </tbody>
   </table></div>
+  <div class="stack" id="pickcode">
+    <h3>In Pickcode</h3>
+    <ol class="plain">
+      <li>Sign in at <a href="https://app.pickcode.io/">app.pickcode.io</a>. In the left sidebar choose <strong>Sandbox</strong>, then the green <strong>New project</strong> button at the top right.</li>
+      <li>Give it a title. Set <strong>Language</strong> to <strong>Java</strong> and <strong>Project Type</strong> to <strong>Graphics</strong>. Click <strong>Choose template (optional)…</strong>, pick <strong>Processing</strong> from the Template menu, and press <strong>Create</strong>.</li>
+      <li>The project opens on <code>Main.java</code>. Leave that file alone. Open <code>Sketch.java</code> from the file list (the ☰ button at the top left of the editor).</li>
+      <li>In <code>Sketch.java</code>, keep the <code>import</code> line at the top, the line <code>public class Sketch extends PApplet {</code>, and the very last <code>}</code>. Delete everything between them (the template’s <code>settings</code>, <code>setup</code>, and <code>draw</code>) and paste the <a href="#starter">complete starter</a> in its place.</li>
+      <li>Press the green play button at the bottom right. The output area stays black for several seconds the first time, then a window opens with a blue car under a traffic light with only green lit. Click the red light to turn it on.</li>
+    </ol>
+    <p>The starter’s methods are all <code>public</code>, so the same code works in the Processing editor and inside a Java sketch class. We ran these exact steps in a fresh Pickcode project in December 2026. If Pickcode’s menus look different to you, <a href="mailto:mrkhanatndv@gmail.com?subject=Visible%20Java%20traffic%20light%20setup">tell us what you see</a>.</p>
+  </div>
   <!-- TODO(Saber): if Joshua is willing, add a public Pickcode share link for "visible java traffic", like the temperature starter's. During the workshop it lived in an invite-only Pickcode class. -->
-  <p>During the workshop, the original Pickcode lesson was shared in an invite-only class. The download is a rebuild of it from the recording, run in Processing 4.5.7.</p>
-  <details class="ws-facilitator"><summary>Show the starter code</summary><div>
+  <details class="ws-facilitator" id="starter"><summary>Show the complete starter (copy all of it)</summary><div>
 <pre class="ws-code" data-file="TrafficLight/TrafficLight.pde">
 String state = "green";
 float carX = 40;
@@ -89,8 +99,56 @@ public void draw() {
   drawCar(carX, 305);
 }
 
-// drawRoad(), drawLight(), and drawCar() are in the download.
-// drawLight() fills each light bright if state matches its name, dull if not.
+public void drawRoad() {
+  noStroke();
+  fill(70);
+  rect(0, 300, 600, 100);
+  fill(255, 210, 0);
+  for (int x = 0; x &lt; 600; x += 60) {
+    rect(x, 357, 30, 6);
+  }
+}
+
+public void drawLight() {
+  stroke(0);
+  fill(60);
+  rect(505, 210, 10, 90);       // pole
+  rect(475, 20, 70, 190, 10);   // box
+
+  // red
+  if (state.equals("red")) {
+    fill(230, 40, 40);
+  } else {
+    fill(90, 30, 30);
+  }
+  ellipse(510, 55, 50, 50);
+
+  // yellow
+  if (state.equals("yellow")) {
+    fill(250, 210, 40);
+  } else {
+    fill(90, 80, 20);
+  }
+  ellipse(510, 115, 50, 50);
+
+  // green
+  if (state.equals("green")) {
+    fill(60, 200, 80);
+  } else {
+    fill(25, 75, 35);
+  }
+  ellipse(510, 175, 50, 50);
+}
+
+public void drawCar(float x, float y) {
+  stroke(0);
+  fill(30, 90, 200);
+  rect(x + 25, y - 25, 65, 30, 8);   // roof
+  rect(x, y, 120, 35, 8);            // body
+  fill(20);
+  ellipse(x + 25, y + 35, 28, 28);   // back wheel
+  ellipse(x + 95, y + 35, 28, 28);   // front wheel
+}
 
 public void mousePressed() {
   double d = calculateDistance(mouseX, mouseY, 510, 55);
@@ -103,12 +161,12 @@ public double calculateDistance(int x1, int y1, int x2, int y2) {
   return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
 }
 </pre>
-  <p>The full file, with the drawing methods, is <code>TrafficLight.pde</code> in the download.</p>
+  <p>This is the whole file, the same as <code>TrafficLight.pde</code> in the download without its comment header. It was rebuilt from the recording of Joshua Hans’s original Pickcode lesson and tested in Processing 4.5.7.</p>
   </div></details>
 </div></section>
 
 <section id="think-first" class="ws-block"><div class="wrap stack-lg">
-  <div class="stack"><span class="eyebrow">3 &middot; Think first</span><h2>Predict before you run it</h2></div>
+  <div class="stack"><span class="eyebrow">3 &middot; Think first</span><h2>Predict before you run it</h2><p><strong>With students, start here.</strong> Hand out the code or project it, before anyone runs the sketch or sees the demo.</p></div>
   <div class="note"><p><strong>Ask:</strong> Read the code without running it. What will you see? What happens when you click each light?</p><p><strong>Then, on paper:</strong> draw the light and mark the three centers, (510, 55), (510, 115), and (510, 175). Shade the part of the canvas where a click changes anything.</p></div>
   <p>All three lights are drawn, so expect some students to assume all three work. Running it shows that only red answers, and once the light is red nothing brings it back to green. That surprise is the lesson’s opening.</p>
 </div></section>
@@ -141,11 +199,11 @@ public void mousePressed() {
   <h3>Extensions</h3>
   <ul class="plain">
     <li><span class="evidence demonstrated">Demonstrated</span> <strong>Two ways to count.</strong> A counter you reset yourself, then <code>frameCount % 180</code>. See <a href="recap-2.html#timer">the timer section of the Session 2 recap</a>.</li>
-    <li><span class="evidence reported">Reported</span> <strong>A pedestrian and a crosswalk.</strong> Students in several classes added walkers, and several walkers walked into the car. <code>TrafficLightWalk</code> in the <a href="downloads/workshop/session-3-files.zip">Session 3 files</a> is one version with a walk button.</li>
+    <li><span class="evidence reported">Reported</span> <strong>A pedestrian and a crosswalk.</strong> Students in several classes added walkers, and several walkers walked into the car. <code>TrafficLightWalk</code> in the <a href="downloads/workshop/session-3-files.zip">Session 3 files</a> is one version with a walk button (supplementary, not run live).</li>
     <li><span class="evidence reported">Reported</span> <strong>A night car.</strong> In Joshua Hans’s class, a night car calls the day car method and adds headlights. The project ran more than five class days.</li>
     <li><span class="evidence suggested">Suggested</span> <strong>Amber before green.</strong> In the UK, amber shows before green as a get-ready signal. Change the order of states, and let the car go straight from stopped to full speed.</li>
     <li><span class="evidence suggested">Suggested</span> <strong>Day and night.</strong> A sky that changes by itself, then real local time. Or a sun that follows a sine wave, explored first with Desmos sliders.</li>
-    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Each light as an object.</strong> A <code>Light</code> class with its own center, colors, and flag. Session 3 starts here: <a href="session-3.html#lights">Could each light be an object?</a></li>
+    <li><span class="evidence suggested">Supplementary</span> <strong>Each light as an object.</strong> A <code>Light</code> class with its own center, colors, and flag. Why objects help was discussed live in Session 3, using teachers’ own lights; the linked <code>Light</code> class steps were not run live. <a href="session-3.html#lights">Could each light be an object?</a></li>
   </ul>
 </div></section>
 
@@ -154,6 +212,7 @@ public void mousePressed() {
   <div class="tbl-scroll"><table>
     <tbody>
       <tr><th scope="row">Before this</th><td>Students have written a sketch with <code>draw()</code>, used variables, and seen one <code>if</code>. They don’t need to know <code>else if</code> or <code>String</code> methods yet; the project introduces both.</td></tr>
+      <tr><th scope="row">Student sequence</th><td>1. <a href="#think-first">Think first</a>: predict on paper, about 5 minutes. 2. Run the starter and check the predictions. 3. Investigate why only red works. 4. Modify: make yellow and green clickable. 5. Make: the car obeys the light. 6. The timer. Show the browser demo afterward, if at all.</td></tr>
       <tr><th scope="row">Classroom time</th><td>In the workshop, teachers spent about 15 minutes in breakout rooms on predict through modify, then debriefed. With students, plan one 50-minute period for predict through make, about 20 more minutes for the timer, and several days if students extend it into their own project.</td></tr>
       <tr><th scope="row">Student directions</th><td><a href="downloads/workshop/session-2/traffic-light-directions.md">traffic-light-directions.md</a> (editable). It names the workshop dates; delete that line for your class.</td></tr>
       <tr><th scope="row">Grouping</th><td>Pairs. One room in the workshop talked through the light changes before writing any code, and it helped.</td></tr>
@@ -233,7 +292,7 @@ if (state.equals("red")) {
 <section id="go-further" class="ws-block"><div class="wrap stack-lg">
   <div class="stack"><span class="eyebrow">7 &middot; Go further</span><h2>Where it leads</h2></div>
   <ul class="plain">
-    <li><strong>Next project:</strong> a light full of booleans makes the case for objects. <a href="session-3.html#lights">Each light as an object</a>, then <a href="projects.html#confetti">Confetti</a> for many objects at once.</li>
+    <li><strong>Next project:</strong> a light full of booleans makes the case for objects. <a href="session-3.html#lights">Each light as an object</a> (supplementary steps), then <a href="projects.html#confetti">Confetti</a> for many objects at once.</li>
     <li><strong>Earlier project:</strong> <a href="projects.html#pumpkins">Pumpkin and stamp scenes</a>, where <code>if</code> first appeared inside <code>keyPressed</code>.</li>
     <li><strong>Teaching moves used here:</strong> <a href="teaching.html#predict">Predict before running</a>, <a href="teaching.html#visible-error">Make an error visible</a>, <a href="teaching.html#need">Let a project create the need for an abstraction</a>.</li>
     <li><strong>AP CS A:</strong> <a href="ap-connections.html#traffic-lights">lessons on selection, compound conditions, De Morgan’s laws, and class design</a>.</li>
@@ -250,7 +309,7 @@ if (state.equals("red")) {
 </footer>
 <script src="assets/content.js"></script>
 <script src="assets/workshop.js?v=20261019a"></script>
-<script src="assets/traffic-light.js?v=20261209a"></script>
+<script src="assets/traffic-light.js?v=20261210a"></script>
 <script src="assets/role.js?v=20260729c"></script>
 </body>
 </html>

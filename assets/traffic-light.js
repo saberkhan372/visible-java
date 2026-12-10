@@ -61,13 +61,17 @@
     ellipse(carX + 95, 340, 28);
   }
 
+  function speedFor(light) {
+    return light === "green" ? 3 : light === "yellow" ? 1 : 0;
+  }
+
   function step() {
     if (mode === "timer") {
       counter += 1;
       if (counter >= 180) { state = ORDER[state]; counter = 0; }
     }
     if (mode !== "starter") {
-      carSpeed = state === "green" ? 3 : state === "yellow" ? 1 : 0;
+      carSpeed = speedFor(state);
       carX += carSpeed;
       if (carX > 600) carX = -120;
     }
@@ -88,6 +92,8 @@
     } else {
       const hit = LIGHTS.findIndex((_, i) => d[i] <= 25);
       if (hit >= 0) { state = LIGHTS[hit].name; counter = 0; }
+      // Match the sketch: the next frame's draw() sets the speed from the new state.
+      carSpeed = speedFor(state);
     }
     render();
     describe(printed);
