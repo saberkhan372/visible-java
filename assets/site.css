@@ -2324,3 +2324,9 @@ h1, h2, h3, h4, .logo { font-weight: 600; }
   .range-strip, .project-grid, .move-list, .variation { grid-template-columns: minmax(0, 1fr); }
 }
 .tl-demo [aria-pressed="true"] { background: var(--sun); color: var(--on-fill); }
+.method-band a { color: #f5f1e7; }
+.method-band a:focus-visible { outline: 2px solid #ffc93c; outline-offset: 2px; }
+@media print { .method-band a { color: #16211f; } }
+.project-card .start { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; }
+.project-card details summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+.project-card details[open] summary { margin-bottom: var(--space-2); }

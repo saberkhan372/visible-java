@@ -6,7 +6,7 @@
 <title>Projects — Visible Java</title>
 <meta name="description" content="Four creative coding projects from the Visible Java workshop: pumpkin and stamp scenes, traffic lights, confetti, and temperature pictures. What is ready, what was used live, and what you need to start.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@500;600;700&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261209a"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=20261210a"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
 </head>
 <body class="studio-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -38,6 +38,7 @@
   <h1 class="directory-title">Four projects.<br><em>Each one opened the next question.</em></h1>
   <p class="lede">Each project starts with something students can see and a question the picture raises. Pick one, try it yourself, and adapt it for your class.</p>
   <p>They are separate projects, not one program that grows. Ideas and teachers’ work carried from one to the next: a traffic light full of booleans made the case for objects, and many objects made the case for a list.</p>
+  <p>Each card starts with what students make, what they need first, and a rough time for 50-minute periods. How the project was used in the workshop is underneath.</p>
   <div class="evidence-key" aria-label="How to read the labels">
     <span><span class="evidence demonstrated">Demonstrated</span> run or built in a live workshop session</span>
     <span><span class="evidence reported">Reported</span> a teacher described it from their own classroom</span>
@@ -55,13 +56,21 @@
       <p class="question">Why did that shape appear there?</p>
       <p>Put scrambled drawing lines back in order until they match a pumpkin. Then press a key to stamp a pumpkin, a leaf, or a haystack wherever the mouse is, and build a scene.</p>
       <dl>
+        <dt>Students make</dt><dd>A scene of stamped pumpkins, leaves, and shapes, with one method of their own</dd>
+        <dt>Before this</dt><dd>Nothing. A good first project in Processing.</dd>
+        <dt>Time</dt><dd>About 20 minutes for the puzzle, then a period or more for the scene</dd>
         <dt>Leads to</dt><dd>Sequence, coordinates, methods with parameters, randomness, integer division</dd>
-        <dt>Used live</dt><dd><span class="evidence demonstrated">Demonstrated</span> Joshua Hans’s Parsons pumpkin and stamp scene, in Pickcode</dd>
-        <dt>Ready to use</dt><dd><code>PumpkinStamp</code> sketch, student handout, and teacher guide in the Session 1 files. The pumpkin puzzle and its solution are in the Session 1 recap.</dd>
-        <dt>Supplementary</dt><dd><span class="evidence suggested">Not run live</span> the moving-ball prediction table and plain Java transfer on the Session 1 page</dd>
-        <dt>We noticed</dt><dd>A snowman stamped down and to the right of the mouse, because its circles were drawn around (200, 100) instead of (0, 0). The picture gave the bug away.</dd>
       </dl>
-      <div class="card-links"><a href="recap-1.html#try-this">Pumpkin puzzle and solution ↗</a><a href="downloads/workshop/session-1-files.zip">Session 1 files ↓</a><a href="session-1.html#pumpkin">Session 1 page ↗</a><a href="recap-2.html">The snowman, Session 2 recap ↗</a><a href="ap-connections.html#pumpkins">AP connections ↗</a></div>
+      <div class="start"><a class="camp-button primary" href="recap-1.html#try-this">Start with the pumpkin puzzle <span aria-hidden="true">→</span></a><a href="downloads/workshop/session-1-files.zip">Session 1 files ↓</a></div>
+      <details><summary>How it was used in the workshop</summary>
+        <dl>
+          <dt>Used live</dt><dd><span class="evidence demonstrated">Demonstrated</span> Joshua Hans’s Parsons pumpkin and stamp scene, in Pickcode</dd>
+          <dt>Ready to use</dt><dd><code>PumpkinStamp</code> sketch, student handout, and teacher guide in the Session 1 files. The pumpkin puzzle and its solution are in the Session 1 recap.</dd>
+          <dt>Supplementary</dt><dd><span class="evidence suggested">Not run live</span> the moving-ball prediction table and plain Java transfer on the Session 1 page</dd>
+          <dt>We noticed</dt><dd>A snowman stamped down and to the right of the mouse, because its circles were drawn around (200, 100) instead of (0, 0). The picture gave the bug away.</dd>
+        </dl>
+      </details>
+      <div class="card-links"><a href="session-1.html#pumpkin">Session 1 page ↗</a><a href="recap-2.html">The snowman, Session 2 recap ↗</a><a href="ap-connections.html#pumpkins">AP connections ↗</a></div>
     </article>
 
     <article id="traffic-lights" class="project-card">
@@ -71,11 +80,18 @@
       <p class="question">What should happen when the state changes?</p>
       <p>A traffic light that only knows how to turn red. Make every light clickable, make the car obey it, and put the light on a timer.</p>
       <dl>
+        <dt>Students make</dt><dd>A traffic light that answers clicks, and a car that obeys it</dd>
+        <dt>Before this</dt><dd>A sketch with <code>draw()</code>, variables, and one <code>if</code></dd>
+        <dt>Time</dt><dd>One 50-minute period, plus about 20 minutes for the timer</dd>
         <dt>Leads to</dt><dd>Conditions, state, timing, interactions, and a first class</dd>
-        <dt>Used live</dt><dd><span class="evidence demonstrated">Demonstrated</span> Joshua Hans’s starter as a predict, run, investigate, modify, make activity in breakout rooms</dd>
-        <dt>Ready to use</dt><dd>A project page with a browser demo, starter, checkpoint, timer version, directions, and teacher notes</dd>
       </dl>
-      <div class="card-links"><a class="camp-button primary" href="traffic-lights.html">Open the project <span aria-hidden="true">→</span></a></div>
+      <div class="start"><a class="camp-button primary" href="traffic-lights.html">Open the project <span aria-hidden="true">→</span></a><a href="traffic-lights.html#try-it">Get it running ↗</a></div>
+      <details><summary>How it was used in the workshop</summary>
+        <dl>
+          <dt>Used live</dt><dd><span class="evidence demonstrated">Demonstrated</span> Joshua Hans’s starter as a predict, run, investigate, modify, make activity in breakout rooms</dd>
+          <dt>Ready to use</dt><dd>A project page with a browser demo, starter, checkpoint, timer version, directions, and teacher notes</dd>
+        </dl>
+      </details>
     </article>
 
     <article id="confetti" class="project-card">
@@ -85,13 +101,21 @@
       <p class="question">How do we manage many things with their own behavior?</p>
       <p>One falling piece of confetti, then three, then a hundred. Copied variables and parallel arrays get messy fast, and a <code>Confetti</code> class and a list make the mess go away.</p>
       <dl>
+        <dt>Students make</dt><dd>Falling confetti where every piece is its own object, then a crowd of them in a list</dd>
+        <dt>Before this</dt><dd>Animation in <code>draw()</code> and conditionals. Arrays help but aren’t required.</dd>
+        <dt>Time</dt><dd>About a period for the class, and another for the list and removal</dd>
         <dt>Leads to</dt><dd>Classes, constructors, arrays, <code>ArrayList</code>, removing while looping</dd>
-        <dt>Used live</dt><dd><span class="evidence demonstrated">Demonstrated</span> Joshua Hans’s three steps from copied variables to a class (Session 3), and lists of confetti with the skip bug (Session 4)</dd>
-        <dt>Ready to use</dt><dd>The starter <code>Confetti</code> class and steps in the Session 3 recap. <code>ConfettiArray</code>, <code>LandingTrace</code>, and <code>ConfettiCrowd</code> in the Session 4 files.</dd>
-        <dt>Supplementary</dt><dd><span class="evidence suggested">Not run live</span> the plain Java <code>ConfettiModel</code> and its tests</dd>
-        <dt>We noticed</dt><dd>“What if you want to delete just the third piece?” With parallel arrays, you have to remove it from every array and keep them lined up. That question made the class worth writing.</dd>
       </dl>
-      <div class="card-links"><a href="recap-3.html#try-this">Starter class and steps ↗</a><a href="downloads/workshop/session-4-files.zip">Session 4 files ↓</a><a href="session-3.html#confetti">Session 3 page ↗</a><a href="session-4.html">Session 4 page ↗</a><a href="demos.html">ArrayList removal demo ↗</a><a href="ap-connections.html#confetti">AP connections ↗</a></div>
+      <div class="start"><a class="camp-button primary" href="recap-3.html#try-this">Get the starter class <span aria-hidden="true">→</span></a><a href="downloads/workshop/session-4-files.zip">Session 4 files ↓</a></div>
+      <details><summary>How it was used in the workshop</summary>
+        <dl>
+          <dt>Used live</dt><dd><span class="evidence demonstrated">Demonstrated</span> Joshua Hans’s three steps from copied variables to a class (Session 3), and lists of confetti with the skip bug (Session 4)</dd>
+          <dt>Ready to use</dt><dd>The starter <code>Confetti</code> class and steps in the Session 3 recap. <code>ConfettiArray</code>, <code>LandingTrace</code>, and <code>ConfettiCrowd</code> in the Session 4 files.</dd>
+          <dt>Supplementary</dt><dd><span class="evidence suggested">Not run live</span> the plain Java <code>ConfettiModel</code> and its tests</dd>
+          <dt>We noticed</dt><dd>“What if you want to delete just the third piece?” With parallel arrays, you have to remove it from every array and keep them lined up. That question made the class worth writing.</dd>
+        </dl>
+      </details>
+      <div class="card-links"><a href="session-3.html#confetti">Session 3 page ↗</a><a href="session-4.html">Session 4 page ↗</a><a href="demos.html">ArrayList removal demo ↗</a><a href="ap-connections.html#confetti">AP connections ↗</a></div>
     </article>
 
     <article id="temperatures" class="project-card">
@@ -101,13 +125,21 @@
       <p class="question">What does this data show, and what might the picture hide?</p>
       <p>Read a year of daily temperatures from a text file, make each day an object, and color one square per day from coldest blue to hottest red.</p>
       <dl>
+        <dt>Students make</dt><dd>A grid with one colored square per day, from coldest blue to hottest red</dd>
+        <dt>Before this</dt><dd>Writing a class. Joshua Hans teaches it after about two months of objects.</dd>
+        <dt>Time</dt><dd>Several periods, in checkpoints: January, then two months, then the year</dd>
         <dt>Leads to</dt><dd>Files and <code>Scanner</code>, parsing, a data class, minimum and maximum, choosing a representation</dd>
-        <dt>Used live</dt><dd><span class="evidence demonstrated">Demonstrated</span> Joshua Hans’s walkthrough of read, parse, build, and draw (no work time in the session)</dd>
-        <dt>From a classroom</dt><dd><span class="evidence reported">Reported</span> Joshua Hans’s students built full-year grids, and some compared two years, after about two months of objects</dd>
-        <dt>Ready to use</dt><dd>A public Pickcode starter with January and February and four TODOs. The data bars lab is a smaller start.</dd>
-        <dt>We noticed</dt><dd>Give each year its own color scale and each year’s hottest day comes out the same red, so the difference between the years disappears.</dd>
       </dl>
-      <div class="card-links"><a href="https://app.pickcode.io/project/cmxc23fuab6rg17reu9bnd324">Temperature starter in Pickcode ↗</a><a href="recap-4.html#try-this">Steps ↗</a><a href="labs.html#data-bars">Data bars lab ↗</a><a href="session-4.html#temperatures">Session 4 page ↗</a><a href="ap-connections.html#temperatures">AP connections ↗</a></div>
+      <div class="start"><a class="camp-button primary" href="https://app.pickcode.io/project/cmxc23fuab6rg17reu9bnd324">Open the starter in Pickcode <span aria-hidden="true">↗</span></a><a href="recap-4.html#try-this">Steps ↗</a></div>
+      <details><summary>How it was used in the workshop</summary>
+        <dl>
+          <dt>Used live</dt><dd><span class="evidence demonstrated">Demonstrated</span> Joshua Hans’s walkthrough of read, parse, build, and draw (no work time in the session)</dd>
+          <dt>From a classroom</dt><dd><span class="evidence reported">Reported</span> Joshua Hans’s students built full-year grids, and some compared two years, after about two months of objects</dd>
+          <dt>Ready to use</dt><dd>A public Pickcode starter with January and February and four TODOs. The data bars lab is a smaller start.</dd>
+          <dt>We noticed</dt><dd>Give each year its own color scale and each year’s hottest day comes out the same red, so the difference between the years disappears.</dd>
+        </dl>
+      </details>
+      <div class="card-links"><a href="labs.html#data-bars">Data bars lab ↗</a><a href="session-4.html#temperatures">Session 4 page ↗</a><a href="ap-connections.html#temperatures">AP connections ↗</a></div>
     </article>
 
   </div>
@@ -119,7 +151,7 @@
     <thead><tr><th>Project</th><th>No-install route</th><th>Desktop route</th><th>Invitation needed?</th></tr></thead>
     <tbody>
       <tr><td>Pumpkin and stamp scenes</td><td>Paste the puzzle code from the <a href="recap-1.html#try-this">recap</a> into any Processing or Java graphics editor in the browser</td><td><a href="processing.html">Processing</a> (free, Windows, Mac, Linux) with the <a href="downloads/workshop/session-1-files.zip">Session 1 files</a></td><td>No. The workshop’s Pickcode versions were in an invite-only class.</td></tr>
-      <tr><td>Traffic lights</td><td>A <a href="traffic-lights.html#see-it">browser demo</a> on the project page. The code itself runs in a Processing editor.</td><td>Processing with the <a href="downloads/workshop/session-2-files.zip">Session 2 files</a></td><td>No. The workshop’s Pickcode version was in an invite-only class.</td></tr>
+      <tr><td>Traffic lights</td><td>Pickcode, with the <a href="traffic-lights.html#pickcode">setup steps and complete starter</a> on the project page. A <a href="traffic-lights.html#see-it">browser demo</a> needs nothing at all.</td><td>Processing with the <a href="downloads/workshop/session-2-files.zip">Session 2 files</a></td><td>No. The workshop’s Pickcode version was in an invite-only class.</td></tr>
       <tr><td>Confetti</td><td>Copy the starter class from the <a href="recap-3.html#try-this">Session 3 recap</a> into a browser editor</td><td>Processing with the <a href="downloads/workshop/session-4-files.zip">Session 4 files</a>; a Java runner for the plain Java model</td><td>No</td></tr>
       <tr><td>Temperature pictures</td><td>The <a href="https://app.pickcode.io/project/cmxc23fuab6rg17reu9bnd324">public Pickcode starter</a>. Pickcode is free; you may need to sign in to save a copy.</td><td>The <a href="labs.html#data-bars">data bars lab</a> in Processing, with a plain Java version</td><td>No</td></tr>
     </tbody>
@@ -136,6 +168,7 @@
   <p class="footer-note">An independent educator project. Not affiliated with or endorsed by the College Board.</p>
 </div></footer>
 <script src="assets/content.js"></script>
+<script src="assets/workshop.js?v=20261019a"></script>
 <script src="assets/role.js?v=20260729c"></script>
 </body>
 </html>
