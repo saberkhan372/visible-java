@@ -9,8 +9,10 @@ import argparse
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-LIBRARY = {"library.html", "labs.html", "demos.html", "examples.html", "translate.html", "port.html", "traps.html", "loop-lab.html", "setup.html"}
-WORKSHOP = {"index.html", "camp.html", "processing.html", "readiness.html", "about.html", "guide-1.html", "guide-2.html", "recap-1.html", "recap-2.html", "recap-3.html", "recap-4.html", *[f"session-{n}.html" for n in range(1, 6)]}
+HOME = {"index.html"}
+PROJECTS = {"projects.html", "traffic-lights.html"}
+TEACHING = {"teaching.html", "library.html", "labs.html", "demos.html", "examples.html", "translate.html", "port.html", "traps.html", "loop-lab.html", "setup.html"}
+WORKSHOP = {"workshop.html", "camp.html", "processing.html", "readiness.html", "about.html", "guide-1.html", "guide-2.html", "recap-1.html", "recap-2.html", "recap-3.html", "recap-4.html", *[f"session-{n}.html" for n in range(1, 6)]}
 
 
 def page_paths():
@@ -20,7 +22,8 @@ def page_paths():
 def header(path):
     name = path.name
     prefix = "" if path.parent == ROOT else "../"
-    area = "Library" if name in LIBRARY else "Workshop" if name in WORKSHOP else "Course"
+    area = ("Home" if name in HOME else "Projects" if name in PROJECTS else "Teaching ideas" if name in TEACHING
+            else "Workshop" if name in WORKSHOP else "AP course")
 
     def link(target, label, current=False, cls=""):
         attrs = f' class="{cls}"' if cls else ""
@@ -29,21 +32,36 @@ def header(path):
         return f'<a href="{prefix}{target}"{attrs}>{label}</a>'
 
     primary = "\n      ".join(link(target, label, label == area) for target, label in
-                              [("index.html", "Workshop"), ("course.html", "Course"), ("library.html", "Library")])
-    if area == "Workshop":
-        secondary = [("index.html#sessions", "All sessions"), ("readiness.html", "Get ready")]
+                              [("projects.html", "Projects"), ("teaching.html", "Teaching ideas"), ("workshop.html", "Workshop"), ("course.html", "AP course")])
+    if area == "Projects":
+        secondary = [("projects.html", "All projects"), ("projects.html#pumpkins", "Pumpkin scenes"), ("traffic-lights.html", "Traffic lights"), ("projects.html#confetti", "Confetti"), ("projects.html#temperatures", "Temperature pictures"), ("projects.html#access", "What you need")]
+    elif area == "Teaching ideas":
+        secondary = [("teaching.html", "Teaching moves"), ("library.html", "Tools by question"), ("setup.html", "Java setup"), ("teaching.html#contribute", "Share what happened")]
+    elif area == "Workshop":
+        secondary = [("workshop.html", "2026 workshop"), ("workshop.html#sessions", "Sessions")]
         if name.startswith("session-"):
             secondary += [(name, f"Session {name[8]}"), (name + "#on-your-own", "On your own")]
         else:
-            secondary += [("index.html#your-way", "On your own")]
+            secondary += [("workshop.html#recaps", "Recaps"), ("workshop.html#your-way", "On your own")]
         secondary += [("about.html", "About")]
-    elif area == "Course":
-        secondary = [("course.html", "Course home"), ("path.html", "Unit map"), ("calendar.html", "Pacing calendar"), ("frq.html", "Free response")]
+    elif area == "AP course":
+        secondary = [("course.html", "Course home"), ("ap-connections.html", "AP connections"), ("path.html", "Unit map"), ("calendar.html", "Pacing calendar"), ("frq.html", "Free response")]
     else:
-        secondary = [("library.html", "All resources"), ("examples.html", "Compare"), ("translate.html", "Translate"), ("port.html", "Port a sketch"), ("traps.html", "Predict output"), ("loop-lab.html", "Loop lab"), ("labs.html", "Visible labs"), ("demos.html", "Step demos"), ("setup.html", "Java setup")]
+        secondary = []
     context = "\n      ".join(link(target, label, target == name) for target, label in secondary)
-    join = link("camp.html#interest", 'Join the interest list <span aria-hidden="true">↗</span>', name == "camp.html", "nav-join") if area == "Workshop" else ""
+    if area == "Workshop":
+        join = link("camp.html#interest", 'Join the interest list <span aria-hidden="true">↗</span>', name == "camp.html", "nav-join")
+    elif area in {"Home", "Projects", "Teaching ideas"}:
+        join = link("teaching.html#contribute", 'Share what happened <span aria-hidden="true">→</span>', False, "nav-join")
+    else:
+        join = ""
     join_line = "\n    " + join if join else ""
+    section = f'''
+<nav class="section-nav" aria-label="{area} navigation">
+  <div class="wrap">
+      {context}
+  </div>
+</nav>''' if secondary else ""
     return f'''<header class="masthead">
   <div class="wrap">
     <a class="logo" href="{prefix}index.html">Visible Java<span class="logo-sub">A CC Fest learning studio</span></a>
@@ -51,12 +69,7 @@ def header(path):
       {primary}
     </nav>{join_line}
   </div>
-</header>
-<nav class="section-nav" aria-label="{area} navigation">
-  <div class="wrap">
-      {context}
-  </div>
-</nav>'''
+</header>{section}'''
 
 
 def main():

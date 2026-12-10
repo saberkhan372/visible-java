@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic lights: a project — Visible Java</title>
+<meta name="description" content="A traffic light that only knows how to turn red. A creative coding project for conditions, state, and timing, with a browser demo, Processing starter, student directions, teacher notes, and what happened when teachers tried it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@500;600;700&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261209a"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="index.html">Visible Java<span class="logo-sub">A CC Fest learning studio</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="projects.html" aria-current="true">Projects</a>
+      <a href="teaching.html">Teaching ideas</a>
+      <a href="workshop.html">Workshop</a>
+      <a href="course.html">AP course</a>
+    </nav>
+    <a href="teaching.html#contribute" class="nav-join">Share what happened <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Projects navigation">
+  <div class="wrap">
+      <a href="projects.html">All projects</a>
+      <a href="projects.html#pumpkins">Pumpkin scenes</a>
+      <a href="traffic-lights.html" aria-current="page">Traffic lights</a>
+      <a href="projects.html#confetti">Confetti</a>
+      <a href="projects.html#temperatures">Temperature pictures</a>
+      <a href="projects.html#access">What you need</a>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+<section>
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <span class="eyebrow"><a href="projects.html">Projects</a> &middot; Project 2 &middot; Conditions, state, timing</span>
+      <h1>Traffic lights</h1>
+      <p class="lede">A traffic light that only knows how to turn red. Students make every light clickable, make a car obey it, and put the light on a timer. Along the way they meet <code>if</code>, <code>else if</code>, comparing strings, and the question at the heart of state: <strong>what should happen when the state changes?</strong></p>
+      <p>Joshua Hans wrote the starter for his students. Teachers worked through it in Session 2 of the 2026 workshop and brought their own versions to Session 3.</p>
+    </div>
+  </div>
+</section>
+<nav class="session-jumps wrap" aria-label="On this page"><span class="eyebrow">On this page</span><a href="#see-it">See it</a><a href="#try-it">Try it</a><a href="#think-first">Think first</a><a href="#change-it">Change it</a><a href="#teach-it">Teach it</a><a href="#noticed">What we noticed</a><a href="#go-further">Go further</a></nav>
+
+<section id="see-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">1 &middot; See it</span><h2>Click a light</h2>
+  <p>This is a browser redrawing of the sketch with the same numbers, not the Java itself. <strong>Starter</strong> behaves like the code students receive. <strong>Finished</strong> and <strong>On a timer</strong> show where they can take it. Each click prints the distance to every light, as one breakout room did.</p></div>
+  <div class="tl-demo" data-traffic-demo>
+    <canvas width="600" height="400" role="img" aria-label="A traffic light beside a road with a blue car. Click a light, or use the buttons below."></canvas>
+    <div class="tl-controls" data-traffic-controls hidden role="group" aria-label="Version">
+      <button type="button" class="reveal-btn" data-traffic-mode="starter" aria-pressed="true">Starter</button><button type="button" class="reveal-btn" data-traffic-mode="checkpoint" aria-pressed="false">Finished</button><button type="button" class="reveal-btn" data-traffic-mode="timer" aria-pressed="false">On a timer</button><button type="button" class="reveal-btn" data-traffic-pause aria-pressed="false">Pause</button>
+    </div>
+    <div class="tl-controls" data-traffic-controls hidden role="group" aria-label="Click a light">
+      <span>Click:</span><button type="button" class="reveal-btn" data-traffic-light="red">Red</button><button type="button" class="reveal-btn" data-traffic-light="yellow">Yellow</button><button type="button" class="reveal-btn" data-traffic-light="green">Green</button>
+    </div>
+    <output data-traffic-out aria-live="polite" style="white-space:pre-wrap"></output>
+  </div>
+</div></section>
+
+<section id="try-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">2 &middot; Try it</span><h2>Get the starter running</h2>
+  <p>About 5 minutes. Try it yourself before you plan the lesson.</p></div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Route</th><th>What you need</th><th>Files</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Processing editor</strong> (tested)</td><td>Free install on Windows, Mac, or Linux. No account. <a href="processing.html">Install Processing</a></td><td><a href="downloads/workshop/session-2-files.zip">session-2-files.zip</a>: open <code>TrafficLight/TrafficLight.pde</code></td></tr>
+      <tr><td><strong>Browser editor</strong></td><td>A browser editor that runs Processing in Java mode, such as <a href="https://pickcode.io/">Pickcode</a> (free account). Paste the starter below into the sketch file.</td><td>Copy the starter below</td></tr>
+      <tr><td><strong>No editor yet</strong></td><td>Nothing</td><td>Use the <a href="#see-it">browser demo</a> above for the Think first questions</td></tr>
+    </tbody>
+  </table></div>
+  <!-- TODO(Saber): if Joshua is willing, add a public Pickcode share link for "visible java traffic", like the temperature starter's. During the workshop it lived in an invite-only Pickcode class. -->
+  <p>During the workshop, the original Pickcode lesson was shared in an invite-only class. The download is a rebuild of it from the recording, run in Processing 4.5.7.</p>
+  <details class="ws-facilitator"><summary>Show the starter code</summary><div>
+<pre class="ws-code" data-file="TrafficLight/TrafficLight.pde">
+String state = "green";
+float carX = 40;
+
+public void settings() {
+  size(600, 400);
+}
+
+public void draw() {
+  background(185, 220, 250);
+  drawRoad();
+  drawLight();
+  drawCar(carX, 305);
+}
+
+// drawRoad(), drawLight(), and drawCar() are in the download.
+// drawLight() fills each light bright if state matches its name, dull if not.
+
+public void mousePressed() {
+  double d = calculateDistance(mouseX, mouseY, 510, 55);
+  if (d &lt;= 25) {
+    state = "red";
+  }
+}
+
+public double calculateDistance(int x1, int y1, int x2, int y2) {
+  return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+}
+</pre>
+  <p>The full file, with the drawing methods, is <code>TrafficLight.pde</code> in the download.</p>
+  </div></details>
+</div></section>
+
+<section id="think-first" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">3 &middot; Think first</span><h2>Predict before you run it</h2></div>
+  <div class="note"><p><strong>Ask:</strong> Read the code without running it. What will you see? What happens when you click each light?</p><p><strong>Then, on paper:</strong> draw the light and mark the three centers, (510, 55), (510, 115), and (510, 175). Shade the part of the canvas where a click changes anything.</p></div>
+  <p>All three lights are drawn, so expect some students to assume all three work. Running it shows that only red answers, and once the light is red nothing brings it back to green. That surprise is the lesson’s opening.</p>
+</div></section>
+
+<section id="change-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">4 &middot; Change it</span><h2>A first change, then bigger ones</h2></div>
+  <ol class="plain">
+    <li><strong>Investigate.</strong> Find the code that checks a click on the red light. Why can’t you get back to green?</li>
+    <li><strong>First modification.</strong> Make yellow and green clickable. Each light needs its own distance and its own check.</li>
+    <li><strong>Make.</strong> Drive on green, slow on yellow, stop on red. Bonus: wrap the car around the screen.</li>
+    <li><strong>Put the light on a timer.</strong> Make it change by itself every few seconds, first with your own counter, then with <code>frameCount % 180</code>.</li>
+  </ol>
+  <details class="ws-facilitator"><summary>Stuck on the clicks? Show one way</summary><div>
+<pre class="ws-code" data-file="TrafficLightCheckpoint.pde">
+public void mousePressed() {
+  double redDistance = calculateDistance(mouseX, mouseY, 510, 55);
+  double yellowDistance = calculateDistance(mouseX, mouseY, 510, 115);
+  double greenDistance = calculateDistance(mouseX, mouseY, 510, 175);
+  if (redDistance &lt;= 25) {
+    state = "red";
+  } else if (yellowDistance &lt;= 25) {
+    state = "yellow";
+  } else if (greenDistance &lt;= 25) {
+    state = "green";
+  }
+}
+</pre>
+  <p>Each light is 50 across, so a click within 25 of its center is inside it. A click anywhere else leaves <code>state</code> as it was. <code>TrafficLightCheckpoint</code> in the download has the moving car too, and <code>TrafficLightTimer</code> adds the counter.</p>
+  </div></details>
+  <h3>Extensions</h3>
+  <ul class="plain">
+    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Two ways to count.</strong> A counter you reset yourself, then <code>frameCount % 180</code>. See <a href="recap-2.html#timer">the timer section of the Session 2 recap</a>.</li>
+    <li><span class="evidence reported">Reported</span> <strong>A pedestrian and a crosswalk.</strong> Students in several classes added walkers, and several walkers walked into the car. <code>TrafficLightWalk</code> in the <a href="downloads/workshop/session-3-files.zip">Session 3 files</a> is one version with a walk button.</li>
+    <li><span class="evidence reported">Reported</span> <strong>A night car.</strong> In Joshua Hans’s class, a night car calls the day car method and adds headlights. The project ran more than five class days.</li>
+    <li><span class="evidence suggested">Suggested</span> <strong>Amber before green.</strong> In the UK, amber shows before green as a get-ready signal. Change the order of states, and let the car go straight from stopped to full speed.</li>
+    <li><span class="evidence suggested">Suggested</span> <strong>Day and night.</strong> A sky that changes by itself, then real local time. Or a sun that follows a sine wave, explored first with Desmos sliders.</li>
+    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Each light as an object.</strong> A <code>Light</code> class with its own center, colors, and flag. Session 3 starts here: <a href="session-3.html#lights">Could each light be an object?</a></li>
+  </ul>
+</div></section>
+
+<section id="teach-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">5 &middot; Teach it</span><h2>Plan the lesson</h2></div>
+  <div class="tbl-scroll"><table>
+    <tbody>
+      <tr><th scope="row">Before this</th><td>Students have written a sketch with <code>draw()</code>, used variables, and seen one <code>if</code>. They don’t need to know <code>else if</code> or <code>String</code> methods yet; the project introduces both.</td></tr>
+      <tr><th scope="row">Classroom time</th><td>In the workshop, teachers spent about 15 minutes in breakout rooms on predict through modify, then debriefed. With students, plan one 50-minute period for predict through make, about 20 more minutes for the timer, and several days if students extend it into their own project.</td></tr>
+      <tr><th scope="row">Student directions</th><td><a href="downloads/workshop/session-2/traffic-light-directions.md">traffic-light-directions.md</a> (editable). It names the workshop dates; delete that line for your class.</td></tr>
+      <tr><th scope="row">Grouping</th><td>Pairs. One room in the workshop talked through the light changes before writing any code, and it helped.</td></tr>
+      <tr><th scope="row">AP CS A</th><td>Unit 2 (selection), about a third of the way through the year. <a href="ap-connections.html#traffic-lights">AP connections</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Teacher notes</h3>
+  <ul class="plain">
+    <li><strong>The state is a <code>String</code>, on purpose.</strong> <code>state.equals("red")</code> compares the characters. <code>==</code> asks whether two variables refer to the same object, which sometimes works and can’t be trusted.</li>
+    <li><strong><code>else if</code> stops at the first match.</strong> Ask whether the order of the three checks matters here, and when it would.</li>
+    <li><strong>Short or readable?</strong> The distance call can go straight inside the <code>if</code>, or into a named variable first. Let students argue for one.</li>
+    <li><strong>Print the distances.</strong> Watching which number drops below 25 explains the condition better than reading it. A click right at the edge of a light gives values like 26.</li>
+    <li><strong>Start the timer with a counter.</strong> Many students don’t yet see why a remainder would help. Students who write <code>if</code> statements for 180, 360, and 540 feel the problem that <code>%</code> solves.</li>
+    <li><strong>A finished light isn’t the only ending.</strong> A student’s explanation of their state changes, a poster of three frames with some of the code, or a variation of their own are all worthwhile destinations. <a href="port.html">Porting to plain Java</a> is a strong option if you need it.</li>
+  </ul>
+</div></section>
+
+<section id="noticed" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">6 &middot; What we noticed</span><h2>Mistakes worth putting in front of the class</h2>
+  <p>These came up when teachers tried the project. Each one turned into a question you can ask before showing the fix.</p></div>
+
+  <div class="noticed">
+    <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
+    <h3>The car went back to the start</h3>
+    <p>A first attempt at “stop on red” set the car’s position:</p>
+<pre class="ws-code" data-file="A first attempt">
+if (state.equals("red")) {
+  carX = 0;
+}
+</pre>
+    <p>The light turned red, and the car jumped back to the left edge instead of stopping where it was.</p>
+    <p class="ask"><strong>Ask before the fix:</strong> What does <code>carX = 0</code> mean on the canvas? When the light turns red, what do you actually want to happen to <code>carX</code>?</p>
+    <p><strong>How it became useful:</strong> the answer is “nothing”: stop changing it. Changing <code>carX</code> only when the light is green stops the car in place. A <code>carSpeed</code> variable does the same job and also allows a slow yellow: always add <code>carSpeed</code> to <code>carX</code>, and let the light set the speed to 3, 1, or 0. The position stays the car’s, and the light only decides the speed.</p>
+  </div>
+
+  <div class="noticed">
+    <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
+    <h3>A click on the edge didn’t count</h3>
+    <p>One breakout room printed all three distances on every click. Clicking right at the edge of a light gave values like 26, and nothing changed.</p>
+    <p class="ask"><strong>Ask before the fix:</strong> The light is 50 pixels across. How far from the center can a click be and still be inside it? What number should the condition compare against?</p>
+    <p><strong>How it became useful:</strong> the printed number made the condition concrete. Try it in the <a href="#see-it">demo above</a>.</p>
+  </div>
+
+  <div class="noticed">
+    <p><span class="evidence reported">Reported by teachers from their classrooms</span></p>
+    <h3>The pedestrian walked into the car</h3>
+    <p>Students in several teachers’ classes added a walker, and several walkers walked straight into the moving car.</p>
+    <p class="ask"><strong>Ask before the fix:</strong> When is it safe for the car to move? Say it in words first, then write it as one condition.</p>
+    <p><strong>How it became useful:</strong> compound conditions are usually the fix, and the collision is a better way into them than a made-up example. One teacher asked for a way into De Morgan’s laws. Joshua Hans’s answer: the car moves when it is <em>not red and not pedestrian button</em>. Then rewrite it the other way.</p>
+  </div>
+
+  <div class="stack" id="variations">
+    <h3>How teachers changed the starter</h3>
+    <p>Teachers brought their lights to Session 3: pedestrians and crosswalks, a parallax road, a sun on a sine wave, a tractor-trailer, and a crash or two. One is annotated below.</p>
+    <div class="noticed">
+      <p><span class="evidence demonstrated">Shared in the workshop</span></p>
+      <div class="variation">
+        <div><h4>What they wanted</h4><p>No mystery numbers. Every coordinate and color in the sketch should say what it is.</p></div>
+        <div><h4>What they changed</h4><p>Replaced every magic number with a named, capitalized constant. A color couldn’t be a constant, because it needs a method call before it exists, so they used a hex value.</p></div>
+        <div><h4>What it showed</h4><p>Saber’s comment in the session: the hard part had become deciding where each block of code should live. Without meaning to, the sketch was making the case for objects, which is where Session 3 went next.</p></div>
+      </div>
+    </div>
+    <!-- More variations: add one only with the participant's permission. Template:
+    <div class="noticed">
+      <p><span class="evidence demonstrated">Shared in the workshop</span> or <span class="evidence reported">From a classroom</span></p>
+      <div class="variation">
+        <div><h4>What they wanted</h4><p>...</p></div>
+        <div><h4>What they changed</h4><p>...</p></div>
+        <div><h4>What they learned</h4><p>... include what didn't work.</p></div>
+      </div>
+    </div>
+    -->
+    <p>Changed this starter with your students? <a href="teaching.html#contribute">Share one change</a>, unfinished work included.</p>
+  </div>
+</div></section>
+
+<section id="go-further" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">7 &middot; Go further</span><h2>Where it leads</h2></div>
+  <ul class="plain">
+    <li><strong>Next project:</strong> a light full of booleans makes the case for objects. <a href="session-3.html#lights">Each light as an object</a>, then <a href="projects.html#confetti">Confetti</a> for many objects at once.</li>
+    <li><strong>Earlier project:</strong> <a href="projects.html#pumpkins">Pumpkin and stamp scenes</a>, where <code>if</code> first appeared inside <code>keyPressed</code>.</li>
+    <li><strong>Teaching moves used here:</strong> <a href="teaching.html#predict">Predict before running</a>, <a href="teaching.html#visible-error">Make an error visible</a>, <a href="teaching.html#need">Let a project create the need for an abstraction</a>.</li>
+    <li><strong>AP CS A:</strong> <a href="ap-connections.html#traffic-lights">lessons on selection, compound conditions, De Morgan’s laws, and class design</a>.</li>
+    <li><strong>Tools:</strong> the <a href="demos.html">boundary step demo</a> for conditions at an edge.</li>
+    <li><strong>Recordings:</strong> the traffic light comes later in the <a href="https://youtu.be/TwZntkPQZAQ">Session 2 recording</a>, after the mushroom question; the <a href="recap-2.html">Session 2 recap</a> summarizes it. Teachers’ own lights open the <a href="https://youtu.be/eLbCwO9hRSQ">Session 3 recording</a> (<a href="recap-3.html">recap</a>).</li>
+  </ul>
+</div></section>
+</main>
+<footer>
+  <div class="wrap stack-sm">
+    <p>Starter by Joshua Hans. Page drafted with AI help from the Session 2 and 3 recaps and the workshop files, then checked against both. Participants are not named. To change or remove anything, <a href="mailto:mrkhanatndv@gmail.com?subject=Visible%20Java%20traffic%20lights">email Saber</a>.</p>
+    <p><button class="reveal-btn" type="button" id="theme">Switch theme</button></p>
+  </div>
+</footer>
+<script src="assets/content.js"></script>
+<script src="assets/workshop.js?v=20261019a"></script>
+<script src="assets/traffic-light.js?v=20261209a"></script>
+<script src="assets/role.js?v=20260729c"></script>
+</body>
+</html>

@@ -1,11 +1,21 @@
 # Visible Java — Processing to AP CS A
 
-Two things share this site:
+The site is organized around borrowing a project, understanding the teaching behind it, and
+sharing what happens next. Primary navigation: **Projects · Teaching ideas · Workshop · AP course**.
 
-- **The Visible Java workshop** (`index.html`, `processing.html`, `session-1.html`): a free
-  CC Fest Camp for educators: four lessons and a showcase on five Sundays,
-  November 8–December 13, 2026, 7–9 a.m. PT / 10 a.m.–noon ET. Each lesson has four 30-minute parts (check-in, concept, guided practice, guest), and every session also works asynchronously. The workshop uses a Pickcode class in the browser; desktop Processing is optional.
-- **The AP CS A course** (`course.html` and everything it links to): a full four-unit course,
+- **Projects** (`projects.html`, `traffic-lights.html`): four project families from the workshop
+  (pumpkin and stamp scenes, traffic lights, confetti, temperature pictures), each with accurate
+  status and access routes. `traffic-lights.html` is the pilot project page, using the seven-part
+  structure: See it, Try it, Think first, Change it, Teach it, What we noticed, Go further. Evidence is
+  labeled *demonstrated* (live in the workshop), *reported* (from a teacher's classroom), or
+  *suggested* (not tried live). Participant variations appear only with permission; participants are not named.
+- **Teaching ideas** (`teaching.html`, `library.html` and the tools it groups): six teaching moves from
+  the recaps, the tools grouped by teacher question, and a contribution invitation (`teaching.html#contribute`).
+- **The Visible Java workshop** (`workshop.html`, `session-*.html`, `recap-*.html`, `slides-*.html`): a free
+  CC Fest Camp for educators: four lessons and a reflection session on five Sundays,
+  November 8–December 13, 2026, 7–9 a.m. PT / 10 a.m.–noon ET. After Session 5, `workshop.html` becomes the archive
+  (see the HTML comments there and on `index.html`).
+- **The AP CS A course** (`course.html`, `ap-connections.html`, and everything they link to): a full four-unit course,
   paced for five 50-minute periods a week, that the workshop sessions draw on.
 
 **What makes the course distinctive:** every new idea is anchored to something students
@@ -22,14 +32,19 @@ tissue is the Java/Processing comparison, translation layer, port exercise, and 
 
 | File | What it is |
 |---|---|
-| `index.html` | **Workshop home.** Interactive state model, five-session schedule, the four learning moves, and a short preparation checklist. |
+| `index.html` | **Home.** Make Java visible: three actions (find a project, borrow a teaching move, explore the workshop), the interactive state model, three workshop projects, the four project families, and a contribution invitation. A dated Session 5 banner is removed after December 13, 2026. |
+| `workshop.html` | **Workshop.** The 2026 workshop: sessions, recaps and recordings, on-your-own routes, setup, and a pointer to AP connections. Becomes the archive after Session 5. |
+| `projects.html` | **Projects.** Four project families with status (used live, ready, supplementary), evidence labels, and an access table (`#access`). |
+| `traffic-lights.html` | **Projects.** Pilot project page with a browser demo (`assets/traffic-light.js`, a redrawing of the Session 2 sketches that runs no Java). |
+| `teaching.html` | **Teaching ideas.** Six teaching moves with examples, prompts, and project links; contribution invitation. |
+| `ap-connections.html` | **AP course.** Project-to-lesson map and the AP exam-task table that used to be on the homepage. |
 | `processing.html` | **Workshop.** Your first sketch: install Processing, Java mode, Run, first-run problems, and three ways to run plain Java. |
 | `session-1.html` | **Workshop.** Session 1, Make state visible (Sun Nov 8): the template for every session. Four-part run of show, predictions with answers, supported and extension missions, Java transfer, colleague exchange, exit evidence, an On your own route, and facilitator notes. Files in `downloads/workshop/session-1/`, including an editable student handout and teacher guide. |
 | `slides-1.html`–`slides-5.html`, `guide-1.html`, `guide-2.html` | **Workshop.** Session slides with a synced presenter view (press `p`), and facilitator guides for Sessions 1 and 2. Keep join links out of both, since the site is public. |
 | `session-2.html`–`session-5.html` | **Workshop.** Make decisions visible (Nov 15), Make objects visible (Nov 22), Make learning transferable (Dec 6), and the Showcase (Dec 13), all on the Session 1 template. Session 4 picks up from the Session 3 confetti homework; its Part 3, temperatures from a text file, is Joshua Hans's and is still to be added. Files in `downloads/workshop/session-2/`–`session-5/`, each with a student handout and teacher guide. |
 | `downloads/workshop/visible-java-2026.ics` | Calendar file for the five meetings (15:00–17:00 UTC). |
 | `course.html` | Course entry for students: direct unit routes, first lesson, pacing calendar, and the Processing-to-Java connection. |
-| `library.html` | Task-based directory for comparing, translating, porting, predicting output, the loop lab, and editor setup. |
+| `library.html` | **Teaching ideas.** Tools grouped by teacher question, plus the workshop session packages with what was and wasn't run live. Session 5 is listed under reflection and professional learning. |
 | `calendar.html` | All 140 class days, week by week, for five 50-minute periods a week. Data in `assets/calendar.js`. |
 | `unit1.html` | Broad Unit 1 overview and workbook dashboard: reference visual, Java anchor, resume state, editor profile, export, and eleven typed lessons. |
 | `unit1/lesson-01.html`–`lesson-11.html` | Workbook lessons with predictions, verified projects, missions, evidence, AP transfer, optional Processing prompts, review, and assessment shapes. Data in `assets/unit1.js`; behavior in `assets/workbook.js`. |
