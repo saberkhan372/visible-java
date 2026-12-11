@@ -47,7 +47,8 @@
 
 <section id="see-it" class="ws-block"><div class="wrap stack-lg">
   <div class="stack"><span class="eyebrow">1 &middot; See it</span><h2>One square per day, and why the scale matters</h2>
-  <p><strong>A preview for you, the teacher.</strong> With students, start at <a href="#think-first">Think first</a> so they sketch the class and grid before seeing the picture. Click any square to inspect its <code>DayRecord</code> and grid coordinates, then switch between <strong>Separate scales</strong> and <strong>Shared scale</strong> to see how normalizing each year on its own hides a 13&deg;F difference.</p></div>
+  <p><strong>A preview for you, the teacher.</strong> With students, start at <a href="#think-first">Think first</a> so they sketch the class and grid before seeing the picture. Click any square to inspect its <code>DayRecord</code> and grid coordinates, then switch between <strong>Separate scales</strong> and <strong>Shared scale</strong> to see how normalizing each year on its own hides a difference of about 13&deg;F.</p>
+  <p><strong>The numbers are illustrative, not New York data.</strong> Jan 1 (36), Jan 3 (30), Jan 10 (52), Jan 24 (17), and the 17&ndash;54&deg;F range come from Joshua Hans&rsquo;s Session 4 animation. The other days, and the warmer second year, are made up for the demo.</p></div>
   <div class="tl-demo" data-temp-demo tabindex="0">
     <canvas width="700" height="320" role="img" aria-label="Grid of colored squares representing daily temperatures for January and February, with a blue-to-red color key underneath."></canvas>
     <div class="tl-controls" data-temp-controls hidden role="group" aria-label="View">
@@ -70,9 +71,8 @@
   </table></div>
 
   <details class="ws-facilitator" id="dayrecord-outline"><summary>Show the four-step structure and DayRecord outline</summary><div>
-<pre class="ws-code" data-file="temps.txt (sample lines)">
+<pre class="ws-code" data-file="temps.txt (format)">
 Jan 1 36
-Jan 2 33
 Jan 3 30
 ...
 Jan 24 17
@@ -150,7 +150,6 @@ days.add(new DayRecord(month, day, temp));
       <tr><th scope="row">Student sequence</th><td>1. Paper class diagram and memory diagram. 2. Run the starter to confirm file reading works. 3. Checkpoint 1: January only. 4. Checkpoint 2: January and February with computed min/max. 5. Checkpoint 3: full year or two-year comparison.</td></tr>
       <tr><th scope="row">Classroom time</th><td>Several 50-minute periods, paced around the three checkpoints.</td></tr>
       <tr><th scope="row">Smaller start</th><td>The <a href="labs.html#data-bars">data bars lab</a> teaches <code>Scanner</code> and file parsing on a smaller text file before introducing a custom data class.</td></tr>
-      <tr><th scope="row">Grouping</th><td>Pairs for planning <code>DayRecord</code> and tracing <code>split</code>; solo or pairs for full-year and custom-data extensions.</td></tr>
       <tr><th scope="row">AP CS A</th><td>Unit 4 (text files with <code>Scanner</code>, <code>split</code>, <code>Integer.parseInt</code>, min/max traversals, <code>ArrayList</code> analysis). <a href="ap-connections.html#temperatures">AP connections</a></td></tr>
     </tbody>
   </table></div>
@@ -172,7 +171,7 @@ days.add(new DayRecord(month, day, temp));
     <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
     <h3>Separate color scales erased the difference between years</h3>
     <p>When comparing two years side by side, computing a separate minimum and maximum for each year maps both years&rsquo; hottest days to the exact same bright red and both coldest days to the same deep blue.</p>
-    <p class="ask"><strong>Ask before the fix:</strong> If Year B was 13&deg;F warmer than Year A, why do the two pictures look almost identical?</p>
+    <p class="ask"><strong>Ask before the fix:</strong> If one year ran about 13&deg;F warmer than the other, why do the two pictures look almost identical?</p>
     <p><strong>How it became useful:</strong> finding one global minimum and maximum across both years puts them on a shared scale, making the difference visible immediately. Try switching between <strong>Separate scales</strong> and <strong>Shared scale</strong> in the <a href="#see-it">preview above</a>.</p>
   </div>
 
@@ -187,9 +186,9 @@ days.add(new DayRecord(month, day, temp));
   <div class="noticed">
     <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
     <h3>A red January means something different depending on where you live</h3>
-    <p>A teacher from Hawaii noted that a bright red square for a 54&deg;F January day in New York would surprise anyone from the islands.</p>
+    <p>A teacher in Hawaii said a red January in New York would surprise anyone from the islands.</p>
     <p class="ask"><strong>Ask the class:</strong> What does &ldquo;red&rdquo; mean on this chart: hot compared to August, or hot compared to the rest of January and February?</p>
-    <p><strong>How it became useful:</strong> the color key is part of the argument, not decoration. Choosing the range and palette shapes what a viewer takes away from the data.</p>
+    <p><strong>How it became useful:</strong> comparing a warm year with a snowy one starts a conversation about how data shapes opinions and actions.</p>
   </div>
 </div></section>
 
@@ -197,7 +196,7 @@ days.add(new DayRecord(month, day, temp));
   <div class="stack"><span class="eyebrow">7 &middot; Go further</span><h2>Where it leads</h2></div>
   <ul class="plain">
     <li><strong>Earlier project:</strong> <a href="confetti.html">Confetti</a>, where objects first moved into an <code>ArrayList</code> and were counted and removed.</li>
-    <li><strong>Teaching moves used here:</strong> <a href="teaching.html#plan">Plan on paper first</a>, <a href="teaching.html#need">Let a project create the need for an abstraction</a>, <a href="teaching.html#share">Share work at the start</a>.</li>
+    <li><strong>Teaching moves used here:</strong> <a href="teaching.html#plan">Plan on paper first</a>, <a href="teaching.html#need">Let a project create the need for an abstraction</a>.</li>
     <li><strong>AP CS A:</strong> <a href="ap-connections.html#temperatures">Unit 4 lessons on text files with <code>Scanner</code>, <code>split</code>, <code>Integer.parseInt</code>, and data analysis</a>.</li>
     <li><strong>Tools and labs:</strong> the <a href="labs.html#data-bars">data bars lab</a> for a smaller desktop/plain-Java start, and <a href="https://ethicalcs.github.io/">Ethical CS ↗</a> for data-ethics extensions.</li>
     <li><strong>Recording:</strong> Joshua Hans&rsquo;s walkthrough is in the <a href="https://youtu.be/qEpt7Do-unU">Session 4 recording</a> (<a href="https://youtu.be/qEpt7Do-unU?t=2716">Parse at 45:16 ↗</a>, <a href="https://youtu.be/qEpt7Do-unU?t=3417">Draw at 56:57 ↗</a>) and summarized in the <a href="recap-4.html">Session 4 recap</a>.</li>
@@ -212,7 +211,7 @@ days.add(new DayRecord(month, day, temp));
 </footer>
 <script src="assets/content.js"></script>
 <script src="assets/workshop.js?v=20261019a"></script>
-<script src="assets/temperatures.js?v=20261211a"></script>
+<script src="assets/temperatures.js?v=20261211b"></script>
 <script src="assets/role.js?v=20260729c"></script>
 </body>
 </html>

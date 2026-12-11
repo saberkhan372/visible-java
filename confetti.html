@@ -76,10 +76,11 @@
     <h3>In Pickcode</h3>
     <ol class="plain">
       <li>Sign in at <a href="https://app.pickcode.io/">app.pickcode.io</a>, open <strong>Sandbox</strong>, and create a new <strong>Java</strong> + <strong>Graphics</strong> project with the <strong>Processing</strong> template.</li>
-      <li>Add a new file named <code>Confetti.java</code> and paste either the <a href="#starter-class">Session 3 starter class</a> (to build from scratch) or the <a href="#session-4-class">Session 4 class</a> (to jump straight to arrays and lists).</li>
+      <li>Add a new file named <code>Confetti.java</code> and paste the <a href="#session-4-class">Session 4 class</a>. The Session 4 sketches call <code>getX()</code>, <code>fall()</code>, and <code>hasLanded()</code>, which the Session 3 starter class does not have yet. (The Session 3 starter ran with Joshua Hans&rsquo;s Times Square sketch, which is only in his invite-only Pickcode class. Use the starter class to build the class up step by step.)</li>
       <li>Open <code>Sketch.java</code> and paste the sketch methods inside <code>public class Sketch extends PApplet { &hellip; }</code>, keeping <code>size(800, 600);</code> in <code>public void settings()</code> and marking each Processing method <code>public</code>.</li>
       <li>Press the green play button. Because <code>Confetti.java</code> never calls Processing drawing commands, the exact same class works in Pickcode, the Processing editor, and plain Java.</li>
     </ol>
+    <p><strong>Not yet tested.</strong> Unlike the <a href="traffic-lights.html#pickcode">traffic light steps</a>, these Pickcode steps have not been run in a fresh project. If something looks different, <a href="teaching.html#contribute">tell us what you see</a>.</p>
   </div>
 
   <details class="ws-facilitator" id="starter-class"><summary>Show the Session 3 starter class (Confetti.java)</summary><div>
@@ -204,7 +205,7 @@ pieces.add(new Confetti( 8, 680, -200, 5));
   <div class="note">
     <p><strong>Ask:</strong> Which piece reaches the floor (<code>y + size &gt;= 600</code>) first, and on which frame? What happens in <code>ConfettiArray</code> if you delete the <code>for</code> loop inside <code>setup()</code>?</p>
   </div>
-  <p>Many students pick the fastest piece (speed 5) without noticing it starts at <code>y = -200</code>. Calculating the distance left to fall shows that piece 3 (speed 1, starting at 480) lands first on frame 108, and the console prints <code>frame 108: 1 landed</code>, <code>frame 143: 2 landed</code>, <code>frame 159: 3 landed</code>, <code>frame 174: 4 landed</code>, and <code>frame 197: 5 landed</code>.</p>
+  <p>Expect someone to pick the fastest piece (speed 5) without noticing it starts at <code>y = -200</code>. Calculating the distance left to fall shows that the piece at index 3, the fourth one added (speed 1, starting at 480), lands first on frame 108, and the console prints <code>frame 108: 1 landed</code>, <code>frame 143: 2 landed</code>, <code>frame 159: 3 landed</code>, <code>frame 174: 4 landed</code>, and <code>frame 197: 5 landed</code>.</p>
 </div></section>
 
 <section id="change-it" class="ws-block"><div class="wrap stack-lg">
@@ -234,9 +235,11 @@ int sweep() {
   </div></details>
   <h3>Extensions</h3>
   <ul class="plain">
-    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Color, drift, and window scaling.</strong> Give each piece its own RGB color, sideways drift, or spin, and pass <code>width</code> and <code>height</code> to the constructor so the scene scales to any window.</li>
+    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Color, speed, and window scaling.</strong> Give each piece its own random color, speed, and size, and pass <code>width</code> and <code>height</code> to the constructor so the scene scales to any window.</li>
+    <li><span class="evidence suggested">Suggested</span> <strong>Drift and spin.</strong> Give each piece a sideways drift or a spin of its own.</li>
     <li><span class="evidence suggested">Suggested</span> <strong>Port to plain Java.</strong> Run <code>plain-java/ConfettiModel.java</code> and <code>ConfettiModelTest.java</code> in <code>session-4-files.zip</code> to verify that the exact same <code>Confetti.java</code> produces identical console frames with no window at all.</li>
-    <li><span class="evidence reported">Reported</span> <strong>Your own context.</strong> Swap confetti for snow, fireflies, rain, or Daniel Shiffman&rsquo;s flocking particles: one class asked for many times, keeping <code>draw()</code> short.</li>
+    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Connect it to flocking.</strong> One Session 3 breakout room connected confetti to Daniel Shiffman&rsquo;s flocking sketch: one class asked for many times, keeping <code>draw()</code> short.</li>
+    <li><span class="evidence suggested">Suggested</span> <strong>Your own context.</strong> Instead of confetti, what would you make?</li>
   </ul>
 </div></section>
 
@@ -248,7 +251,6 @@ int sweep() {
       <tr><th scope="row">Student sequence</th><td>1. Let the mess happen: one piece, three copied pieces, then parallel arrays. 2. Introduce the starter <code>Confetti</code> class and add fields + <code>fall()</code>. 3. Fill a 60-piece array (and test deleting the fill loop). 4. Predict <code>LandingTrace</code> on paper, then move to <code>ArrayList</code> and <code>sweep()</code>.</td></tr>
       <tr><th scope="row">Classroom time</th><td>About one 50-minute period for the <code>Confetti</code> class, and another period for the array, <code>ArrayList</code>, and removal.</td></tr>
       <tr><th scope="row">Student directions</th><td><a href="downloads/workshop/session-4/session-4-student-handout.md">session-4-student-handout.md</a> and <a href="downloads/workshop/session-4/session-4-teacher-guide.md">session-4-teacher-guide.md</a> (editable).</td></tr>
-      <tr><th scope="row">Grouping</th><td>Pairs for predicting <code>LandingTrace</code> and debugging <code>sweep()</code>; solo or pairs for custom visual extensions.</td></tr>
       <tr><th scope="row">AP CS A</th><td>Unit 3 (class design, constructors, overloading) and Unit 4 (arrays, enhanced <code>for</code>, <code>ArrayList</code> removal). <a href="ap-connections.html#confetti">AP connections</a></td></tr>
     </tbody>
   </table></div>

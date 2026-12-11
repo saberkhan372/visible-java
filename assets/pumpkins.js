@@ -14,12 +14,9 @@
 
   let mode = "scrambled";
   let stampSize = 80;
-  let stamps = [
-    { kind: "leaf", x: 185, y: 245, angle: 34 },
-    { kind: "leaf", x: 425, y: 155, angle: 142 },
-    { kind: "leaf", x: 355, y: 295, angle: 268 },
-    { kind: "pumpkin", x: 300, y: 205, size: 80 }
-  ];
+  let stamps = [{ kind: "pumpkin", x: 300, y: 205, size: 80 }];
+  // Last pointer position over the canvas, in sketch coordinates (mouseX, mouseY).
+  let mouse = { x: 300, y: 200 };
 
   function ellipse(cx, cy, w, h, strokeOn) {
     ctx.beginPath();
@@ -92,21 +89,6 @@
     ellipse(x, y, size / 2, size, false);
   }
 
-  function drawLeafStamp(x, y, angleDeg) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angleDeg * Math.PI / 180);
-    ctx.fillStyle = "rgb(180, 75, 45)";
-    ellipse(0, 0, 44, 20, false);
-    ctx.strokeStyle = "rgb(120, 45, 25)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(-26, 0);
-    ctx.lineTo(18, 0);
-    ctx.stroke();
-    ctx.restore();
-  }
-
   function render() {
     if (mode === "scrambled") {
       drawParsonsFrame(false);
@@ -116,8 +98,7 @@
       ctx.fillStyle = "rgb(40, 50, 70)";
       ctx.fillRect(0, 0, 600, 400);
       for (const item of stamps) {
-        if (item.kind === "pumpkin") drawPumpkinStamp(item.x, item.y, item.size);
-        else drawLeafStamp(item.x, item.y, item.angle);
+        drawPumpkinStamp(item.x, item.y, item.size);
       }
     }
   }
@@ -130,24 +111,17 @@
     if (mode === "scrambled") {
       out.textContent = "ParsonsPumpkin.pde (scrambled): background(250, 235, 210) erases the stem and center ellipse above it.";
     } else if (mode === "solved") {
-      out.textContent = "ParsonsPumpkinSolution.pde (solved): background first, then ground, outer lobes, center lobe, stem, and leaf.";
+      out.textContent = "ParsonsPumpkinSolution.pde (solved): background first, then ground, outer lobes, center lobe, leaf, and stem.";
     } else {
-      out.textContent = `Stamp scene (size = ${stampSize}): click the canvas or press p to stamp a pumpkin, l for a rotated leaf, r to clear.`;
+      out.textContent = `Stamp scene (size = ${stampSize}): click the canvas, or point at it and press p, to stamp a pumpkin at the mouse. Press r to clear.`;
     }
   }
 
-  function addStamp(kind, x, y) {
+  function addStamp(x, y) {
     if (mode !== "stamp") setMode("stamp");
-    if (kind === "pumpkin") {
-      stamps.push({ kind: "pumpkin", x, y, size: stampSize });
-      render();
-      describe(`drawPumpkin(${x}, ${y}, ${stampSize});   // total stamps: ${stamps.length}`);
-    } else {
-      const angle = Math.floor(Math.random() * 360);
-      stamps.push({ kind: "leaf", x, y, angle });
-      render();
-      describe(`drawLeaf(${x}, ${y});   // rotate(radians(${angle}))   total stamps: ${stamps.length}`);
-    }
+    stamps.push({ kind: "pumpkin", x, y, size: stampSize });
+    render();
+    describe(`drawPumpkin(${x}, ${y}, ${stampSize});   // mouseX = ${x}, mouseY = ${y}; total stamps: ${stamps.length}`);
   }
 
   function setMode(nextMode) {
@@ -160,12 +134,18 @@
     describe();
   }
 
+  function trackPointer(event) {
+    const box = canvas.getBoundingClientRect();
+    mouse = {
+      x: Math.max(0, Math.min(600, Math.round((event.clientX - box.left) * 600 / box.width))),
+      y: Math.max(0, Math.min(400, Math.round((event.clientY - box.top) * 400 / box.height)))
+    };
+  }
+  canvas.addEventListener("pointermove", trackPointer);
   canvas.addEventListener("click", event => {
     if (mode !== "stamp") return;
-    const box = canvas.getBoundingClientRect();
-    const x = Math.round((event.clientX - box.left) * 600 / box.width);
-    const y = Math.round((event.clientY - box.top) * 400 / box.height);
-    addStamp("pumpkin", x, y);
+    trackPointer(event);
+    addStamp(mouse.x, mouse.y);
   });
 
   root.querySelectorAll("[data-pumpkin-mode]").forEach(btn => {
@@ -184,19 +164,10 @@
 
   const actionBtn = sel => root.querySelector(sel);
   const pBtn = actionBtn("[data-pumpkin-stamp='pumpkin']");
-  const lBtn = actionBtn("[data-pumpkin-stamp='leaf']");
   const rBtn = actionBtn("[data-pumpkin-clear]");
 
-  if (pBtn) pBtn.addEventListener("click", () => {
-    const x = 80 + Math.floor(Math.random() * 440);
-    const y = 80 + Math.floor(Math.random() * 240);
-    addStamp("pumpkin", x, y);
-  });
-  if (lBtn) lBtn.addEventListener("click", () => {
-    const x = 60 + Math.floor(Math.random() * 480);
-    const y = 60 + Math.floor(Math.random() * 280);
-    addStamp("leaf", x, y);
-  });
+  // The button has no pointer of its own, so it stamps where the pointer last was over the canvas.
+  if (pBtn) pBtn.addEventListener("click", () => addStamp(mouse.x, mouse.y));
   if (rBtn) rBtn.addEventListener("click", () => {
     stamps = [];
     render();
@@ -207,9 +178,8 @@
     if (mode !== "stamp") return;
     const k = event.key.toLowerCase();
     if (k === "p") {
-      addStamp("pumpkin", 80 + Math.floor(Math.random() * 440), 80 + Math.floor(Math.random() * 240));
-    } else if (k === "l") {
-      addStamp("leaf", 60 + Math.floor(Math.random() * 480), 60 + Math.floor(Math.random() * 280));
+      event.preventDefault();
+      addStamp(mouse.x, mouse.y);
     } else if (k === "r") {
       stamps = [];
       render();

@@ -47,14 +47,14 @@
 
 <section id="see-it" class="ws-block"><div class="wrap stack-lg">
   <div class="stack"><span class="eyebrow">1 &middot; See it</span><h2>From scrambled lines to a stamp scene</h2>
-  <p><strong>A preview for you, the teacher.</strong> With students, start at <a href="#think-first">Think first</a>, so they predict what the scrambled code draws before seeing it run. This is a browser redrawing of the Session 1 sketches with the same numbers, not the Java itself. Switch between the <strong>Scrambled</strong> puzzle, the <strong>Solved</strong> pumpkin, and the <strong>Stamp scene</strong> (click the canvas or use the buttons to stamp).</p></div>
+  <p><strong>A preview for you, the teacher.</strong> With students, start at <a href="#think-first">Think first</a>, so they predict what the scrambled code draws before seeing it run. This is a browser redrawing of the Session 1 sketches with the same numbers, not the Java itself. Switch between the <strong>Scrambled</strong> puzzle, the <strong>Solved</strong> pumpkin, and the <strong>Stamp scene</strong>. In the stamp scene, click the canvas, or point at it and press <code>p</code>, to call <code>drawPumpkin(mouseX, mouseY, size)</code> where the pointer is.</p></div>
   <div class="tl-demo" data-pumpkin-demo tabindex="0">
     <canvas width="600" height="400" role="img" aria-label="Preview of the Parsons pumpkin puzzle and the stamp scene. Use the controls below to switch modes or stamp shapes."></canvas>
     <div class="tl-controls" data-pumpkin-controls hidden role="group" aria-label="Mode">
       <button type="button" class="reveal-btn" data-pumpkin-mode="scrambled" aria-pressed="true">Scrambled</button><button type="button" class="reveal-btn" data-pumpkin-mode="solved" aria-pressed="false">Solved</button><button type="button" class="reveal-btn" data-pumpkin-mode="stamp" aria-pressed="false">Stamp scene</button>
     </div>
     <div class="tl-controls" data-pumpkin-stamp-controls hidden role="group" aria-label="Stamp controls">
-      <button type="button" class="reveal-btn" data-pumpkin-stamp="pumpkin">Stamp pumpkin (p)</button><button type="button" class="reveal-btn" data-pumpkin-stamp="leaf">Stamp leaf (l)</button><button type="button" class="reveal-btn" data-pumpkin-size="80" aria-pressed="true">Size 80</button><button type="button" class="reveal-btn" data-pumpkin-size="40" aria-pressed="false">Size 40</button><button type="button" class="reveal-btn" data-pumpkin-clear>Clear (r)</button>
+      <button type="button" class="reveal-btn" data-pumpkin-stamp="pumpkin">Stamp pumpkin (p)</button><button type="button" class="reveal-btn" data-pumpkin-size="80" aria-pressed="true">Size 80</button><button type="button" class="reveal-btn" data-pumpkin-size="40" aria-pressed="false">Size 40</button><button type="button" class="reveal-btn" data-pumpkin-clear>Clear (r)</button>
     </div>
     <output data-pumpkin-out aria-live="polite" style="white-space:pre-wrap"></output>
   </div>
@@ -80,6 +80,7 @@
       <li>Keep the <code>import</code> line, <code>public class Sketch extends PApplet {</code>, and the final <code>}</code>. Paste either starter below inside the class. In Pickcode, <code>size()</code> belongs in <code>public void settings()</code> and every Processing method needs <code>public</code>.</li>
       <li>Press the green play button at the bottom right. In the stamp scene, move the mouse over the canvas and press <code>p</code> to stamp a pumpkin.</li>
     </ol>
+    <p><strong>Not yet tested.</strong> Unlike the <a href="traffic-lights.html#pickcode">traffic light steps</a>, these Pickcode steps have not been run in a fresh project. If something looks different, <a href="teaching.html#contribute">tell us what you see</a>.</p>
   </div>
 
   <details class="ws-facilitator" id="parsons-starter"><summary>Show the Parsons pumpkin puzzle (scrambled)</summary><div>
@@ -189,7 +190,7 @@ rotate(radians(a));
     <li><span class="evidence demonstrated">Demonstrated</span> <strong>Scale for depth.</strong> Add a <code>scale</code> parameter so one method draws the same shape large in the foreground or small in the distance; whatever is stamped later lands on top.</li>
     <li><span class="evidence reported">Reported</span> <strong>Scalable star on a flag.</strong> In Joshua Hans&rsquo;s class, students reuse a scalable star method inside loops to place 50 stars on a flag.</li>
     <li><span class="evidence demonstrated">Demonstrated</span> <strong>Stamp only on the grass.</strong> Guard one key with a condition so mushrooms or trees only appear below a horizon line, opening Unit 2 conditionals before the unit formally starts.</li>
-    <li><span class="evidence suggested">Suggested</span> <strong>Move to a regular Java project.</strong> Run the sketch inside VS Code or GitHub Codespaces with a <code>main</code> method calling <code>PApplet.main()</code>, mirroring the two files Pickcode shows.</li>
+    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Move to a regular Java project (optional).</strong> One participant rebuilt the scene this way. Run the sketch inside VS Code or GitHub Codespaces with a <code>main</code> method calling <code>PApplet.main()</code>, mirroring the two files Pickcode shows.</li>
   </ul>
 </div></section>
 
@@ -235,8 +236,8 @@ drawPumpkin(width * (1/2), height * (1/2), 1);
   <div class="noticed">
     <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
     <h3>The snowman stamped down and to the right of the mouse</h3>
-    <p>A teacher added a snowman method inside a <code>translate(mouseX, mouseY)</code> block, but drew the snowman&rsquo;s circles around <code>(200, 100)</code> instead of <code>(0, 0)</code>.</p>
-    <p class="ask"><strong>Ask before the fix:</strong> Once <code>translate(mouseX, mouseY)</code> moves the origin to the pointer, where is <code>(200, 100)</code> now?</p>
+    <p>A teacher added a snowman method that calls <code>translate(x, y)</code>, but drew the snowman&rsquo;s circles around <code>(200, 100)</code> instead of <code>(0, 0)</code>.</p>
+    <p class="ask"><strong>Ask before the fix:</strong> Once <code>translate(x, y)</code> moves the origin to the pointer, where is <code>(200, 100)</code> now?</p>
     <p><strong>How it became useful:</strong> someone in the group spotted the offset immediately from the picture. Choosing one anchor point on paper and writing every other coordinate relative to <code>(0, 0)</code> (or <code>x</code> and <code>y</code>) prevents parts from drifting away once shapes move or rotate.</p>
   </div>
 
@@ -281,7 +282,7 @@ if (key == 'h') {
 </footer>
 <script src="assets/content.js"></script>
 <script src="assets/workshop.js?v=20261019a"></script>
-<script src="assets/pumpkins.js?v=20261211a"></script>
+<script src="assets/pumpkins.js?v=20261211b"></script>
 <script src="assets/role.js?v=20260729c"></script>
 </body>
 </html>

@@ -64,7 +64,7 @@
     ctx.textBaseline = "top";
     ctx.fillText(`${minT}°F`, x0, y0 + 18);
     ctx.fillText(`${maxT}°F`, x0 + width - 34, y0 + 18);
-    ctx.fillText(caption, x0 + 62, y0 + 18);
+    ctx.fillText(caption, x0, y0 + 36);
   }
 
   function render() {
@@ -78,7 +78,7 @@
       ctx.fillStyle = "#f8fafc";
       ctx.font = "14px 'Source Code Pro', monospace";
       ctx.textBaseline = "top";
-      ctx.fillText("Jan & Feb sample (one square per DayRecord, col = day - 1)", 14, 18);
+      ctx.fillText("Jan & Feb, illustrative numbers (one square per DayRecord, col = day - 1)", 14, 18);
       drawRow("Jan", JAN_A, x0, 62, cell, 17, 54, "Sample", "Jan", 0);
       drawRow("Feb", FEB_A, x0, 92, cell, 17, 54, "Sample", "Feb", 1);
       // Day ruler
