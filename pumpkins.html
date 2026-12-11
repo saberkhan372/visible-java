@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pumpkin and stamp scenes: a project — Visible Java</title>
+<meta name="description" content="Put scrambled drawing lines back in order until they match a pumpkin, then stamp pumpkins, rotated leaves, and your own shapes across a scene. A first creative coding project in Processing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@500;600;700&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261210a"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="index.html">Visible Java<span class="logo-sub">A CC Fest learning studio</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="projects.html" aria-current="true">Projects</a>
+      <a href="teaching.html">Teaching ideas</a>
+      <a href="workshop.html">Workshop</a>
+      <a href="course.html">AP course</a>
+    </nav>
+    <a href="teaching.html#contribute" class="nav-join">Share what happened <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Projects navigation">
+  <div class="wrap">
+      <a href="projects.html">All projects</a>
+      <a href="pumpkins.html" aria-current="page">Pumpkin scenes</a>
+      <a href="traffic-lights.html">Traffic lights</a>
+      <a href="confetti.html">Confetti</a>
+      <a href="temperatures.html">Temperature pictures</a>
+      <a href="projects.html#access">What you need</a>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+<section>
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <span class="eyebrow"><a href="projects.html">Projects</a> &middot; Project 1 &middot; Sequence, coordinates, methods, randomness</span>
+      <h1>Pumpkin and stamp scenes</h1>
+      <p class="lede">Put scrambled drawing lines back in order until they match a pumpkin. Then press a key to stamp a pumpkin, a rotated leaf, or a shape of your own wherever the mouse is. Along the way students meet statement order, methods with parameters, integer division, and the question every drawing raises: <strong>why did that shape appear there?</strong></p>
+      <p>Joshua Hans wrote both starters for his students. Teachers worked through them in Session 1 of the 2026 workshop and shared their stamp scenes at the start of Session 2.</p>
+    </div>
+  </div>
+</section>
+<nav class="session-jumps wrap" aria-label="On this page"><span class="eyebrow">On this page</span><a href="#see-it">See it</a><a href="#try-it">Try it</a><a href="#think-first">Think first</a><a href="#change-it">Change it</a><a href="#teach-it">Teach it</a><a href="#noticed">What we noticed</a><a href="#go-further">Go further</a></nav>
+
+<section id="see-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">1 &middot; See it</span><h2>From scrambled lines to a stamp scene</h2>
+  <p><strong>A preview for you, the teacher.</strong> With students, start at <a href="#think-first">Think first</a>, so they predict what the scrambled code draws before seeing it run. This is a browser redrawing of the Session 1 sketches with the same numbers, not the Java itself. Switch between the <strong>Scrambled</strong> puzzle, the <strong>Solved</strong> pumpkin, and the <strong>Stamp scene</strong>. In the stamp scene, click the canvas, or point at it and press <code>p</code>, to call <code>drawPumpkin(mouseX, mouseY, size)</code> where the pointer is.</p></div>
+  <div class="tl-demo" data-pumpkin-demo tabindex="0">
+    <canvas width="600" height="400" role="img" aria-label="Preview of the Parsons pumpkin puzzle and the stamp scene. Use the controls below to switch modes or stamp shapes."></canvas>
+    <div class="tl-controls" data-pumpkin-controls hidden role="group" aria-label="Mode">
+      <button type="button" class="reveal-btn" data-pumpkin-mode="scrambled" aria-pressed="true">Scrambled</button><button type="button" class="reveal-btn" data-pumpkin-mode="solved" aria-pressed="false">Solved</button><button type="button" class="reveal-btn" data-pumpkin-mode="stamp" aria-pressed="false">Stamp scene</button>
+    </div>
+    <div class="tl-controls" data-pumpkin-stamp-controls hidden role="group" aria-label="Stamp controls">
+      <button type="button" class="reveal-btn" data-pumpkin-stamp="pumpkin">Stamp pumpkin (p)</button><button type="button" class="reveal-btn" data-pumpkin-size="80" aria-pressed="true">Size 80</button><button type="button" class="reveal-btn" data-pumpkin-size="40" aria-pressed="false">Size 40</button><button type="button" class="reveal-btn" data-pumpkin-clear>Clear (r)</button>
+    </div>
+    <output data-pumpkin-out aria-live="polite" style="white-space:pre-wrap"></output>
+  </div>
+</div></section>
+
+<section id="try-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">2 &middot; Try it</span><h2>Get the starters running</h2>
+  <p>About 10 minutes, for you as the teacher. With students, start with the <a href="#think-first">Think first</a> questions before anyone runs the code.</p></div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Route</th><th>What you need</th><th>Steps</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Processing editor</strong></td><td>A free install on Windows, Mac, or Linux. No account. <a href="processing.html">Install Processing</a></td><td>Download <a href="downloads/workshop/session-1-files.zip">session-1-files.zip</a>, unzip it, and open <code>PumpkinStamp/PumpkinStamp.pde</code>. For the Parsons puzzle, paste <a href="#parsons-starter">ParsonsPumpkin.pde</a> into a new sketch with <code>size(400, 400);</code> in <code>setup()</code>.</td></tr>
+      <tr><td><strong>Pickcode</strong> (browser)</td><td>A free <a href="https://pickcode.io/">Pickcode</a> account. Works on Chromebooks unless your school blocks the site.</td><td><a href="#pickcode">Steps below</a></td></tr>
+      <tr><td><strong>No editor yet</strong></td><td>Nothing</td><td>Use the <a href="#see-it">browser demo</a> above.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="stack" id="pickcode">
+    <h3>In Pickcode</h3>
+    <ol class="plain">
+      <li>Sign in at <a href="https://app.pickcode.io/">app.pickcode.io</a>. In the left sidebar choose <strong>Sandbox</strong>, then the green <strong>New project</strong> button at the top right.</li>
+      <li>Give it a title. Set <strong>Language</strong> to <strong>Java</strong> and <strong>Project Type</strong> to <strong>Graphics</strong>. Click <strong>Choose template (optional)&hellip;</strong>, pick <strong>Processing</strong> from the Template menu, and press <strong>Create</strong>.</li>
+      <li>Leave <code>Main.java</code> alone and open <code>Sketch.java</code> from the file list (the ☰ button at the top left of the editor).</li>
+      <li>Keep the <code>import</code> line, <code>public class Sketch extends PApplet {</code>, and the final <code>}</code>. Paste either starter below inside the class. In Pickcode, <code>size()</code> belongs in <code>public void settings()</code> and every Processing method needs <code>public</code>.</li>
+      <li>Press the green play button at the bottom right. In the stamp scene, move the mouse over the canvas and press <code>p</code> to stamp a pumpkin.</li>
+    </ol>
+    <p><strong>Not yet tested.</strong> Unlike the <a href="traffic-lights.html#pickcode">traffic light steps</a>, these Pickcode steps have not been run in a fresh project. If something looks different, <a href="teaching.html#contribute">tell us what you see</a>.</p>
+  </div>
+
+  <details class="ws-facilitator" id="parsons-starter"><summary>Show the Parsons pumpkin puzzle (scrambled)</summary><div>
+<pre class="ws-code" data-file="ParsonsPumpkin.pde">
+public void draw() {
+  // unscramble these lines
+  fill(240, 130, 30);
+  rect(192, 145, 16, 35);
+  noStroke();
+  ellipse(200, 250, 130, 160);
+  background(250, 235, 210);
+  stroke(170, 80, 10);
+  ellipse(225, 160, 40, 20);
+  fill(120, 80, 50);
+  ellipse(140, 250, 120, 150);
+  noStroke();
+  strokeWeight(3);
+  fill(80, 120, 50);
+  rect(0, 320, 400, 80);
+  ellipse(260, 250, 120, 150);
+}
+</pre>
+  <p>In the desktop Processing editor, add <code>void setup() { size(400, 400); }</code> above <code>draw()</code>.</p>
+  </div></details>
+
+  <details class="ws-facilitator" id="stamp-starter"><summary>Show the stamp scene starter (PumpkinStamp.pde)</summary><div>
+<pre class="ws-code" data-file="PumpkinStamp/PumpkinStamp.pde">
+// Session 1 guided practice: a pumpkin stamp.
+// Press p to stamp a pumpkin at the mouse. drawPumpkin is a method with arguments.
+// Add your own method, and a key that calls it.
+
+void setup() {
+  size(600, 400);
+  background(40, 50, 70);
+}
+
+void draw() {
+  // draw() stays empty so every stamp stays on the screen.
+}
+
+void keyPressed() {
+  if (key == 'p') {
+    drawPumpkin(mouseX, mouseY, 80);
+  }
+}
+
+void drawPumpkin(float x, float y, float size) {
+  noStroke();
+
+  fill(70, 120, 60);
+  rect(x - size / 12, y - size * 0.65, size / 6, size / 4);
+
+  fill(240, 130, 40);
+  ellipse(x - size / 3, y, size / 2, size);
+  ellipse(x + size / 3, y, size / 2, size);
+  ellipse(x, y, size / 2, size);
+}
+</pre>
+  <p>This is the complete file from <code>downloads/workshop/session-1-files.zip</code>. Add <code>public</code> before each method and move <code>size(600, 400);</code> into <code>public void settings()</code> if pasting into Pickcode.</p>
+  </div></details>
+</div></section>
+
+<section id="think-first" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">3 &middot; Think first</span><h2>Predict before you run it</h2><p><strong>With students, start here.</strong> Hand out the code or project it before anyone presses Run or opens the preview.</p></div>
+  <div class="note">
+    <p><strong>For the Parsons pumpkin:</strong> read <code>ParsonsPumpkin.pde</code> from top to bottom. Find <code>background(250, 235, 210);</code>. What happens to the shapes drawn above that line?</p>
+    <p><strong>For the stamp scene:</strong> look at <code>drawPumpkin(mouseX, mouseY, 80);</code>. Why is <code>draw()</code> empty, and what will change if <code>80</code> becomes <code>40</code>?</p>
+  </div>
+  <p>In the puzzle, students often assume every <code>ellipse</code> and <code>rect</code> will show up somewhere on the canvas. Running it reveals that <code>background()</code> paints over everything above it, making top-to-bottom execution and layering concrete in thirty seconds.</p>
+</div></section>
+
+<section id="change-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">4 &middot; Change it</span><h2>Unscramble, then build your scene</h2></div>
+  <ol class="plain">
+    <li><strong>Solve the Parsons pumpkin.</strong> Reorder the lines of <code>draw()</code> until the picture shows an orange three-part pumpkin with a green stem and leaf sitting on brown ground.</li>
+    <li><strong>Change an argument.</strong> In <code>PumpkinStamp</code>, change <code>80</code> to <code>40</code> and check your prediction. Add a key (such as <code>r</code>) that calls <code>background(40, 50, 70);</code> to clear the canvas.</li>
+    <li><strong>Add your own method.</strong> Sketch a new object on paper around a single reference point (like <code>(0, 0)</code> or <code>(x, y)</code>), write a method for it with at least two parameters, and give it a key in <code>keyPressed()</code>.</li>
+    <li><strong>Turn the leaves.</strong> Use <code>pushMatrix()</code>, <code>translate(x, y)</code>, <code>rotate(radians(a))</code>, and <code>popMatrix()</code> with <code>Math.random()</code> so no two leaves fall at the same angle.</li>
+  </ol>
+  <details class="ws-facilitator"><summary>Show the Parsons solution and random rotation</summary><div>
+<pre class="ws-code" data-file="ParsonsPumpkinSolution.pde">
+public void draw() {
+  background(250, 235, 210);
+  strokeWeight(3);
+  fill(120, 80, 50);
+  rect(0, 320, 400, 80);
+  stroke(170, 80, 10);
+  fill(240, 130, 30);
+  ellipse(140, 250, 120, 150);
+  ellipse(260, 250, 120, 150);
+  ellipse(200, 250, 130, 160);
+  noStroke();
+  noStroke();
+  fill(80, 120, 50);
+  ellipse(225, 160, 40, 20);
+  rect(192, 145, 16, 35);
+}
+</pre>
+<pre class="ws-code" data-file="RandomRotation.pde">
+int a = (int) (Math.random() * 360);
+rotate(radians(a));
+</pre>
+  <p><code>Math.random()</code> returns a <code>double</code> from 0 up to, but not including, 1. Multiplying by 360 stretches the range, and casting to <code>int</code> drops the decimals. Processing&rsquo;s <code>random(360)</code> is shorter, while <code>Math.random()</code> is the version on the AP exam.</p>
+  </div></details>
+  <h3>Extensions</h3>
+  <ul class="plain">
+    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Scale for depth.</strong> Add a <code>scale</code> parameter so one method draws the same shape large in the foreground or small in the distance; whatever is stamped later lands on top.</li>
+    <li><span class="evidence reported">Reported</span> <strong>Scalable star on a flag.</strong> In Joshua Hans&rsquo;s class, students reuse a scalable star method inside loops to place 50 stars on a flag.</li>
+    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Stamp only on the grass.</strong> Guard one key with a condition so mushrooms or trees only appear below a horizon line, opening Unit 2 conditionals before the unit formally starts.</li>
+    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Move to a regular Java project (optional).</strong> One participant rebuilt the scene this way. Run the sketch inside VS Code or GitHub Codespaces with a <code>main</code> method calling <code>PApplet.main()</code>, mirroring the two files Pickcode shows.</li>
+  </ul>
+</div></section>
+
+<section id="teach-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">5 &middot; Teach it</span><h2>Plan the lesson</h2></div>
+  <div class="tbl-scroll"><table>
+    <tbody>
+      <tr><th scope="row">Before this</th><td>Nothing. This is a first project in Processing; students do not need conditionals or loops yet, and <code>if (key == 'p')</code> appears naturally because they want a key to do something.</td></tr>
+      <tr><th scope="row">Student sequence</th><td>1. Optional unplugged warm-up: back-to-back robot drawing to motivate coordinates. 2. <a href="#think-first">Think first</a> on the scrambled pumpkin (5 minutes). 3. Unscramble <code>ParsonsPumpkin</code> in pairs (15&ndash;20 minutes). 4. Open <code>PumpkinStamp</code>, change an argument, and add one custom method and key (1 period or more).</td></tr>
+      <tr><th scope="row">Classroom time</th><td>About 20 minutes for the Parsons puzzle, then one 50-minute period or more for the stamp scene and custom method.</td></tr>
+      <tr><th scope="row">Student directions</th><td><a href="downloads/workshop/session-1/session-1-student-handout.md">session-1-student-handout.md</a> and <a href="downloads/workshop/session-1/session-1-teacher-guide.md">session-1-teacher-guide.md</a> (editable).</td></tr>
+      <tr><th scope="row">Grouping</th><td>Pairs for the Parsons puzzle and custom methods. Visual code prompts far more conversation between partners than console output.</td></tr>
+      <tr><th scope="row">AP CS A</th><td>Unit 1 (numeric types, integer division, <code>Math.random()</code>, method contracts). <a href="ap-connections.html#pumpkins">AP connections</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Teacher notes</h3>
+  <ul class="plain">
+    <li><strong>Comment everything out first.</strong> When students get tangled in the Parsons puzzle, have them comment out every line inside <code>draw()</code> and bring lines back one at a time to see what each one draws.</li>
+    <li><strong>Paper slips before typing.</strong> Putting the scrambled lines on paper slips lets pairs argue over order before touching the editor.</li>
+    <li><strong>Why <code>draw()</code> is empty.</strong> In an animation, <code>background()</code> wipes the canvas every frame. Leaving <code>draw()</code> empty keeps every stamp on screen while still letting <code>keyPressed()</code> listen for keys.</li>
+    <li><strong><code>pushMatrix()</code> and <code>popMatrix()</code>.</strong> Wrapping <code>translate()</code>, <code>scale()</code>, and <code>rotate()</code> inside a matrix pair keeps one stamp&rsquo;s rotation from tilting every shape stamped after it.</li>
+    <li><strong><code>int</code>, <code>float</code>, and <code>double</code>.</strong> Processing drawing methods take <code>float</code>, which AP CS A does not cover. Adding <code>Math.random()</code> (a <code>double</code>) often triggers a &ldquo;possible lossy conversion&rdquo; error, the same concept that shows up when a <code>double</code> goes into an <code>int</code> on the exam.</li>
+    <li><strong>Commit on paper before AI.</strong> Having students sketch their custom shape and anchor point on graph paper first records their own decisions before any code is written.</li>
+  </ul>
+</div></section>
+
+<section id="noticed" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">6 &middot; What we noticed</span><h2>Mistakes worth putting in front of the class</h2>
+  <p>These came up in Sessions 1 and 2 when teachers built and shared their stamp scenes. Each one became a question you can ask before showing the fix.</p></div>
+
+  <div class="noticed">
+    <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
+    <h3>The pumpkin landed in the corner</h3>
+    <p>To center a pumpkin on the canvas, the call used integer division:</p>
+<pre class="ws-code" data-file="Sketch.java">
+drawPumpkin(width * (1/2), height * (1/2), 1);
+</pre>
+    <p>Instead of landing in the middle, the pumpkin appeared at <code>(0, 0)</code> in the top-left corner.</p>
+    <p class="ask"><strong>Ask before the fix:</strong> What does Java think <code>1 / 2</code> is? Why did both coordinates become zero?</p>
+    <p><strong>How it became useful:</strong> in Java, an <code>int</code> divided by an <code>int</code> is an <code>int</code>, so <code>1/2</code> evaluates to <code>0</code>. Changing it to <code>1.0/2</code> produces a <code>double</code> and leads directly into casting. A pumpkin stuck in the corner is much harder to miss than a console number that is slightly off.</p>
+  </div>
+
+  <div class="noticed">
+    <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
+    <h3>The snowman stamped down and to the right of the mouse</h3>
+    <p>A teacher added a snowman method that calls <code>translate(x, y)</code>, but drew the snowman&rsquo;s circles around <code>(200, 100)</code> instead of <code>(0, 0)</code>.</p>
+    <p class="ask"><strong>Ask before the fix:</strong> Once <code>translate(x, y)</code> moves the origin to the pointer, where is <code>(200, 100)</code> now?</p>
+    <p><strong>How it became useful:</strong> someone in the group spotted the offset immediately from the picture. Choosing one anchor point on paper and writing every other coordinate relative to <code>(0, 0)</code> (or <code>x</code> and <code>y</code>) prevents parts from drifting away once shapes move or rotate.</p>
+  </div>
+
+  <div class="noticed">
+    <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
+    <h3>Mushrooms grew in the sky</h3>
+    <p>Starting from a shared mushroom stamp in Session 2, Joshua asked how to keep mushrooms on the grass:</p>
+<pre class="ws-code" data-file="Sketch.java">
+if (key == 'h') {
+  if (mouseX &gt;= 300) {
+    drawMushroom(mouseX, mouseY, 1);
+  }
+}
+</pre>
+    <p>Mushrooms appeared on the right half of the canvas, sky included, and nowhere on the left.</p>
+    <p class="ask"><strong>Ask before the fix:</strong> Which coordinate tells you how far down the screen the mouse is, and which one tells you how far across?</p>
+    <p><strong>How it became useful:</strong> mixing up <code>mouseX</code> and <code>mouseY</code> is a common slip, and the picture gave it away immediately. Checking the grass boundary led straight into Session 2 conditionals and compound conditions.</p>
+  </div>
+
+  <div class="stack" id="variations">
+    <h3>How teachers changed the starter</h3>
+    <p>At the start of Session 2, teachers brought back a snowman, leaves that turned and changed color, a scarecrow, a mushroom, and the whole scene rebuilt as a regular Java project in VS Code. Changed this starter with your students? <a href="teaching.html#contribute">Share one change</a>, unfinished work included.</p>
+  </div>
+</div></section>
+
+<section id="go-further" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">7 &middot; Go further</span><h2>Where it leads</h2></div>
+  <ul class="plain">
+    <li><strong>Next project:</strong> keeping mushrooms on the grass opens conditionals, which leads straight to <a href="traffic-lights.html">Traffic lights</a>.</li>
+    <li><strong>Teaching moves used here:</strong> <a href="teaching.html#predict">Predict before running</a>, <a href="teaching.html#visible-error">Make an error visible</a>, <a href="teaching.html#share">Share work at the start</a>.</li>
+    <li><strong>AP CS A:</strong> <a href="ap-connections.html#pumpkins">Unit 1 lessons on numeric types, random ranges, and method contracts</a>.</li>
+    <li><strong>Tools:</strong> try &ldquo;Integer division&rdquo; in <a href="traps.html">Predict output</a>, or compare <a href="examples.html">three runnable versions</a> of simple sketches.</li>
+    <li><strong>Recordings:</strong> the Parsons pumpkin and stamp scene run in the <a href="https://youtu.be/3uQLgFw4Tqg">Session 1 recording</a> (<a href="recap-1.html">recap</a>). Teachers&rsquo; stamp scenes, the snowman offset, and the mushroom question open the <a href="https://youtu.be/TwZntkPQZAQ">Session 2 recording</a> (<a href="recap-2.html">recap</a>).</li>
+  </ul>
+</div></section>
+</main>
+<footer>
+  <div class="wrap stack-sm">
+    <p>Starters by Joshua Hans. Page drafted from the Session 1 and 2 recaps and workshop files. Participants are not named. To change or remove anything, <a href="mailto:mrkhanatndv@gmail.com?subject=Visible%20Java%20pumpkin%20scenes">email Saber</a>.</p>
+    <p><button class="reveal-btn" type="button" id="theme">Switch theme</button></p>
+  </div>
+</footer>
+<script src="assets/content.js"></script>
+<script src="assets/workshop.js?v=20261019a"></script>
+<script src="assets/pumpkins.js?v=20261211b"></script>
+<script src="assets/role.js?v=20260729c"></script>
+</body>
+</html>

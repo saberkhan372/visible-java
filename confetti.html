@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confetti: a project — Visible Java</title>
+<meta name="description" content="One falling piece of confetti, then three, then sixty in an array, then an ArrayList you can sweep. A creative coding project for classes, constructors, arrays, and ArrayList removal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@500;600;700&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261210a"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="index.html">Visible Java<span class="logo-sub">A CC Fest learning studio</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="projects.html" aria-current="true">Projects</a>
+      <a href="teaching.html">Teaching ideas</a>
+      <a href="workshop.html">Workshop</a>
+      <a href="course.html">AP course</a>
+    </nav>
+    <a href="teaching.html#contribute" class="nav-join">Share what happened <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Projects navigation">
+  <div class="wrap">
+      <a href="projects.html">All projects</a>
+      <a href="pumpkins.html">Pumpkin scenes</a>
+      <a href="traffic-lights.html">Traffic lights</a>
+      <a href="confetti.html" aria-current="page">Confetti</a>
+      <a href="temperatures.html">Temperature pictures</a>
+      <a href="projects.html#access">What you need</a>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+<section>
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <span class="eyebrow"><a href="projects.html">Projects</a> &middot; Project 3 &middot; Classes, constructors, arrays, ArrayList</span>
+      <h1>Confetti</h1>
+      <p class="lede">One falling piece of confetti, then three, then sixty in an array, then an <code>ArrayList</code> you can sweep. Copied variables and parallel arrays get messy fast, and a <code>Confetti</code> class and a list answer the question: <strong>how do we manage many things with their own behavior?</strong></p>
+      <p>Joshua Hans wrote the starter class for his students. Teachers built on it in Session 3 of the 2026 workshop and carried it into arrays, <code>ArrayList</code> removal, and plain Java in Session 4.</p>
+    </div>
+  </div>
+</section>
+<nav class="session-jumps wrap" aria-label="On this page"><span class="eyebrow">On this page</span><a href="#see-it">See it</a><a href="#try-it">Try it</a><a href="#think-first">Think first</a><a href="#change-it">Change it</a><a href="#teach-it">Teach it</a><a href="#noticed">What we noticed</a><a href="#go-further">Go further</a></nav>
+
+<section id="see-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">1 &middot; See it</span><h2>Trace five pieces, then sweep a crowd</h2>
+  <p><strong>A preview for you, the teacher.</strong> With students, start at <a href="#think-first">Think first</a> so they predict which piece lands first before seeing it run. This is a browser redrawing of the Session 4 sketches with the same numbers, not the Java itself. <strong>5-piece trace</strong> matches <code>LandingTrace</code> frame for frame; <strong>60 in an array</strong> mirrors <code>ConfettiArray</code>; <strong>Crowd + sweep</strong> lets you throw pieces and compare backward removal against the forward-loop skip bug.</p></div>
+  <div class="tl-demo" data-confetti-demo tabindex="0">
+    <canvas width="800" height="600" role="img" aria-label="Falling confetti squares on a dark blue canvas. Use the controls below to switch between the 5-piece trace, 60-piece array, and interactive crowd."></canvas>
+    <div class="tl-controls" data-confetti-controls hidden role="group" aria-label="Version">
+      <button type="button" class="reveal-btn" data-confetti-mode="trace" aria-pressed="true">5-piece trace</button><button type="button" class="reveal-btn" data-confetti-mode="array" aria-pressed="false">60 in an array</button><button type="button" class="reveal-btn" data-confetti-mode="crowd" aria-pressed="false">Crowd + sweep</button><button type="button" class="reveal-btn" data-confetti-pause aria-pressed="false">Pause</button><button type="button" class="reveal-btn" data-confetti-reset>Reset</button>
+    </div>
+    <div class="tl-controls" data-confetti-crowd-controls hidden role="group" aria-label="Crowd controls">
+      <button type="button" class="reveal-btn" data-confetti-throw>Throw 10</button><button type="button" class="reveal-btn" data-confetti-sweep="backward">Sweep backward (s)</button><button type="button" class="reveal-btn" data-confetti-sweep="forward">Sweep forward (skip bug)</button>
+    </div>
+    <output data-confetti-out aria-live="polite" style="white-space:pre-wrap"></output>
+  </div>
+</div></section>
+
+<section id="try-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">2 &middot; Try it</span><h2>Get the class and sketches running</h2>
+  <p>About 10 minutes, for you as the teacher. With students, start with the <a href="#think-first">Think first</a> questions before anyone runs the code.</p></div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Route</th><th>What you need</th><th>Steps</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Processing editor</strong></td><td>A free install on Windows, Mac, or Linux. No account. <a href="processing.html">Install Processing</a></td><td>Download <a href="downloads/workshop/session-4-files.zip">session-4-files.zip</a>, unzip it, and open <code>ConfettiArray/ConfettiArray.pde</code>, <code>LandingTrace/LandingTrace.pde</code>, or <code>ConfettiCrowd/ConfettiCrowd.pde</code>. Each folder includes <code>Confetti.java</code> in a second tab.</td></tr>
+      <tr><td><strong>Pickcode</strong> (browser)</td><td>A free <a href="https://pickcode.io/">Pickcode</a> account. Works on Chromebooks unless your school blocks the site.</td><td><a href="#pickcode">Steps below</a></td></tr>
+      <tr><td><strong>Plain Java</strong></td><td>Any Java runner or JDK. <a href="setup.html">Java setup</a></td><td>In <code>downloads/workshop/session-4-files.zip</code>, compile <code>plain-java/*.java</code> and run <code>ConfettiModel</code> (same console output as <code>LandingTrace</code>) and <code>ConfettiModelTest</code>.</td></tr>
+      <tr><td><strong>No editor yet</strong></td><td>Nothing</td><td>Use the <a href="#see-it">browser demo</a> above.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="stack" id="pickcode">
+    <h3>In Pickcode</h3>
+    <ol class="plain">
+      <li>Sign in at <a href="https://app.pickcode.io/">app.pickcode.io</a>, open <strong>Sandbox</strong>, and create a new <strong>Java</strong> + <strong>Graphics</strong> project with the <strong>Processing</strong> template.</li>
+      <li>Add a new file named <code>Confetti.java</code> and paste the <a href="#session-4-class">Session 4 class</a>. The Session 4 sketches call <code>getX()</code>, <code>fall()</code>, and <code>hasLanded()</code>, which the Session 3 starter class does not have yet. (The Session 3 starter ran with Joshua Hans&rsquo;s Times Square sketch, which is only in his invite-only Pickcode class. Use the starter class to build the class up step by step.)</li>
+      <li>Open <code>Sketch.java</code> and paste the sketch methods inside <code>public class Sketch extends PApplet { &hellip; }</code>, keeping <code>size(800, 600);</code> in <code>public void settings()</code> and marking each Processing method <code>public</code>.</li>
+      <li>Press the green play button. Because <code>Confetti.java</code> never calls Processing drawing commands, the exact same class works in Pickcode, the Processing editor, and plain Java.</li>
+    </ol>
+    <p><strong>Not yet tested.</strong> Unlike the <a href="traffic-lights.html#pickcode">traffic light steps</a>, these Pickcode steps have not been run in a fresh project. If something looks different, <a href="teaching.html#contribute">tell us what you see</a>.</p>
+  </div>
+
+  <details class="ws-facilitator" id="starter-class"><summary>Show the Session 3 starter class (Confetti.java)</summary><div>
+<pre class="ws-code" data-file="Confetti.java (Session 3 starter)">
+public class Confetti {
+
+    // Instance variable: every Confetti object gets its own size
+    private int size;
+
+    // TODO: What else does a piece of confetti need to know about itself?
+    // Ideas: x, y, speed, color (r, g, b), rotation, drift
+
+    // Constructor: runs once when a new Confetti object is created
+    // No parameters: the piece picks its own random size (3 to 15)
+    public Confetti() {
+        size = (int)(Math.random()*13+3);
+    }
+
+    // Overloaded constructor: the caller chooses the size
+    public Confetti(int s) {
+        size = s;
+    }
+
+    // Getter: lets other classes READ the size
+    public int getSize() {
+        return size;
+    }
+
+    // Setter: lets other classes CHANGE the size
+    public void setSize(int s) {
+        size = s;
+    }
+
+    // TODO: Add a fall() method that moves this piece down the screen
+
+} // end Confetti class
+</pre>
+  <p>This is Joshua Hans&rsquo;s Session 3 starter from the <a href="recap-3.html#try-this">Session 3 recap</a>. Students start by adding private <code>x</code>, <code>y</code>, and <code>speed</code> fields, getters, and a <code>fall()</code> method.</p>
+  </div></details>
+
+  <details class="ws-facilitator" id="session-4-class"><summary>Show the Session 4 class and 60-piece array sketch</summary><div>
+<pre class="ws-code" data-file="ConfettiArray/Confetti.java">
+public class Confetti {
+    private int size;
+    private int x;
+    private int y;
+    private int speed;
+    private boolean landed;
+
+    public Confetti() {
+        size = (int) (Math.random() * 13 + 3);
+        x = (int) (Math.random() * 800);
+        y = (int) (Math.random() * -600);
+        speed = (int) (Math.random() * 4 + 1);
+        landed = false;
+    }
+
+    public Confetti(int s, int startX, int startY, int startSpeed) {
+        size = s;
+        x = startX;
+        y = startY;
+        speed = startSpeed;
+        landed = false;
+    }
+
+    public int getSize() { return size; }
+    public void setSize(int s) { size = s; }
+    public int getX() { return x; }
+    public int getY() { return y; }
+    public int getSpeed() { return speed; }
+    public boolean hasLanded() { return landed; }
+
+    public void fall(int floor) {
+        if (!landed) {
+            y = y + speed;
+            if (y + size &gt;= floor) {
+                y = floor - size;
+                landed = true;
+            }
+        }
+    }
+}
+</pre>
+<pre class="ws-code" data-file="ConfettiArray/ConfettiArray.pde">
+Confetti[] pieces = new Confetti[60];
+
+void setup() {
+  size(800, 600);
+  noStroke();
+  for (int i = 0; i &lt; pieces.length; i++) {
+    pieces[i] = new Confetti();
+  }
+}
+
+void draw() {
+  background(20, 24, 60);
+  for (Confetti p : pieces) {
+    p.fall(height);
+    drawConfetti(p);
+  }
+}
+
+void drawConfetti(Confetti p) {
+  fill(255);
+  square(p.getX(), p.getY(), p.getSize());
+}
+</pre>
+  <p>Both files come directly from <code>downloads/workshop/session-4-files.zip</code>. The same <code>Confetti.java</code> runs unchanged inside <code>LandingTrace</code>, <code>ConfettiCrowd</code>, and <code>plain-java/ConfettiModel.java</code>.</p>
+  </div></details>
+</div></section>
+
+<section id="think-first" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">3 &middot; Think first</span><h2>Predict before you run it</h2><p><strong>With students, start here.</strong> Put these five lines from <code>LandingTrace.pde</code> on the board (with <code>height = 600</code>) before anyone runs the sketch.</p></div>
+<pre class="ws-code" data-file="LandingTrace/LandingTrace.pde (setup)">
+//                      size x      y  speed
+pieces.add(new Confetti(10, 120,    0, 3));
+pieces.add(new Confetti(14, 260,  300, 2));
+pieces.add(new Confetti( 6, 400, -100, 4));
+pieces.add(new Confetti(12, 540,  480, 1));
+pieces.add(new Confetti( 8, 680, -200, 5));
+</pre>
+  <div class="note">
+    <p><strong>Ask:</strong> Which piece reaches the floor (<code>y + size &gt;= 600</code>) first, and on which frame? What happens in <code>ConfettiArray</code> if you delete the <code>for</code> loop inside <code>setup()</code>?</p>
+  </div>
+  <p>Expect someone to pick the fastest piece (speed 5) without noticing it starts at <code>y = -200</code>. Calculating the distance left to fall shows that the piece at index 3, the fourth one added (speed 1, starting at 480), lands first on frame 108, and the console prints <code>frame 108: 1 landed</code>, <code>frame 143: 2 landed</code>, <code>frame 159: 3 landed</code>, <code>frame 174: 4 landed</code>, and <code>frame 197: 5 landed</code>.</p>
+</div></section>
+
+<section id="change-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">4 &middot; Change it</span><h2>From one piece to a list you can sweep</h2></div>
+  <ol class="plain">
+    <li><strong>Finish the class.</strong> Give <code>Confetti</code> private <code>x</code>, <code>y</code>, and <code>speed</code> fields, set them in both constructors, add getters, and write <code>fall(int floor)</code>.</li>
+    <li><strong>Scale to sixty.</strong> Put 60 pieces in a <code>Confetti[]</code> array: fill it with an indexed <code>for</code> loop in <code>setup()</code>, and visit each piece with an enhanced <code>for (Confetti p : pieces)</code> loop in <code>draw()</code>.</li>
+    <li><strong>Switch to an <code>ArrayList</code>.</strong> Replace the fixed array with <code>ArrayList&lt;Confetti&gt;</code> and write <code>countLanded()</code> to show how many pieces have reached the floor.</li>
+    <li><strong>Sweep landed pieces.</strong> Write a <code>sweep()</code> method called on key <code>s</code> that removes every landed piece. Try a forward loop first, watch pieces get left behind, then loop backward from <code>pieces.size() - 1</code> down to <code>0</code>.</li>
+    <li><strong>Throw a handful.</strong> In <code>mousePressed()</code>, add 10 new <code>Confetti</code> objects near the mouse so the list grows and shrinks live.</li>
+  </ol>
+  <details class="ws-facilitator"><summary>Stuck on sweep()? Show the backward loop</summary><div>
+<pre class="ws-code" data-file="ConfettiCrowd/ConfettiCrowd.pde">
+// Backward, so removing a piece never skips the one after it.
+int sweep() {
+  int removed = 0;
+  for (int i = pieces.size() - 1; i &gt;= 0; i--) {
+    if (pieces.get(i).hasLanded()) {
+      pieces.remove(i);
+      removed++;
+    }
+  }
+  return removed;
+}
+</pre>
+  <p>When you remove index <code>i</code> while walking forward, index <code>i + 1</code> shifts left into slot <code>i</code>, and <code>i++</code> jumps straight over it. Walking backward only shifts elements you have already checked.</p>
+  </div></details>
+  <h3>Extensions</h3>
+  <ul class="plain">
+    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Color, speed, and window scaling.</strong> Give each piece its own random color, speed, and size, and pass <code>width</code> and <code>height</code> to the constructor so the scene scales to any window.</li>
+    <li><span class="evidence suggested">Suggested</span> <strong>Drift and spin.</strong> Give each piece a sideways drift or a spin of its own.</li>
+    <li><span class="evidence suggested">Suggested</span> <strong>Port to plain Java.</strong> Run <code>plain-java/ConfettiModel.java</code> and <code>ConfettiModelTest.java</code> in <code>session-4-files.zip</code> to verify that the exact same <code>Confetti.java</code> produces identical console frames with no window at all.</li>
+    <li><span class="evidence demonstrated">Demonstrated</span> <strong>Connect it to flocking.</strong> One Session 3 breakout room connected confetti to Daniel Shiffman&rsquo;s flocking sketch: one class asked for many times, keeping <code>draw()</code> short.</li>
+    <li><span class="evidence suggested">Suggested</span> <strong>Your own context.</strong> Instead of confetti, what would you make?</li>
+  </ul>
+</div></section>
+
+<section id="teach-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">5 &middot; Teach it</span><h2>Plan the lesson</h2></div>
+  <div class="tbl-scroll"><table>
+    <tbody>
+      <tr><th scope="row">Before this</th><td>Animation in <code>draw()</code> and conditionals (like <a href="traffic-lights.html">Traffic lights</a>). Arrays help for the second period, but are not required to start the class.</td></tr>
+      <tr><th scope="row">Student sequence</th><td>1. Let the mess happen: one piece, three copied pieces, then parallel arrays. 2. Introduce the starter <code>Confetti</code> class and add fields + <code>fall()</code>. 3. Fill a 60-piece array (and test deleting the fill loop). 4. Predict <code>LandingTrace</code> on paper, then move to <code>ArrayList</code> and <code>sweep()</code>.</td></tr>
+      <tr><th scope="row">Classroom time</th><td>About one 50-minute period for the <code>Confetti</code> class, and another period for the array, <code>ArrayList</code>, and removal.</td></tr>
+      <tr><th scope="row">Student directions</th><td><a href="downloads/workshop/session-4/session-4-student-handout.md">session-4-student-handout.md</a> and <a href="downloads/workshop/session-4/session-4-teacher-guide.md">session-4-teacher-guide.md</a> (editable).</td></tr>
+      <tr><th scope="row">AP CS A</th><td>Unit 3 (class design, constructors, overloading) and Unit 4 (arrays, enhanced <code>for</code>, <code>ArrayList</code> removal). <a href="ap-connections.html#confetti">AP connections</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Teacher notes</h3>
+  <ul class="plain">
+    <li><strong>Start with one or two pieces.</strong> It is tempting to jump straight to 1,000 pieces because it looks great. Follow one or two in the console first so students see that piece A&rsquo;s state is independent of piece B&rsquo;s.</li>
+    <li><strong>Watch the capital letters.</strong> Have students box every capitalized name as a sign they are working with a class, and keep their own methods and variables lowercase so constructors stand out.</li>
+    <li><strong>Delete the fill loop on purpose.</strong> Showing <code>Confetti[] pieces = new Confetti[60];</code> without the setup loop triggers a <code>NullPointerException</code> immediately, making the difference between creating an array and creating the objects inside it unforgettable.</li>
+    <li><strong>Two kinds of <code>for</code> loop side by side.</strong> <code>ConfettiArray</code> uses an indexed <code>for</code> loop in <code>setup()</code> (because it assigns into slots) and an enhanced <code>for</code> loop in <code>draw()</code> (because it only visits each object).</li>
+    <li><strong>Keep the model pure Java.</strong> Because <code>Confetti.java</code> never calls Processing drawing methods, the exact same file works in Processing, Pickcode, and plain Java unit tests.</li>
+  </ul>
+</div></section>
+
+<section id="noticed" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">6 &middot; What we noticed</span><h2>Questions and bugs worth putting in front of the class</h2>
+  <p>These came up in Sessions 3 and 4 when teachers built their confetti sketches. Each one turned into a design question you can ask before showing an answer.</p></div>
+
+  <div class="noticed">
+    <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
+    <h3>Why not just use parallel arrays?</h3>
+    <p>When students learn arrays before objects, they often build one array per property: <code>x[]</code>, <code>y[]</code>, <code>size[]</code>, <code>speed[]</code>. It scales from 5 to 100 by changing one number.</p>
+    <p class="ask"><strong>Ask before the fix:</strong> What if you want to delete just the third piece, or add sideways drift to only one piece?</p>
+    <p><strong>How it became useful:</strong> with parallel arrays, removing the third piece means deleting index 2 from every array and keeping them aligned. That single question makes the <code>Confetti</code> class worth writing.</p>
+  </div>
+
+  <div class="noticed">
+    <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
+    <h3>Removing while looping forward skipped landed pieces</h3>
+    <p>When a forward loop removes every landed piece, adjacent landed pieces survive the sweep:</p>
+<pre class="ws-code" data-file="The skip bug">
+for (int i = 0; i &lt; pieces.size(); i++) {
+  if (pieces.get(i).hasLanded()) {
+    pieces.remove(i);
+  }
+}
+</pre>
+    <p class="ask"><strong>Ask before the fix:</strong> If indices 2 and 3 have both landed, what sits at index 2 right after <code>pieces.remove(2)</code>, and what index does the loop check next?</p>
+    <p><strong>How it became useful:</strong> trying <strong>Sweep forward (skip bug)</strong> in the demo above leaves gold squares sitting on the floor, making the left-shift visible before students ever see it on an AP free-response question.</p>
+  </div>
+
+  <div class="noticed">
+    <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
+    <h3>Should a piece draw itself?</h3>
+    <p>One participant moved <code>display()</code> inside <code>Confetti.java</code> by passing <code>this</code> (the sketch) into <code>new Confetti(this)</code>, while another kept drawing in <code>Sketch.java</code> and data in <code>Confetti.java</code>.</p>
+    <p class="ask"><strong>Ask before deciding:</strong> What is <code>this</code> referencing in <code>setup()</code>, and what do you gain or lose when a data class depends on Processing?</p>
+    <p><strong>How it became useful:</strong> comparing both designs lets students see the separation between a model (which can run in plain Java tests) and a view (which paints to a canvas).</p>
+  </div>
+
+  <div class="stack" id="variations">
+    <h3>How teachers changed the starter</h3>
+    <p>Teachers brought back random colors, speeds, and sizes over the Times Square scene, scaling helpers (<code>sx()</code>, <code>sy()</code>, <code>sz()</code>) so the scene fit any window size, and a <code>display()</code> method inside <code>Confetti</code>. Changed this starter with your students? <a href="teaching.html#contribute">Share one change</a>, unfinished work included.</p>
+  </div>
+</div></section>
+
+<section id="go-further" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">7 &middot; Go further</span><h2>Where it leads</h2></div>
+  <ul class="plain">
+    <li><strong>Next project:</strong> once objects live in an <code>ArrayList</code>, <a href="temperatures.html">Temperature pictures</a> fills that list from a real text file with <code>Scanner</code>.</li>
+    <li><strong>Earlier project:</strong> <a href="traffic-lights.html">Traffic lights</a>, where a pile of booleans and state variables first made the case for objects.</li>
+    <li><strong>Teaching moves used here:</strong> <a href="teaching.html#need">Let a project create the need for an abstraction</a>, <a href="teaching.html#one-object">Follow one object first</a>, <a href="teaching.html#predict">Predict before running</a>.</li>
+    <li><strong>AP CS A:</strong> <a href="ap-connections.html#confetti">Unit 3 and Unit 4 lessons on classes, arrays, enhanced <code>for</code>, and <code>ArrayList</code> removal</a>.</li>
+    <li><strong>Tools:</strong> the <a href="demos.html">ArrayList removal step demo</a> and <a href="port.html">Port a sketch</a>.</li>
+    <li><strong>Recordings:</strong> the starter class and Joshua Davis&rsquo;s talk are in the <a href="https://youtu.be/eLbCwO9hRSQ">Session 3 recording</a> (<a href="recap-3.html">recap</a>). Lists of confetti and the skip bug open the <a href="https://youtu.be/qEpt7Do-unU">Session 4 recording</a> (<a href="recap-4.html">recap</a>).</li>
+  </ul>
+</div></section>
+</main>
+<footer>
+  <div class="wrap stack-sm">
+    <p>Starter by Joshua Hans; Session 4 sketches and plain Java model from the Visible Java workshop. Page drafted from the Session 3 and 4 recaps and workshop files. Participants are not named. To change or remove anything, <a href="mailto:mrkhanatndv@gmail.com?subject=Visible%20Java%20confetti">email Saber</a>.</p>
+    <p><button class="reveal-btn" type="button" id="theme">Switch theme</button></p>
+  </div>
+</footer>
+<script src="assets/content.js"></script>
+<script src="assets/workshop.js?v=20261019a"></script>
+<script src="assets/confetti.js?v=20261211a"></script>
+<script src="assets/role.js?v=20260729c"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = {"index.html"}
-PROJECTS = {"projects.html", "traffic-lights.html"}
+PROJECTS = {"projects.html", "pumpkins.html", "traffic-lights.html", "confetti.html", "temperatures.html"}
 TEACHING = {"teaching.html", "library.html", "labs.html", "demos.html", "examples.html", "translate.html", "port.html", "traps.html", "loop-lab.html", "setup.html"}
 WORKSHOP = {"workshop.html", "camp.html", "processing.html", "readiness.html", "about.html", "guide-1.html", "guide-2.html", "recap-1.html", "recap-2.html", "recap-3.html", "recap-4.html", *[f"session-{n}.html" for n in range(1, 6)]}
 
@@ -34,7 +34,7 @@ def header(path):
     primary = "\n      ".join(link(target, label, label == area) for target, label in
                               [("projects.html", "Projects"), ("teaching.html", "Teaching ideas"), ("workshop.html", "Workshop"), ("course.html", "AP course")])
     if area == "Projects":
-        secondary = [("projects.html", "All projects"), ("projects.html#pumpkins", "Pumpkin scenes"), ("traffic-lights.html", "Traffic lights"), ("projects.html#confetti", "Confetti"), ("projects.html#temperatures", "Temperature pictures"), ("projects.html#access", "What you need")]
+        secondary = [("projects.html", "All projects"), ("pumpkins.html", "Pumpkin scenes"), ("traffic-lights.html", "Traffic lights"), ("confetti.html", "Confetti"), ("temperatures.html", "Temperature pictures"), ("projects.html#access", "What you need")]
     elif area == "Teaching ideas":
         secondary = [("teaching.html", "Teaching moves"), ("library.html", "Tools by question"), ("setup.html", "Java setup"), ("teaching.html#contribute", "Share what happened")]
     elif area == "Workshop":

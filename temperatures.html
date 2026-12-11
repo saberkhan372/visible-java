@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperature pictures: a project — Visible Java</title>
+<meta name="description" content="Read a year of daily temperatures from a text file with Scanner, make each day a DayRecord object, and color one square per day from coldest blue to hottest red.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@500;600;700&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261210a"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="index.html">Visible Java<span class="logo-sub">A CC Fest learning studio</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="projects.html" aria-current="true">Projects</a>
+      <a href="teaching.html">Teaching ideas</a>
+      <a href="workshop.html">Workshop</a>
+      <a href="course.html">AP course</a>
+    </nav>
+    <a href="teaching.html#contribute" class="nav-join">Share what happened <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Projects navigation">
+  <div class="wrap">
+      <a href="projects.html">All projects</a>
+      <a href="pumpkins.html">Pumpkin scenes</a>
+      <a href="traffic-lights.html">Traffic lights</a>
+      <a href="confetti.html">Confetti</a>
+      <a href="temperatures.html" aria-current="page">Temperature pictures</a>
+      <a href="projects.html#access">What you need</a>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+<section>
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <span class="eyebrow"><a href="projects.html">Projects</a> &middot; Project 4 &middot; Files, Scanner, parsing, data classes, representation</span>
+      <h1>Temperature pictures</h1>
+      <p class="lede">Read daily temperatures from a text file, make each day a <code>DayRecord</code> object, and color one square per day from coldest blue to hottest red. Along the way students meet <code>Scanner</code>, <code>split</code>, <code>Integer.parseInt</code>, finding extremes, and the question every visualization raises: <strong>what does this data show, and what might the picture hide?</strong></p>
+      <p>Joshua Hans built this project for his students and walked through its four steps in Session 4 of the 2026 workshop.</p>
+    </div>
+  </div>
+</section>
+<nav class="session-jumps wrap" aria-label="On this page"><span class="eyebrow">On this page</span><a href="#see-it">See it</a><a href="#try-it">Try it</a><a href="#think-first">Think first</a><a href="#change-it">Change it</a><a href="#teach-it">Teach it</a><a href="#noticed">What we noticed</a><a href="#go-further">Go further</a></nav>
+
+<section id="see-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">1 &middot; See it</span><h2>One square per day, and why the scale matters</h2>
+  <p><strong>A preview for you, the teacher.</strong> With students, start at <a href="#think-first">Think first</a> so they sketch the class and grid before seeing the picture. Click any square to inspect its <code>DayRecord</code> and grid coordinates, then switch between <strong>Separate scales</strong> and <strong>Shared scale</strong> to see how normalizing each year on its own hides a difference of about 13&deg;F.</p>
+  <p><strong>The numbers are illustrative, not New York data.</strong> Jan 1 (36), Jan 3 (30), Jan 10 (52), Jan 24 (17), and the 17&ndash;54&deg;F range come from Joshua Hans&rsquo;s Session 4 animation. The other days, and the warmer second year, are made up for the demo.</p></div>
+  <div class="tl-demo" data-temp-demo tabindex="0">
+    <canvas width="700" height="320" role="img" aria-label="Grid of colored squares representing daily temperatures for January and February, with a blue-to-red color key underneath."></canvas>
+    <div class="tl-controls" data-temp-controls hidden role="group" aria-label="View">
+      <button type="button" class="reveal-btn" data-temp-mode="starter" aria-pressed="true">Jan &amp; Feb (starter)</button><button type="button" class="reveal-btn" data-temp-mode="separate" aria-pressed="false">Two years, separate scales</button><button type="button" class="reveal-btn" data-temp-mode="shared" aria-pressed="false">Two years, shared scale</button>
+    </div>
+    <output data-temp-out aria-live="polite" style="white-space:pre-wrap"></output>
+  </div>
+</div></section>
+
+<section id="try-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">2 &middot; Try it</span><h2>Get the starter running</h2>
+  <p>About 10 minutes, for you as the teacher. The public Pickcode starter already reads <code>temps.txt</code> and draws the color key along the bottom, leaving four TODOs in <code>Sketch.java</code>.</p></div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Route</th><th>What you need</th><th>Steps</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Pickcode</strong> (browser)</td><td>A free <a href="https://pickcode.io/">Pickcode</a> account (sign in to save your own copy). Works on Chromebooks unless your school blocks the site.</td><td>Open Joshua Hans&rsquo;s <a href="https://app.pickcode.io/project/cmxc23fuab6rg17reu9bnd324">public temperature starter ↗</a> and press Run. Every line of <code>temps.txt</code> prints to the console and the color key draws along the bottom.</td></tr>
+      <tr><td><strong>Processing / Plain Java</strong> (smaller start)</td><td>A free install of <a href="processing.html">Processing</a> or any Java runner (<a href="setup.html">Java setup</a>).</td><td>Start with the <a href="labs.html#data-bars">data bars lab</a>, which reads a small text file into a bar chart one line at a time, with both Processing and plain-Java versions.</td></tr>
+      <tr><td><strong>No editor yet</strong></td><td>Nothing</td><td>Use the <a href="#see-it">browser demo</a> above.</td></tr>
+    </tbody>
+  </table></div>
+
+  <details class="ws-facilitator" id="dayrecord-outline"><summary>Show the four-step structure and DayRecord outline</summary><div>
+<pre class="ws-code" data-file="temps.txt (format)">
+Jan 1 36
+Jan 3 30
+...
+Jan 24 17
+</pre>
+<pre class="ws-code" data-file="DayRecord.java">
+public class DayRecord {
+    private String month;
+    private int day;
+    private int temperature;
+
+    public DayRecord(String month, int day, int temperature) {
+        this.month = month;
+        this.day = day;
+        this.temperature = temperature;
+    }
+
+    public String getMonth() {
+        return month;
+    }
+
+    public int getDay() {
+        return day;
+    }
+
+    public int getTemperature() {
+        return temperature;
+    }
+}
+</pre>
+  <p>Notice there are no setters: January 24&rsquo;s temperature never changes once it is recorded. Keeping fields <code>private</code> with getters matches AP CS A free-response Question 2.</p>
+  </div></details>
+</div></section>
+
+<section id="think-first" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">3 &middot; Think first</span><h2>Plan the class and grid on paper</h2><p><strong>With students, start here.</strong> Show one line from <code>temps.txt</code> (<code>Jan 24 17</code>) before anyone opens the editor.</p></div>
+  <div class="note">
+    <p><strong>1. Sketch the class:</strong> what three private fields does <code>DayRecord</code> need, what types should they have, and why does it need getters but no setters?</p>
+    <p><strong>2. Sketch the grid:</strong> if each month is a row (January is row 0, February is row 1) and each day is a column, which row and column hold <code>Jan 3 30</code>? Why is the column <code>day - 1</code>?</p>
+  </div>
+  <p>Sketching the data structure and coordinate mapping on paper first keeps students from guessing at off-by-one column positions or storing the day and temperature as <code>String</code>s that cannot be compared numerically.</p>
+</div></section>
+
+<section id="change-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">4 &middot; Change it</span><h2>Four TODOs from text file to picture</h2></div>
+  <ol class="plain">
+    <li><strong>TODO 1, parse.</strong> Split each line on the space with <code>line.split(" ")</code>. Keep the month as a <code>String</code>, turn the day and temperature into numbers with <code>Integer.parseInt</code>, and create a new <code>DayRecord</code>.</li>
+    <li><strong>TODO 2, store.</strong> Write <code>DayRecord.java</code> in its own file, uncomment the <code>ArrayList&lt;DayRecord&gt;</code>, and add each parsed record to the list.</li>
+    <li><strong>TODO 3, find the extremes.</strong> Replace the starter&rsquo;s placeholder range (17&deg;F to 54&deg;F) with a method that loops through the list to find the real minimum and maximum temperatures, and call it in <code>setup()</code>.</li>
+    <li><strong>TODO 4, draw.</strong> Loop through the list. Set the column to <code>day - 1</code>, the row to 0 for January and 1 for February, and the fill to <code>tempColor(temperature)</code>. Draw one square per day.</li>
+  </ol>
+  <details class="ws-facilitator"><summary>Stuck on parsing one line? Show one way</summary><div>
+<pre class="ws-code" data-file="Parsing one line from temps.txt">
+String[] parts = line.split(" ");
+String month = parts[0];
+int day = Integer.parseInt(parts[1]);
+int temp = Integer.parseInt(parts[2]);
+days.add(new DayRecord(month, day, temp));
+</pre>
+  <p>The <code>int</code> primitive has no methods of its own, so Java&rsquo;s <code>Integer</code> wrapper class provides <code>Integer.parseInt</code> to convert text into a number you can compare.</p>
+  </div></details>
+  <h3>Extensions</h3>
+  <ul class="plain">
+    <li><span class="evidence reported">Reported</span> <strong>Full-year grids.</strong> In Joshua Hans&rsquo;s class, students extended the two-month starter to all twelve months (January through December) in checkpoints.</li>
+    <li><span class="evidence reported">Reported</span> <strong>Compare two years.</strong> Find the minimum and maximum across both years together so both grids share one color scale.</li>
+    <li><span class="evidence suggested">Suggested</span> <strong>Your own data.</strong> Swap in temperatures for your own town, local rainfall, or sensor readings from an Arduino project, then ask the Session 4 traversal question: &ldquo;How many days were above a temperature you choose?&rdquo;</li>
+    <li><span class="evidence suggested">Suggested</span> <strong>Data and ethics.</strong> Pair the grid with <a href="https://ethicalcs.github.io/">Ethical CS ↗</a> to discuss what happens downstream when real-world data arrives messy, incomplete, or differently formatted.</li>
+  </ul>
+</div></section>
+
+<section id="teach-it" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">5 &middot; Teach it</span><h2>Plan the lesson</h2></div>
+  <div class="tbl-scroll"><table>
+    <tbody>
+      <tr><th scope="row">Before this</th><td>Writing a class and traversing an <code>ArrayList</code> (like <a href="confetti.html">Confetti</a>). Joshua Hans teaches this after about two months of objects.</td></tr>
+      <tr><th scope="row">Student sequence</th><td>1. Paper class diagram and memory diagram. 2. Run the starter to confirm file reading works. 3. Checkpoint 1: January only. 4. Checkpoint 2: January and February with computed min/max. 5. Checkpoint 3: full year or two-year comparison.</td></tr>
+      <tr><th scope="row">Classroom time</th><td>Several 50-minute periods, paced around the three checkpoints.</td></tr>
+      <tr><th scope="row">Smaller start</th><td>The <a href="labs.html#data-bars">data bars lab</a> teaches <code>Scanner</code> and file parsing on a smaller text file before introducing a custom data class.</td></tr>
+      <tr><th scope="row">AP CS A</th><td>Unit 4 (text files with <code>Scanner</code>, <code>split</code>, <code>Integer.parseInt</code>, min/max traversals, <code>ArrayList</code> analysis). <a href="ap-connections.html#temperatures">AP connections</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Teacher notes</h3>
+  <ul class="plain">
+    <li><strong>Trust a helper method.</strong> Students call <code>tempColor()</code> without writing it, mirroring the &ldquo;implementation not shown&rdquo; helpers that appear on AP CS A free-response questions.</li>
+    <li><strong>Carry the traversal over from Confetti.</strong> &ldquo;How many pieces have landed?&rdquo; becomes &ldquo;How many days were above a temperature you choose?&rdquo; The loop, counter, and <code>if</code> stay the same; only the class, list, and condition change.</li>
+    <li><strong><code>DayRecord</code> is an ordinary class.</strong> Java&rsquo;s <code>record</code> keyword is not in AP CS A, so writing out the private fields, constructor, and getters builds directly toward FRQ Question 2.</li>
+    <li><strong><code>try</code>/<code>catch</code> and messy input.</strong> Opening a file in Java requires handling a checked exception, and nothing automatically guarantees that a line&rsquo;s day or temperature is a valid integer.</li>
+    <li><strong>Pickcode history.</strong> In Pickcode, opening the file menu and choosing <strong>View History</strong> lets students restore an earlier version and lets teachers see large pastes.</li>
+  </ul>
+</div></section>
+
+<section id="noticed" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">6 &middot; What we noticed</span><h2>Questions worth putting in front of the class</h2>
+  <p>These came up during Joshua Hans&rsquo;s Session 4 walkthrough and discussion. Each one turns a technical detail into a conversation about data.</p></div>
+
+  <div class="noticed">
+    <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
+    <h3>Separate color scales erased the difference between years</h3>
+    <p>When comparing two years side by side, computing a separate minimum and maximum for each year maps both years&rsquo; hottest days to the exact same bright red and both coldest days to the same deep blue.</p>
+    <p class="ask"><strong>Ask before the fix:</strong> If one year ran about 13&deg;F warmer than the other, why do the two pictures look almost identical?</p>
+    <p><strong>How it became useful:</strong> finding one global minimum and maximum across both years puts them on a shared scale, making the difference visible immediately. Try switching between <strong>Separate scales</strong> and <strong>Shared scale</strong> in the <a href="#see-it">preview above</a>.</p>
+  </div>
+
+  <div class="noticed">
+    <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
+    <h3>Real data does not fit a neat rectangle</h3>
+    <p>February has 28 days (or 29 in a leap year), January has 31, and US and UK dates put the month and day in different orders. A single stray line in <code>temps.txt</code> can break <code>Integer.parseInt</code>.</p>
+    <p class="ask"><strong>Ask before the fix:</strong> What assumptions is our parser making about every line in the file, and what happens if one line breaks them?</p>
+    <p><strong>How it became useful:</strong> much of computer science is checking whether data arrives in the form an algorithm expects, and noticing how upstream data mistakes travel downstream.</p>
+  </div>
+
+  <div class="noticed">
+    <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
+    <h3>A red January means something different depending on where you live</h3>
+    <p>A teacher in Hawaii said a red January in New York would surprise anyone from the islands.</p>
+    <p class="ask"><strong>Ask the class:</strong> What does &ldquo;red&rdquo; mean on this chart: hot compared to August, or hot compared to the rest of January and February?</p>
+    <p><strong>How it became useful:</strong> comparing a warm year with a snowy one starts a conversation about how data shapes opinions and actions.</p>
+  </div>
+</div></section>
+
+<section id="go-further" class="ws-block"><div class="wrap stack-lg">
+  <div class="stack"><span class="eyebrow">7 &middot; Go further</span><h2>Where it leads</h2></div>
+  <ul class="plain">
+    <li><strong>Earlier project:</strong> <a href="confetti.html">Confetti</a>, where objects first moved into an <code>ArrayList</code> and were counted and removed.</li>
+    <li><strong>Teaching moves used here:</strong> <a href="teaching.html#plan">Plan on paper first</a>, <a href="teaching.html#need">Let a project create the need for an abstraction</a>.</li>
+    <li><strong>AP CS A:</strong> <a href="ap-connections.html#temperatures">Unit 4 lessons on text files with <code>Scanner</code>, <code>split</code>, <code>Integer.parseInt</code>, and data analysis</a>.</li>
+    <li><strong>Tools and labs:</strong> the <a href="labs.html#data-bars">data bars lab</a> for a smaller desktop/plain-Java start, and <a href="https://ethicalcs.github.io/">Ethical CS ↗</a> for data-ethics extensions.</li>
+    <li><strong>Recording:</strong> Joshua Hans&rsquo;s walkthrough is in the <a href="https://youtu.be/qEpt7Do-unU">Session 4 recording</a> (<a href="https://youtu.be/qEpt7Do-unU?t=2716">Parse at 45:16 ↗</a>, <a href="https://youtu.be/qEpt7Do-unU?t=3417">Draw at 56:57 ↗</a>) and summarized in the <a href="recap-4.html">Session 4 recap</a>.</li>
+  </ul>
+</div></section>
+</main>
+<footer>
+  <div class="wrap stack-sm">
+    <p>Project and Pickcode starter by Joshua Hans. Page drafted from the Session 4 recap and workshop files. Participants are not named. To change or remove anything, <a href="mailto:mrkhanatndv@gmail.com?subject=Visible%20Java%20temperature%20pictures">email Saber</a>.</p>
+    <p><button class="reveal-btn" type="button" id="theme">Switch theme</button></p>
+  </div>
+</footer>
+<script src="assets/content.js"></script>
+<script src="assets/workshop.js?v=20261019a"></script>
+<script src="assets/temperatures.js?v=20261211b"></script>
+<script src="assets/role.js?v=20260729c"></script>
+</body>
+</html>
