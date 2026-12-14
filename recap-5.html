@@ -52,6 +52,16 @@
 </section>
 
 <section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">The first forty minutes</span><h2>Three years of temperature, in two months each</h2><p>Three participants shared Joshua Hans&rsquo;s <a href="temperatures.html">temperature project</a> from the Session 4 assignment. All three hit the same snag first: the data file did not come along when they copied the Pickcode starter, so each of them rebuilt <code>temps.txt</code>, some with help from AI. Joshua Hans planned to ask Charlie Meyer about it.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+<figure style="margin:0">
+<img src="assets/recap-5/january-grid.jpeg" width="1100" height="840" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="A Pickcode sketch window: one row of 31 squares for January, shading from purple and red on warmer days to blue on the coldest days near the end of the month, above a blue-to-red color key labeled 17°F and 54°F.">
+<figcaption style="margin-top:8px;font-size:15px">A participant&rsquo;s January: one square per day, colored by <code>tempColor()</code> on the 17&deg;F to 54&deg;F scale.</figcaption>
+</figure>
+<figure style="margin:0">
+<img src="assets/recap-5/stacked-squares.jpeg" width="1100" height="696" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="A Pickcode sketch window with only two squares in the top-left corner, one for each month row, above the blue-to-red color key. Every day&rsquo;s square was drawn in the same spot.">
+<figcaption style="margin-top:8px;font-size:15px">The classic bug: every day drawn in the same spot, so two months look like two squares. Printing the x positions found it.</figcaption>
+</figure>
+</div>
 <h3>Read, parse, and a record</h3>
 <ul class="plain">
 <li><strong>How one teacher uses AI.</strong> &ldquo;Walk me through how I would do this, without giving me the code.&rdquo; He tried each step himself first.</li>
@@ -76,6 +86,11 @@
 <p>No. A participant from the UK asked, and the answer was that the exam is plain Java on paper, multiple choice and free response, and students never run code. Saber: no question will ask students to put a rectangle on a canvas. Processing helps students see and think about what their code is doing. And since you cannot really use data without visualizing it, data is where Processing fits most naturally, even though the exam does not ask for it.</p>
 <h3>Joshua Hans&rsquo;s next lesson</h3>
 <p>Joshua Hans previewed a lesson for the next day. Students get a random array of grays from 0 to 255, maybe five to start, and draw each as a rectangle. The goal is to put them in order from darkest to lightest, which means writing their first swap with a third variable so no value is lost. In HSB color mode, the reward could be a rainbow. He will formalize sorting when he is back, and then move into <a href="confetti.html">confetti</a> before winter break.</p>
+<figure style="margin:0">
+<img src="assets/recap-5/selection-swap.jpeg" width="1100" height="492" loading="lazy" style="display:block;width:100%;max-width:760px;height:auto;border-radius:8px" alt="A slide titled Trace the starter code: a moveSmallestToFront method finds minIndex in a loop, then swaps with a temp variable. Beside it, the array shades = {180, 40, 220, 90, 15} drawn as five gray boxes, with questions: What is minIndex when the loop ends? Write the array after the swap. Remove the line with temp. What goes wrong?">
+<figcaption style="margin-top:8px;font-size:15px">Joshua Hans&rsquo;s entrance task: trace a swap on an array of grays before opening the starter code.</figcaption>
+</figure>
+
 </div></section>
 
 <section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">With Saber</span><h2>Keeping the work going</h2><p>Saber laid out a few threads and invited everyone to respond.</p></div>
@@ -102,6 +117,10 @@
 </div></section>
 
 <section id="guest" class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">Guest</span><h2>Charlie Meyer: building Pickcode</h2><p>Joshua Hans introduced <a href="https://pickcode.io/">Pickcode ↗</a>&rsquo;s co-founder, calling in from Cambridge, Massachusetts, as the person who made this workshop possible: participants from around the world shared and ran code together in his editor all along.</p></div>
+<figure style="margin:0">
+<img src="assets/recap-5/charlie-meyer.jpeg" width="1100" height="618" loading="lazy" style="display:block;width:100%;max-width:480px;height:auto;border-radius:8px" alt="Charlie Meyer on Zoom, smiling, in a room with a window and a bookshelf.">
+<figcaption style="margin-top:8px;font-size:15px">Charlie Meyer, co-founder of Pickcode, talking with the group.</figcaption>
+</figure>
 <ul class="plain">
 <li><strong>From teaching to a tool.</strong> Charlie studied computer science, worked as a software engineer, then earned a master&rsquo;s in teaching computer science. He taught for two years outside Boston: intro Python, mostly for ninth graders, and AP Java in his second year. With 25 computers, he recruited 26 students so he could run two sections of 13.</li>
 <li><strong>Why &ldquo;Pickcode&rdquo;.</strong> His first prototype was a drag-and-drop language for the move from blocks to text: anywhere you would choose a variable or a method, you pick it from a menu, because recognition is easier than recall. It is still in Pickcode as Pickcode Visual Language, under Other in the language menu.</li>
