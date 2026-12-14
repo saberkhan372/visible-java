@@ -51,7 +51,7 @@
       <figure style="margin:0"><img src="assets/recap-4/student-grid.jpeg" width="1012" height="812" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px" alt="A year of temperatures as a grid: one row per month, one square per day, blue in winter and red in summer."><figcaption style="margin-top:8px;font-size:15px">Sessions 4 and 5: temperatures.</figcaption></figure>
     </div>
     <div class="note">
-      <p><strong>About this recap:</strong> it is built from the five session recaps and recordings, and adds no new sources. Participants are not named on this page. If you would like anything changed or removed, <a href="mailto:mrkhanatndv@gmail.com?subject=Visible%20Java%20recap">email Saber</a>.</p>
+      <p><strong>About this recap:</strong> it is built from the five Notion session recaps and the five site recaps, which were themselves drafted from the session transcripts and chat. It adds no new sources. Participants are not named on this page. If you would like anything changed or removed, <a href="mailto:mrkhanatndv@gmail.com?subject=Visible%20Java%20recap">email Saber</a>.</p>
     </div>
   </div>
 </section>
@@ -73,9 +73,9 @@
 <p>The sessions followed the order of an AP CS A year, one short look at each pivotal moment: statements, numbers, and methods (Unit 1), decisions (Unit 2), classes and objects (Unit 3), and lists and data (Unit 4). Each session would have a check-in, a concept, guided practice, and a guest. Session 5 was set aside for reflection and professional learning rather than a classroom activity. We said from the start that this is not the same as a 40-hour College Board summer institute.</p>
 <h3>What happened live</h3>
 <ul class="plain">
-<li><strong>Shared work became the core.</strong> From Session 2 on, each session opened with 25 to 40 minutes of what people had made since the last one. Those shares kept raising the next idea before the mini-lecture did. In Session 3, the traffic lights made the case for objects before anyone said the word. In Session 4, the confetti raised where drawing code should live and why you would keep pieces in a list.</li>
+<li><strong>Homework shares became a recurring starting point for teaching.</strong> From Session 2 on, each session opened with 25 to 40 minutes of what people had made since the last one. Those shares kept raising the next idea before the mini-lecture did. In Session 3, the traffic lights made the case for objects before anyone said the word. In Session 4, the confetti raised where drawing code should live and why you would keep pieces in a list.</li>
 <li><strong>Something was always left for the session page.</strong> Session 1 skipped the ball tracing and the plain Java transfer. Session 2 did not reach loops. Session 3 did not run the Light class steps. Session 4 got through the first part of the slides and the temperature walkthrough, with no work time. Session 5 skipped the planned reflection, the &ldquo;What we heard&rdquo; slide, and the critique protocol. All of it is still on the <a href="workshop.html#sessions">session pages</a>.</li>
-<li><strong>Breakout rooms ran twice.</strong> They did not happen in Session 1. They worked in Sessions 2 and 3, with one room coding and one talking through the algorithm first.</li>
+<li><strong>Breakout rooms ran twice.</strong> They did not happen in Session 1. In Session 2, one room coded while the other talked through the algorithm first. In Session 3, the rooms discussed moving drawing code into a method on the Confetti class and connecting confetti to flocking and data structures.</li>
 <li><strong>Session 5 became a conversation.</strong> It was replanned as reflection, CC Fest, a community example, and a guest. Live, it ran as three temperature shares, an open discussion about keeping the work going, and Charlie Meyer&rsquo;s half hour.</li>
 </ul>
 </div></section>
@@ -90,15 +90,16 @@
 <p><a href="ap-connections.html">AP connections</a> maps each project to the units and free-response questions it touches.</p>
 </div></section>
 
-<section id="noticed" class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">Across the five sessions</span><h2>What we noticed, and how sure we are</h2><p>Each point is labeled by the kind of evidence behind it. <strong>Demonstrated</strong> means it happened on screen during a session. <strong>Reported</strong> means a teacher described it from their own classroom. <strong>Suggested</strong> means it is an idea that has not been tried yet. None of this is a study. It is what a small group saw and said.</p></div>
+<section id="noticed" class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">Across the five sessions</span><h2>What we noticed, and how sure we are</h2><p>Each point is labeled by the kind of evidence behind it. <strong>Demonstrated</strong> means it happened on screen during a session. <strong>Reported</strong> means a teacher described it from their own work or classroom. <strong>Suggested</strong> means it is an idea that has not been tried yet. None of this is a study. It is what a small group saw and said.</p></div>
 <h3>Demonstrated</h3>
 <ul class="plain">
-<li><strong>The picture gives the bug away.</strong> A pumpkin in the corner (integer division, Session 1). A snowman stamped down and to the right, because its circles were drawn around (200, 100) and not (0, 0) (Session 2). Mushrooms on the right half of the canvas, sky included, because the condition asked about <code>mouseX</code> (Session 2). Two months of temperatures drawn as two squares, because every day landed in the same spot (Session 5). Each time, someone in the group spotted the problem from the picture.</li>
-<li><strong>Printing makes the hidden state visible.</strong> Printing all three distances on every click explained the traffic light check (Session 2). Printing <code>frameCount % 180</code> showed modulo cycling (Session 2). Printing the x positions found the stacked squares (Session 5).</li>
+<li><strong>The picture gives the bug away.</strong> A pumpkin in the corner (integer division, Session 1). A snowman stamped down and to the right, because its circles were drawn around (200, 100) and not (0, 0) (Session 2). Mushrooms on the right half of the canvas, sky included, because the condition asked about <code>mouseX</code> (Session 2). Two months of temperatures drawn as two squares, because every day landed in the same spot (Session 5).</li>
+<li><strong>Printing makes the hidden state visible.</strong> Printing all three distances on every click explained the traffic light check (Session 2). Printing <code>frameCount % 180</code> showed modulo cycling (Session 2).</li>
 <li><strong>Plain Java is an option, not the expected finish.</strong> One participant moved the stamp scene into a regular Java project in VS Code (Session 2), moved the traffic light toward standard Java (Session 3), and took the temperature project into VS Code with Processing&rsquo;s core library (Session 5). Others stayed in Pickcode or the Processing editor the whole time.</li>
 </ul>
 <h3>Reported</h3>
 <ul class="plain">
+<li><strong>Debugging with print statements.</strong> A participant described printing x positions to find why her temperature squares stacked. The result was shown on screen; her account of finding the bug was retrospective (Session 5).</li>
 <li><strong>Engagement without a drop in scores.</strong> Joshua Hans ran a full year of AP CS A with Processing projects and saw no decline in test scores and higher engagement (Session 1). That is one teacher&rsquo;s experience over one year.</li>
 <li><strong>Instance variables came more easily.</strong> Joshua Hans found that students who started in Processing, used to global variables, took to instance variables more smoothly than in past years (Session 3). His students also use the console more than before (Session 4).</li>
 <li><strong>Students went past the starter.</strong> Traffic lights grew a night car that reuses the day car, a sun on a sine wave, a pedestrian button, and a tractor-trailer crash. The project ran more than five class days (Session 3).</li>
@@ -158,7 +159,7 @@
 </main>
 <footer>
   <div class="wrap stack-sm">
-    <p>Drafted with AI help from the five session recaps, which were drafted from the session transcripts and chat, and checked against them.</p>
+    <p>Drafted with AI help from the five Notion session recaps and the five site recaps, which were themselves drafted from the session transcripts and chat. This synthesis adds no new sources.</p>
     <p><button class="reveal-btn" type="button" id="theme">Switch theme</button></p>
   </div>
 </footer>
