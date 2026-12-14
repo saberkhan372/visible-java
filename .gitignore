@@ -1,2 +1,5 @@
-# Local-only files: form responses, contact data, drafts. Never commit.
+# Local-only files: form responses, contact data, drafts, and raw recordings. Never commit.
 private/
+session*/
+.DS_Store
+
