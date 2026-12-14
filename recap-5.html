@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we carry forward: Session 5 recap — Visible Java</title>
+<meta name="description" content="Recap of Visible Java Session 5, the last session: three temperature projects, keeping the work going through CC Fest and community, student exhibitions, and guest Charlie Meyer on building Pickcode.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&family=Fredoka:wght@500;600;700&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261210a"><link rel="icon" href="assets/visible-java-icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="index.html">Visible Java<span class="logo-sub">A CC Fest learning studio</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="projects.html">Projects</a>
+      <a href="teaching.html">Teaching ideas</a>
+      <a href="workshop.html" aria-current="true">Workshop</a>
+      <a href="course.html">AP course</a>
+    </nav>
+    <a href="camp.html#interest" class="nav-join">Join the interest list <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Workshop navigation">
+  <div class="wrap">
+      <a href="workshop.html">2026 workshop</a>
+      <a href="workshop.html#sessions">Sessions</a>
+      <a href="workshop.html#recaps">Recaps</a>
+      <a href="workshop.html#your-way">On your own</a>
+      <a href="about.html">About</a>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+<section>
+  <div class="wrap stack-lg">
+    <div class="stack">
+      <span class="eyebrow"><a href="session-5.html">Session 05</a> &middot; Recap &middot; Sunday, December 13, 2026</span>
+      <h1>What we carry forward</h1>
+      <p class="lede">The last session opened with three takes on the temperature project, each with its own lesson about data, records, and debugging. Then the group talked about how to keep this work going: CC Fest, student exhibitions, sensors, and where teachers can talk between events. Charlie Meyer, who builds Pickcode, closed the workshop with the story of the tool we used all along.</p>
+      <div class="camp-actions"><a class="camp-button primary" href="#next">What happens next</a><a class="camp-button" href="slides-5.html">Open the slides</a><a class="camp-button" href="session-5.html">Open Session 5</a></div>
+    </div>
+    <!-- Add the YouTube embed here when the Session 5 recording is uploaded, as in recap-4.html. -->
+    <div class="note">
+      <p><strong>Recording:</strong> the Session 5 recording will be linked here once it is uploaded.</p>
+      <p><strong>About this recap:</strong> participants are not named on this page. If you would like anything changed or removed here or in the recording, <a href="mailto:mrkhanatndv@gmail.com?subject=Visible%20Java%20recap">email Saber</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">The first forty minutes</span><h2>Three takes on temperature</h2><p>Three participants shared Joshua Hans&rsquo;s <a href="temperatures.html">temperature project</a> from the Session 4 assignment. Two of the presenters found that the data file did not come along when they copied the Pickcode starter, and rebuilt <code>temps.txt</code> themselves. Another participant said he had the same problem. The third presenter made her own file with AI. Joshua Hans planned to ask Charlie Meyer about it.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+<figure style="margin:0">
+<img src="assets/recap-5/january-grid.jpeg" width="1100" height="840" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="A Pickcode sketch window: one row of 31 squares for January, shading from purple and red on warmer days to blue on the coldest days near the end of the month, above a blue-to-red color key labeled 17°F and 54°F.">
+<figcaption style="margin-top:8px;font-size:15px">A participant&rsquo;s January: one square per day, colored by <code>tempColor()</code> on the 17&deg;F to 54&deg;F scale.</figcaption>
+</figure>
+<figure style="margin:0">
+<img src="assets/recap-5/stacked-squares.jpeg" width="914" height="696" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px" alt="A Pickcode sketch window with only two squares in the top-left corner, one for each month row, above the blue-to-red color key. Every day&rsquo;s square was drawn in the same spot.">
+<figcaption style="margin-top:8px;font-size:15px">The classic bug: every day drawn in the same spot, so two months look like two squares. Printing the x positions found it.</figcaption>
+</figure>
+</div>
+<h3>Read, parse, and a record</h3>
+<ul class="plain">
+<li><strong>How one teacher uses AI.</strong> &ldquo;Walk me through how I would do this, without giving me the code.&rdquo; He tried each step himself first.</li>
+<li><strong>Try-catch.</strong> Reading a file can fail, so the starter wraps it in a <code>try</code> block. If an exception happens, the program prints a message instead of crashing. It is only touched on in AP CS A, but it shows up as soon as data comes from outside the program.</li>
+<li><strong>Everything in a text file is a string.</strong> <code>Scanner</code> reads the line, <code>split</code> breaks it up, and the parts you want as numbers must be converted. That is a good moment to explain why <code>String</code> is an object with methods, and why <code>Integer</code> exists beside <code>int</code>.</li>
+<li><strong><code>split</code> is now fair game.</strong> Joshua Hans used to make students use <code>substring</code> for parsing, to get the practice. <code>split</code> is now on the AP Java Quick Reference, because the course wants students to read files. Many free-response questions still make students work through <code>substring</code>.</li>
+<li><strong>A record instead of a class.</strong> One participant stored each day in a Java <code>record</code>, a one-line way to hold data. Records are not in AP CS A. For teachers who want to learn them, he pointed to Crystal Sheldon&rsquo;s card game project on <a href="https://learn.java/">Learn.java ↗</a>. Another participant had written a full <code>DayRecord</code> class and was surprised by the one-line version.</li>
+<li><strong>Find the range instead of hard-coding it.</strong> The starter&rsquo;s 17&deg;F to 54&deg;F only works for January. A method that loops through the days for the minimum and maximum works for any month, and finding a minimum and maximum is a standard AP CS A algorithm.</li>
+<li><strong>Going further with an API.</strong> He moved the project into VS Code, using Processing&rsquo;s core library for the drawing, and asked AI how to pull daily highs for any date range from a weather service. It suggested a weather API and JSON, without writing the code. He plans to give the extension to a small group of advanced students to learn about APIs. Data is now one of the biggest units in AP CS A, so this leads straight into it.</li>
+</ul>
+<h3>Sensors and a mushroom incubator</h3>
+<p>A second participant built January and February with AI help and drew the minimum and maximum. What was new: records, and reading data from a file. It gave her ideas for a project at her school, where a visiting nanotechnology expert got teachers exploring mycelium. She wants to build an incubator that measures temperature and humidity with an Arduino, and to read and draw that data next year.</p>
+<h3>The classic bug</h3>
+<p>A third participant started the morning of the session. Her squares were all drawn in the same spot, on top of each other. She printed the x positions, saw they never changed, and found a line in the wrong place inside the loop. Saber: &ldquo;I was going to say classic.&rdquo; She set her starting minimum to 999 where another participant had used <code>Integer.MAX_VALUE</code>, which led to a short conversation about how a minimum search works down from a large number.</p>
+<ul class="plain">
+<li><strong>Twelve months of <code>if</code>.</strong> Her code chose the row with <code>if</code> and <code>else if</code> for January and February. Joshua Hans: students soon say &ldquo;I don&rsquo;t want to do this for twelve months.&rdquo; One fix is to teach Java the calendar: put the month names in an array, search for the month, and use its index times the square size for the row. The day pushes the square to the right. The presenter summed it up: &ldquo;You&rsquo;re making your own grid system.&rdquo;</li>
+<li><strong>Pain first.</strong> His class did an Advent of Code puzzle that sorts strings into naughty or nice, including whether a string has at least three vowels. Many students wrote an <code>if</code> with four <code>||</code>s before learning to teach Java what a vowel is and use <code>indexOf</code>. Once students go through the long way, they appreciate the short one.</li>
+<li><strong>Coming from Python.</strong> She teaches Python and moved away from the AP Java course because it felt limiting. Her students draw with Turtle, and she wants more animation and more making things just for fun. Joshua Hans pointed to New York City&rsquo;s open-source <a href="https://cs4all-icm.gitbook.io/py-intro-to-computational-media-2.0">Intro to Computational Media in Python ↗</a>, translated from a p5.js curriculum, which includes a traffic light project and a paint program, and gets as far as classes.</li>
+<li><strong>Stickers.</strong> In the chat, she shared a favorite: students design and draw a sticker in Python Turtle, and she prints them on sticker paper. Another participant noted that Java has a Turtle library too, and that several college faculty are moving their first-year courses from Java to Python.</li>
+</ul>
+<h3>Can students use Processing on the AP exam?</h3>
+<p>No. A participant from the UK asked, and the answer was that the exam is plain Java, multiple choice and free response, and students never run code. Saber: no question will ask students to put a rectangle on a canvas. Processing helps students see and think about what their code is doing. And since you cannot really use data without visualizing it, data is where Processing fits most naturally, even though the exam does not ask for it.</p>
+<h3>Joshua Hans&rsquo;s next lesson</h3>
+<p>Joshua Hans previewed a lesson for the next day. Students get a random array of grays from 0 to 255, maybe five to start, and draw each as a rectangle. The goal is to put them in order from darkest to lightest, which means writing their first swap with a third variable so no value is lost. In HSB color mode, the reward could be a rainbow. He will formalize sorting when he is back, and then move into <a href="confetti.html">confetti</a> before winter break.</p>
+<figure style="margin:0">
+<img src="assets/recap-5/selection-swap.jpeg" width="1100" height="492" loading="lazy" style="display:block;width:100%;max-width:760px;height:auto;border-radius:8px" alt="A slide titled Trace the starter code: a moveSmallestToFront method finds minIndex in a loop, then swaps with a temp variable. Beside it, the array shades = {180, 40, 220, 90, 15} drawn as five gray boxes, with questions: What is minIndex when the loop ends? Write the array after the swap. Remove the line with temp. What goes wrong?">
+<figcaption style="margin-top:8px;font-size:15px">Joshua Hans&rsquo;s entrance task: trace a swap on an array of grays before opening the starter code.</figcaption>
+</figure>
+
+</div></section>
+
+<section class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">With Saber</span><h2>Keeping the work going</h2><p>Saber laid out a few threads and invited everyone to respond.</p></div>
+<ul class="plain">
+<li><strong><a href="https://ccfest.rocks/">CC Fest ↗</a></strong> runs every six months or so and could support this work. It has had few students lately. One idea: after the AP exam, students make a project and submit it to an online exhibition on the CC Fest site, then are recognized at the fall event.</li>
+<li><strong>Broaden what coding feels like.</strong> There is room to get abstract and make art, and perhaps a post-AP course for students who have done AP CS Principles and AP CS A, spending a year in Processing as it is written natively.</li>
+<li><strong>A welcoming space.</strong> At a moment of turmoil in computer science, build a space that sustains students, and show why vibe coding alone is not the answer: making things with other people in mind takes more thought.</li>
+</ul>
+<h3>Students sharing their work</h3>
+<ul class="plain">
+<li><strong>A wider audience.</strong> Joshua Hans brought students to CC Fest at NYU in December 2019, and it is still a core memory. A virtual fest in mid-June, after the exam, would give students a reason to care about a project and someone to share it with. His students were excited when he showed their work at a New York State conference. Processing&rsquo;s 25th anniversary event at NYU in October drew a good crowd, a sign the appetite is still there.</li>
+<li><strong>In person is harder now.</strong> Saber: since COVID, it has been much harder to get yeses for in-person events. NYU has always kept an open door for CC Fest, and its student shows are worth a visit. Online, students rarely join on weekends, so student presentations have dropped off. A student panel at CC Fest is one possibility.</li>
+<li><strong>Pair up after the exam.</strong> One teacher has almost a month of class after AP exams. He plans to ask other teachers to pair students: an art student makes a collage or painting, and a CS student makes a computational piece inspired by it, perhaps in Processing. Students who want to could exhibit.</li>
+<li><strong>Curators, not judges.</strong> The spring CC Fest has no date yet. It is usually in March, avoiding spring breaks, and Saber will survey presenters about dates. It could announce an exhibition launching in May, with teachers from this group as curators.</li>
+<li><strong>Things students can see.</strong> Joshua Hans wants to connect projects to physical things, a display in a hallway rather than only a screen. A teacher from Argentina described a platform her city built where students used blocks to program the lights of a model of the city remotely and watched them on camera. Saber&rsquo;s former school had a split-flap board, like a train station sign, that students drove through an API, for example to show the next trains at the nearest station. Saber is also thinking about CS students making graphics for his school&rsquo;s student-run morning TV show.</li>
+</ul>
+<h3>Sensors and competitions</h3>
+<ul class="plain">
+<li><strong>A CC Fest theme.</strong> A teacher from the UK suggested a CC Fest focused on Processing with external data: sensors, APIs, and audio, using Arduino, ESP32, Raspberry Pi, or micro:bit. After hearing about the mycelium project, he also shared <a href="https://www.scientificamerican.com/article/slime-molds-beat-mathematicians-at-complex-problems/">how slime molds solve network problems ↗</a>, including recreating the Tokyo rail network.</li>
+<li><strong>Raspberry Pi Foundation programs.</strong> He shared <a href="https://astro-pi.org/mission-space-lab">Astro Pi Mission Space Lab ↗</a>, where students design experiments that run on Raspberry Pi computers on the International Space Station (eligibility depends on country), and <a href="https://online.coolestprojects.org/">Coolest Projects ↗</a>, a showcase for young people&rsquo;s projects with an online gallery. Saber posted the Raspberry Pi Foundation&rsquo;s <a href="https://www.raspberrypi.org/blog/bring-ai-literacy-into-every-classroom-with-our-new-themed-resources/">AI literacy resources ↗</a> and the <a href="https://form.raspberrypi.org/4874741">volunteer form ↗</a> for Experience AI, which the foundation runs with Google DeepMind and which is open to teachers anywhere. Visualizing sensor data is a natural Processing project. The UK teacher also noted that Raspberry Pi prices have risen a lot, so an old laptop running Raspberry Pi&rsquo;s operating system can now be the cheaper option.</li>
+</ul>
+<h3>Where can teachers talk between events?</h3>
+<p>A participant asked where the conversation can continue between sessions. The Processing Discord and forum are mostly people showing work or developers talking, and education discussion there is thin. Ideas included a Discord server, a Google Group or email list (Saber is &ldquo;an email guy&rdquo;: you can read and answer on your own time), Bluesky, and school Instagram accounts. Saber shared <a href="https://bsky.app/profile/saberkhan.bsky.social">his Bluesky profile ↗</a>. One teacher shares her school&rsquo;s technology work on Instagram for the school and community. That inspired Joshua Hans to start a technology Instagram at his school, run by students in a new CSTA computer science honor society. Saber also mentioned <a href="https://openprocessing.org/">OpenProcessing ↗</a>, which has teacher tools and themed events, though for p5.js rather than Processing. The question of what asynchronous format people would actually use is still open.</p>
+</div></section>
+
+<section id="guest" class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">Guest</span><h2>Charlie Meyer: building Pickcode</h2><p>Joshua Hans introduced <a href="https://pickcode.io/">Pickcode ↗</a>&rsquo;s co-founder, calling in from Cambridge, Massachusetts, as the person who made this workshop possible: participants from around the world shared and ran code together in his editor all along.</p></div>
+<figure style="margin:0">
+<img src="assets/recap-5/charlie-meyer.jpeg" width="1100" height="618" loading="lazy" style="display:block;width:100%;max-width:480px;height:auto;border-radius:8px" alt="Charlie Meyer on Zoom, mid-sentence, in a room with a window and a bookshelf.">
+<figcaption style="margin-top:8px;font-size:15px">Charlie Meyer, co-founder of Pickcode, talking with the group.</figcaption>
+</figure>
+<ul class="plain">
+<li><strong>From teaching to a tool.</strong> Charlie studied computer science, worked as a software engineer, then earned a master&rsquo;s in teaching computer science. He taught for two years outside Boston: intro Python, mostly for ninth graders, and AP Java in his second year. With 25 computers, he recruited 26 students so he could run two sections of 13.</li>
+<li><strong>Why &ldquo;Pickcode&rdquo;.</strong> His first prototype was a drag-and-drop language for the move from blocks to text: anywhere you would choose a variable or a method, you pick it from a menu, because recognition is easier than recall. It is still in Pickcode as Pickcode Visual Language, under Other in the language menu.</li>
+<li><strong>Why it grew.</strong> His classes used Replit, which got more complicated for students every year, and he lost class time to it. By 2022 and 2023 it was clear Replit was leaving education. A curriculum company asked him to add Python, Java, and HTML to his platform and paid up front for a long contract. In spring 2023 he left teaching to build Pickcode full time with a college friend, Colin. Asked in the chat what the blocks were built on, he said the drag-and-drop language was coded from the bottom up. Graphics support was one of the first big things they had to build.</li>
+<li><strong>Can you get your work out?</strong> A participant asked what happens if Pickcode ever closes, after Replit left schools without their work. There is a button that exports everything. Lesson content is Markdown, with no proprietary formats. Pickcode has also prepaid three years of cloud computing and has contracts for the next three years. Downloading your work from any site now and then is a good habit anyway.</li>
+<li><strong>Vibe coding companies.</strong> Charlie criticized companies that tell people with no programming background they can build a software business in a weekend, with ads aimed at young people and unclear costs. He called it misleading and predatory.</li>
+<li><strong>No AI, on purpose.</strong> A participant valued being able to turn off autocomplete, review a student&rsquo;s history, and stop pasting. Teachers can now limit pasting to code copied inside the Pickcode window, a new feature worth testing first. Pickcode has no AI features to turn off, and Charlie does not plan to add any unless research shows they help in a first or second programming course. Current research suggests not using them there.</li>
+<li><strong>Sharing lessons.</strong> Joshua Hans asked how teachers might share with each other. Charlie would like a searchable library, like the one in Desmos, now that enough teachers use Pickcode. The code is the easy part. Deciding who can see and change what is harder. No date yet.</li>
+<li><strong>Live editing.</strong> A participant missed Replit&rsquo;s live coding. With Pickcode Pro, a teacher writes a lesson in Markdown with starter code, assigns it to a class, and gets a dashboard that shows every student&rsquo;s work live and lets the teacher edit with them in real time. On the free plan, you can share a single project by link, with edit access, like a Google Doc.</li>
+<li><strong>Hover help.</strong> A participant kept going to W3Schools to check what methods return. Hover documentation is not available. It is hard to build in the browser, but Charlie would like to add it someday.</li>
+<li><strong>How it works.</strong> Pickcode is written in TypeScript, with Node.js on the server and a Postgres database. Your code runs on a server, not in the browser: each run starts a small virtual Linux desktop with a screen, because Processing and Python&rsquo;s graphics libraries depend on too much to emulate in a browser. A quick browser editor cannot run real Java. Charlie&rsquo;s lesson: if a platform does not support the library your curriculum uses, it has no value to you. Supporting just about any curriculum, sound included, took two or three years, and fast start-up is where much of the cost goes. Startup and reliability are much better than in 2024. Joshua Hans: his students rerun code every day without losing focus.</li>
+<li><strong>Processing in Pickcode.</strong> As a participant reminded the chat: New project, Java, Graphics, then Processing. Charlie invited teachers to email him with questions and ideas.</li>
+</ul>
+</div></section>
+
+<section id="next" class="ws-block"><div class="wrap stack-lg"><div class="stack"><span class="eyebrow">Closing</span><h2>What happens next</h2><p>Saber closed by saying that community building is the part that will last. If something has real value for the people in it, and they meet and make things together, it is harder for AI to roll over it. He and Joshua Hans plan to run another version of the workshop.</p></div>
+<ul class="plain">
+<li><strong>Feedback.</strong> Fill in the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeB1g4vb6cTjZOR6SC8EHOE5WlBnJbURYqEs2tGAZEiWQwLZg/viewform">feedback and CC Fest interest form ↗</a>. It takes about five minutes.</li>
+<li><strong>Student exhibition.</strong> Ideas for a post-AP student exhibition in May and June are open. If you want to help curate, tell Saber.</li>
+<li><strong>Not run live.</strong> The planned reflection on <a href="session-5.html#threads">what we saw across four sessions</a>, the closing &ldquo;What we heard&rdquo; slide, and the optional lesson critique protocol on the <a href="session-5.html">Session 5 page</a> were not run live. They work on your own.</li>
+</ul>
+<ul class="plain">
+<li><a href="slides-5.html">Session 5 slides</a> and <a href="downloads/workshop/session-5-files.zip">Session 5 files</a></li>
+<li><a href="temperatures.html">Temperature pictures</a> and the <a href="https://app.pickcode.io/project/cmxc23fuab6rg17reu9bnd324">temperature starter in Pickcode ↗</a>, by Joshua Hans</li>
+<li><a href="https://pickcode.io/">Pickcode ↗</a></li>
+<li><a href="https://ccfest.rocks/">CC Fest ↗</a></li>
+<li><a href="https://learn.java/">Learn.java ↗</a>, including Crystal Sheldon&rsquo;s lessons on records</li>
+<li><a href="https://adventofcode.com/">Advent of Code ↗</a></li>
+<li><a href="https://astro-pi.org/mission-space-lab">Astro Pi Mission Space Lab ↗</a>, <a href="https://online.coolestprojects.org/">Coolest Projects ↗</a>, and <a href="https://www.raspberrypi.org/blog/bring-ai-literacy-into-every-classroom-with-our-new-themed-resources/">AI literacy resources ↗</a>, from the Raspberry Pi Foundation, and the <a href="https://form.raspberrypi.org/4874741">Experience AI volunteer form ↗</a></li>
+<li><a href="https://cs4all-icm.gitbook.io/py-intro-to-computational-media-2.0">Intro to Computational Media in Python ↗</a>, New York City&rsquo;s open-source curriculum</li>
+<li><a href="https://www.scientificamerican.com/article/slime-molds-beat-mathematicians-at-complex-problems/">Slime molds beat mathematicians at complex problems ↗</a>, Scientific American</li>
+<li><a href="https://openprocessing.org/">OpenProcessing ↗</a></li>
+</ul>
+<div class="camp-actions"><a class="camp-button primary" href="workshop.html">The 2026 workshop archive</a><a class="camp-button" href="projects.html">Borrow a project</a></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap stack-sm">
+    <p>Drafted with AI help from the session transcript and chat and participants&rsquo; posted assignments, then checked against them.</p>
+    <p><button class="reveal-btn" type="button" id="theme">Switch theme</button></p>
+  </div>
+</footer>
+<script src="assets/content.js"></script>
+<script src="assets/workshop.js?v=20261019a"></script>
+<script src="assets/role.js?v=20260729c"></script>
+</body>
+</html>
