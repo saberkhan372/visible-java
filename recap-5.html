@@ -69,7 +69,8 @@
 <ul class="plain">
 <li><strong>Twelve months of <code>if</code>.</strong> Her code chose the row with <code>if</code> and <code>else if</code> for January and February. Joshua Hans: students soon say &ldquo;I don&rsquo;t want to do this for twelve months.&rdquo; One fix is to teach Java the calendar: put the month names in an array, search for the month, and use its index times the square size for the row. The day pushes the square to the right. &ldquo;You&rsquo;re making your own grid system.&rdquo;</li>
 <li><strong>Pain first.</strong> His class did an Advent of Code puzzle that sorts strings into naughty or nice, including whether a string has at least three vowels. Many students wrote an <code>if</code> with four <code>||</code>s before learning to teach Java what a vowel is and use <code>indexOf</code>. Once students go through the long way, they appreciate the short one.</li>
-<li><strong>Coming from Python.</strong> She teaches Python and moved away from the AP Java course because it felt limiting. Her students draw with Turtle, and she wants more animation and more making things just for fun. Joshua Hans pointed to New York City&rsquo;s open-source curriculum, written for p5.js and translated into Python, which includes a traffic light project and a paint program, and gets as far as classes.</li>
+<li><strong>Coming from Python.</strong> She teaches Python and moved away from the AP Java course because it felt limiting. Her students draw with Turtle, and she wants more animation and more making things just for fun. Joshua Hans pointed to New York City&rsquo;s open-source <a href="https://cs4all-icm.gitbook.io/py-intro-to-computational-media-2.0">Intro to Computational Media in Python ↗</a>, translated from a p5.js curriculum, which includes a traffic light project and a paint program, and gets as far as classes.</li>
+<li><strong>Stickers.</strong> In the chat, she shared a favorite: students design and draw a sticker in Python Turtle, and she prints them on sticker paper. Another participant noted that Java has a Turtle library too, and that several college faculty are moving their first-year courses from Java to Python.</li>
 </ul>
 <h3>Can students use Processing on the AP exam?</h3>
 <p>No. A participant from the UK asked, and the answer was that the exam is plain Java on paper, multiple choice and free response, and students never run code. Saber: no question will ask students to put a rectangle on a canvas. Processing helps students see and think about what their code is doing. And since you cannot really use data without visualizing it, data is where Processing fits most naturally, even though the exam does not ask for it.</p>
@@ -93,8 +94,8 @@
 </ul>
 <h3>Sensors and competitions</h3>
 <ul class="plain">
-<li><strong>A CC Fest theme.</strong> A teacher from the UK suggested a CC Fest focused on Processing with external data: sensors, APIs, and audio, using Arduino, ESP32, Raspberry Pi, or micro:bit. He also shared the well-known study in which slime mold recreated the Tokyo rail network, after hearing about the mycelium project.</li>
-<li><strong>Raspberry Pi Foundation programs.</strong> He shared <a href="https://astro-pi.org/">Astro Pi ↗</a>, where students design experiments that run on Raspberry Pi computers on the International Space Station (eligibility depends on country), <a href="https://coolestprojects.org/">Coolest Projects ↗</a>, a showcase for young people&rsquo;s projects with an online gallery, and a call for teacher volunteers for <a href="https://experience-ai.org/">Experience AI ↗</a>. Visualizing sensor data is a natural Processing project. Raspberry Pi prices have risen a lot, so an old laptop running Raspberry Pi&rsquo;s operating system can now be the cheaper option.</li>
+<li><strong>A CC Fest theme.</strong> A teacher from the UK suggested a CC Fest focused on Processing with external data: sensors, APIs, and audio, using Arduino, ESP32, Raspberry Pi, or micro:bit. After hearing about the mycelium project, he also shared <a href="https://www.scientificamerican.com/article/slime-molds-beat-mathematicians-at-complex-problems/">how slime molds solve network problems ↗</a>, including recreating the Tokyo rail network.</li>
+<li><strong>Raspberry Pi Foundation programs.</strong> He shared <a href="https://astro-pi.org/mission-space-lab">Astro Pi Mission Space Lab ↗</a>, where students design experiments that run on Raspberry Pi computers on the International Space Station (eligibility depends on country), and <a href="https://online.coolestprojects.org/">Coolest Projects ↗</a>, a showcase for young people&rsquo;s projects with an online gallery. Saber posted the Raspberry Pi Foundation&rsquo;s <a href="https://www.raspberrypi.org/blog/bring-ai-literacy-into-every-classroom-with-our-new-themed-resources/">AI literacy resources ↗</a> and its call for teacher volunteers. Visualizing sensor data is a natural Processing project. Raspberry Pi prices have risen a lot, so an old laptop running Raspberry Pi&rsquo;s operating system can now be the cheaper option.</li>
 </ul>
 <h3>Where can teachers talk between events?</h3>
 <p>A participant asked where the conversation can continue between sessions. The Processing Discord and forum are mostly people showing work or developers talking, and education discussion there is thin. Ideas included a Discord server, a Google Group or email list (Saber is &ldquo;an email guy&rdquo;: you can read and answer on your own time), Bluesky, and school Instagram accounts. One teacher shares her school&rsquo;s technology work on Instagram for the school and community. That inspired Joshua Hans to start a technology Instagram at his school, run by students in a new CSTA computer science honor society. Saber also mentioned <a href="https://openprocessing.org/">OpenProcessing ↗</a>, which has teacher tools and themed events, though for p5.js rather than Processing. The question of what asynchronous format people would actually use is still open.</p>
@@ -112,6 +113,7 @@
 <li><strong>Live editing.</strong> A participant missed Replit&rsquo;s live coding. With Pickcode Pro, a teacher writes a lesson in Markdown with starter code, assigns it to a class, and gets a dashboard that shows every student&rsquo;s work live and lets the teacher edit with them in real time. On the free plan, you can share a single project by link, with edit access, like a Google Doc.</li>
 <li><strong>Hover help.</strong> A participant kept going to W3Schools to check what methods return. Hover documentation is not available. It is hard to build in the browser, but Charlie would like to add it someday.</li>
 <li><strong>How it works.</strong> Pickcode is written in TypeScript, with Node.js on the server and a Postgres database. Your code runs on a server, not in the browser: each run starts a small virtual Linux desktop with a screen, because Processing and Python&rsquo;s graphics libraries depend on too much to emulate in a browser. A quick browser editor cannot run real Java. Charlie&rsquo;s lesson: if a platform does not support the library your curriculum uses, it has no value to you. Supporting just about any curriculum, sound included, took two or three years, and fast start-up is where much of the cost goes. Startup and reliability are much better than in 2024. Joshua Hans: his students rerun code every day without losing focus.</li>
+<li><strong>Processing in Pickcode.</strong> As a participant reminded the chat: New project, Java, Graphics, then Processing. Charlie invited teachers to email him with questions and ideas.</li>
 </ul>
 </div></section>
 
@@ -128,7 +130,9 @@
 <li><a href="https://ccfest.rocks/">CC Fest ↗</a></li>
 <li><a href="https://learn.java/">Learn.java ↗</a>, including Crystal Sheldon&rsquo;s lessons on records</li>
 <li><a href="https://adventofcode.com/">Advent of Code ↗</a></li>
-<li><a href="https://astro-pi.org/">Astro Pi ↗</a>, <a href="https://coolestprojects.org/">Coolest Projects ↗</a>, and <a href="https://experience-ai.org/">Experience AI ↗</a>, from the Raspberry Pi Foundation</li>
+<li><a href="https://astro-pi.org/mission-space-lab">Astro Pi Mission Space Lab ↗</a>, <a href="https://online.coolestprojects.org/">Coolest Projects ↗</a>, and <a href="https://www.raspberrypi.org/blog/bring-ai-literacy-into-every-classroom-with-our-new-themed-resources/">AI literacy resources ↗</a>, from the Raspberry Pi Foundation</li>
+<li><a href="https://cs4all-icm.gitbook.io/py-intro-to-computational-media-2.0">Intro to Computational Media in Python ↗</a>, New York City&rsquo;s open-source curriculum</li>
+<li><a href="https://www.scientificamerican.com/article/slime-molds-beat-mathematicians-at-complex-problems/">Slime molds beat mathematicians at complex problems ↗</a>, Scientific American</li>
 <li><a href="https://openprocessing.org/">OpenProcessing ↗</a></li>
 </ul>
 <div class="camp-actions"><a class="camp-button primary" href="workshop.html">The 2026 workshop archive</a><a class="camp-button" href="projects.html">Borrow a project</a></div>
@@ -136,7 +140,7 @@
 </main>
 <footer>
   <div class="wrap stack-sm">
-    <p>Drafted with AI help from the session transcript and participants&rsquo; posted assignments, then checked against the transcript.</p>
+    <p>Drafted with AI help from the session transcript and chat and participants&rsquo; posted assignments, then checked against them.</p>
     <p><button class="reveal-btn" type="button" id="theme">Switch theme</button></p>
   </div>
 </footer>
