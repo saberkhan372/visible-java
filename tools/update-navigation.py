@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = {"index.html"}
 PROJECTS = {"projects.html", "pumpkins.html", "traffic-lights.html", "confetti.html", "temperatures.html"}
 TEACHING = {"teaching.html", "library.html", "labs.html", "demos.html", "examples.html", "translate.html", "port.html", "traps.html", "loop-lab.html", "setup.html"}
-WORKSHOP = {"workshop.html", "camp.html", "processing.html", "readiness.html", "about.html", "guide-1.html", "guide-2.html", "recap-1.html", "recap-2.html", "recap-3.html", "recap-4.html", "recap-5.html", *[f"session-{n}.html" for n in range(1, 6)]}
+WORKSHOP = {"workshop.html", "camp.html", "processing.html", "readiness.html", "about.html", "guide-1.html", "guide-2.html", "recap-1.html", "recap-2.html", "recap-3.html", "recap-4.html", "recap-5.html", "workshop-recap.html", *[f"session-{n}.html" for n in range(1, 6)]}
 
 
 def page_paths():
@@ -38,7 +38,7 @@ def header(path):
     elif area == "Teaching ideas":
         secondary = [("teaching.html", "Teaching moves"), ("library.html", "Tools by question"), ("setup.html", "Java setup"), ("teaching.html#contribute", "Share what happened")]
     elif area == "Workshop":
-        secondary = [("workshop.html", "2026 workshop"), ("workshop.html#sessions", "Sessions")]
+        secondary = [("workshop.html", "2026 workshop"), ("workshop.html#sessions", "Sessions"), ("workshop-recap.html", "Workshop recap")]
         if name.startswith("session-"):
             secondary += [(name, f"Session {name[8]}"), (name + "#on-your-own", "On your own")]
         else:
