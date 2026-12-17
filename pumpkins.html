@@ -103,7 +103,7 @@ public void draw() {
   ellipse(260, 250, 120, 150);
 }
 </pre>
-  <p>In the desktop Processing editor, add <code>void setup() { size(400, 400); }</code> above <code>draw()</code>.</p>
+  <p>In the desktop Processing editor, add <code>void setup() { size(400, 400); }</code> above <code>draw()</code>. In Pickcode, use <code>public void settings() { size(400, 400); }</code> instead.</p>
   </div></details>
 
   <details class="ws-facilitator" id="stamp-starter"><summary>Show the stamp scene starter (PumpkinStamp.pde)</summary><div>
@@ -139,7 +139,7 @@ void drawPumpkin(float x, float y, float size) {
   ellipse(x, y, size / 2, size);
 }
 </pre>
-  <p>This is the complete file from <code>downloads/workshop/session-1-files.zip</code>. Add <code>public</code> before each method and move <code>size(600, 400);</code> into <code>public void settings()</code> if pasting into Pickcode.</p>
+  <p>For Pickcode, mark each method <code>public</code>, move <code>size(600, 400);</code> into <code>public void settings()</code> and change <code>0.65</code> to <code>0.65f</code> so <code>rect()</code> receives a float.</p>
   </div></details>
 </div></section>
 

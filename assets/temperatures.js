@@ -96,7 +96,7 @@
       drawRow("Yr A Jan", JAN_A, x0, 48, cell, 17, 54, "Year A", "Jan", 0);
       drawRow("Yr A Feb", FEB_A, x0, 72, cell, 17, 54, "Year A", "Feb", 1);
       drawRow("Yr B Jan", JAN_B, x0, 126, cell, 30, 68, "Year B (+13°F)", "Jan", 0);
-      drawRow("Yr B Feb", FEB_B, x0, 150, cell, 30, 68, "Year B (+13°F)", "Feb", 1);
+      drawRow("Yr B Feb", FEB_B, x0, 150, cell, 30, 68, "Year B (+14°F)", "Feb", 1);
       drawColorKey(x0, 212, 240, 17, 54, "Year A scale");
       drawColorKey(x0 + 280, 212, 240, 30, 68, "Year B scale");
     } else {
@@ -107,7 +107,7 @@
       drawRow("Yr A Jan", JAN_A, x0, 48, cell, 17, 68, "Year A", "Jan", 0);
       drawRow("Yr A Feb", FEB_A, x0, 72, cell, 17, 68, "Year A", "Feb", 1);
       drawRow("Yr B Jan", JAN_B, x0, 126, cell, 17, 68, "Year B (+13°F)", "Jan", 0);
-      drawRow("Yr B Feb", FEB_B, x0, 150, cell, 17, 68, "Year B (+13°F)", "Feb", 1);
+      drawRow("Yr B Feb", FEB_B, x0, 150, cell, 17, 68, "Year B (+14°F)", "Feb", 1);
       drawColorKey(x0, 224, 340, 17, 68, "Shared scale across both years");
     }
   }
@@ -136,16 +136,30 @@
     describe();
   }
 
+  function inspect(cell) {
+    selected = cell;
+    render();
+    describe(cell);
+  }
+
+  canvas.addEventListener("focus", () => inspect(selected || cells[0]));
+  canvas.addEventListener("keydown", event => {
+    if (!event.key.startsWith("Arrow") || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const rows = [...new Set(cells.map(c => c.y))];
+    const dy = Number(event.key === "ArrowDown") - Number(event.key === "ArrowUp");
+    const dx = Number(event.key === "ArrowRight") - Number(event.key === "ArrowLeft");
+    const y = rows[rows.indexOf(selected.y) + dy];
+    const row = cells.filter(c => c.y === y);
+    if (row.length) inspect(row[Math.max(0, Math.min(selected.col + dx, row.length - 1))]);
+  });
+
   canvas.addEventListener("click", event => {
     const box = canvas.getBoundingClientRect();
     const x = (event.clientX - box.left) * W / box.width;
     const y = (event.clientY - box.top) * H / box.height;
     const hit = cells.find(c => x >= c.x && x <= c.x + c.size && y >= c.y && y <= c.y + c.size);
-    if (hit) {
-      selected = hit;
-      render();
-      describe(hit);
-    }
+    if (hit) inspect(hit);
   });
 
   root.querySelectorAll("[data-temp-mode]").forEach(btn => {

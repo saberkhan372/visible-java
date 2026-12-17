@@ -6,7 +6,7 @@
    per period when it takes more than one.
 
    Week and day numbers are computed at the bottom of this file. To re-pace the
-   course, change `days` (and `plan`), or move a flex day. Nothing else changes. */
+   course, change `days` (and `plan`), or move a flex day. Follow the pacing checklist in README.md to update lesson durations and unit summaries. */
 
 const PERIOD_MINUTES = 50;
 const DAYS_PER_WEEK = 5;

@@ -10,6 +10,7 @@
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const out = root.querySelector("[data-confetti-out]");
+  const result = root.querySelector("[data-confetti-result]");
   const pauseButton = root.querySelector("[data-confetti-pause]");
   const crowdControls = root.querySelector("[data-confetti-crowd-controls]");
 
@@ -40,6 +41,7 @@
 
   function initMode(nextMode) {
     mode = nextMode;
+    result.textContent = "";
     frameCount = 0;
     lastLanded = 0;
     logLines = [];
@@ -108,8 +110,8 @@
     } else if (mode === "array") {
       out.textContent = `ConfettiArray (frame ${frameCount}) — ${countLanded()} landed of ${pieces.length} (fixed array, cannot shrink)`;
     } else {
-      const base = `ConfettiCrowd (frame ${frameCount}) — ${countLanded()} landed of ${pieces.length} (click canvas to throw 10)`;
-      out.textContent = extra ? `${extra}\n${base}` : base;
+      if (extra) result.textContent = extra + "\n";
+      out.textContent = `ConfettiCrowd (frame ${frameCount}) — ${countLanded()} landed of ${pieces.length} (click canvas to throw 10)`;
     }
   }
 

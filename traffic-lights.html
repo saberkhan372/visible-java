@@ -201,7 +201,7 @@ public void mousePressed() {
     <li><span class="evidence demonstrated">Demonstrated</span> <strong>Two ways to count.</strong> A counter you reset yourself, then <code>frameCount % 180</code>. See <a href="recap-2.html#timer">the timer section of the Session 2 recap</a>.</li>
     <li><span class="evidence reported">Reported</span> <strong>A pedestrian and a crosswalk.</strong> Students in several classes added walkers, and several walkers walked into the car. <code>TrafficLightWalk</code> in the <a href="downloads/workshop/session-3-files.zip">Session 3 files</a> is one version with a walk button (supplementary, not run live).</li>
     <li><span class="evidence reported">Reported</span> <strong>A night car.</strong> In Joshua Hans’s class, a night car calls the day car method and adds headlights. The project ran more than five class days.</li>
-    <li><span class="evidence suggested">Suggested</span> <strong>Amber before green.</strong> In the UK, amber shows before green as a get-ready signal. Change the order of states, and let the car go straight from stopped to full speed.</li>
+    <li><span class="evidence suggested">Suggested</span> <strong>Amber before green.</strong> A teacher’s car crept forward on amber after red. Should amber mean the same thing after green? What does the program need to remember?</li>
     <li><span class="evidence suggested">Suggested</span> <strong>Day and night.</strong> A sky that changes by itself, then real local time. Or a sun that follows a sine wave, explored first with Desmos sliders.</li>
     <li><span class="evidence suggested">Supplementary</span> <strong>Each light as an object.</strong> A <code>Light</code> class with its own center, colors, and flag. Why objects help was discussed live in Session 3, using teachers’ own lights; the linked <code>Light</code> class steps were not run live. <a href="session-3.html#lights">Could each light be an object?</a></li>
   </ul>
@@ -236,7 +236,7 @@ public void mousePressed() {
 
   <div class="noticed">
     <p><span class="evidence demonstrated">Demonstrated in the workshop</span></p>
-    <h3>The car went back to the start</h3>
+    <h3><a href="https://youtu.be/TwZntkPQZAQ?t=6330">The car went back to the start ↗</a></h3>
     <p>A first attempt at “stop on red” set the car’s position:</p>
 <pre class="ws-code" data-file="A first attempt">
 if (state.equals("red")) {
@@ -257,7 +257,7 @@ if (state.equals("red")) {
   </div>
 
   <div class="noticed">
-    <p><span class="evidence reported">Reported by teachers from their classrooms</span></p>
+    <p><span class="evidence reported">From a classroom</span></p>
     <h3>The pedestrian walked into the car</h3>
     <p>Students in several teachers’ classes added a walker, and several walkers walked straight into the moving car.</p>
     <p class="ask"><strong>Ask before the fix:</strong> When is it safe for the car to move? Say it in words first, then write it as one condition.</p>
